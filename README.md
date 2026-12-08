@@ -23,6 +23,7 @@ Official GitHub Pages marketing, documentation, privacy policy, and support webs
 ## Architecture
 
 - **Zero build-step static HTML5 + Modern CSS3 + Vanilla ES Modules** — deploys instantaneously on GitHub Pages via `.github/workflows/pages.yml` (`actions/deploy-pages@v4`).
+- **10-Language Internationalization (i18n)** — Mirrors the Android app's 10 voice languages (`en`, `es`, `de`, `fr`, `pt`, `it`, `nl`, `pl`, `ja`, `ko`) with automatic `navigator.languages` detection on first visit, `?lang=` URL overrides, `localStorage` persistence across pages/tabs, and a header language picker (`assets/js/i18n.js` + `assets/i18n/*.json`).
 - **Color Palette Synced with `BubbleLevelColors.kt`** — Workshop Dark (`#141414`, Safety Orange `#FF5722`, Vivid Yellow `#FFD600`, Spring Green `#00E676`, Target Cyan `#00E5FF`), Colorblind-Safe (Okabe-Ito), Direct Sunlight Light, and High-Contrast Outdoor.
 - **SEO & Social Ready** — JSON-LD `SoftwareApplication` metadata, `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, and custom 1200×630 Open Graph preview card (`assets/img/og-banner.png`).
 

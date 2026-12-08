@@ -10,10 +10,20 @@
       if (s === "dark" || s === "light") {
         document.querySelector('meta[name="color-scheme"]').content = s;
       }
+      const supported = ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"];
+      const qp = new URLSearchParams(location.search).get("lang");
+      const saved = localStorage.getItem("dds-lang");
+      const navs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      const pick = (v) => { if (!v) return null; const b = String(v).toLowerCase().split("-")[0]; return supported.includes(b) ? b : null; };
+      let lang = pick(qp) || pick(saved);
+      if (!lang) { for (const n of navs) { lang = pick(n); if (lang) break; } }
+      lang = lang || "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
     } catch {}
   </script>
   <title>Support, Troubleshooting &amp; Release Info | DDS Level: Angle &amp; Tape</title>
-  <meta name="description" content="Get support for DDS Level: Angle &amp; Tape by DDS Solutions — Pro purchase restoration, calibration tips, closed testing info, accuracy disclaimer, and bug reporting.">
+  <meta name="description" content="Get support for DDS Level: Angle &amp; Tape by DDS Solutions — Pro purchase restoration, calibration tips, 10-language TTS troubleshooting, accuracy disclaimer, and bug reporting.">
   <link rel="canonical" href="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/support/">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,8 +31,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
-<body>
-  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<body data-i18n-base="../assets/i18n" data-page="support">
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
+  <p id="i18n-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -32,32 +43,56 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a></li>
+          <li><a href="../#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="../guide/" data-i18n="nav.guide">User Guide</a></li>
+          <li><a href="../privacy/" data-i18n="nav.privacy">Privacy</a></li>
+          <li><a href="./" aria-current="page" data-i18n="nav.support">Support</a></li>
+          <li class="menu-mobile-cta"><a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer" data-i18n="nav.cta">Get on Android</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-picker">
+          <label for="lang-select" class="visually-hidden" data-i18n="nav.langLabel">Language</label>
+          <svg class="lang-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <select id="lang-select" class="lang-select" name="lang" aria-label="Language">
+            <button><selectedcontent></selectedcontent></button>
+            <option value="en" lang="en"><span class="lang-code">EN</span> <span class="lang-name">English</span></option>
+            <option value="es" lang="es"><span class="lang-code">ES</span> <span class="lang-name">Español</span></option>
+            <option value="de" lang="de"><span class="lang-code">DE</span> <span class="lang-name">Deutsch</span></option>
+            <option value="fr" lang="fr"><span class="lang-code">FR</span> <span class="lang-name">Français</span></option>
+            <option value="pt" lang="pt"><span class="lang-code">PT</span> <span class="lang-name">Português</span></option>
+            <option value="it" lang="it"><span class="lang-code">IT</span> <span class="lang-name">Italiano</span></option>
+            <option value="nl" lang="nl"><span class="lang-code">NL</span> <span class="lang-name">Nederlands</span></option>
+            <option value="pl" lang="pl"><span class="lang-code">PL</span> <span class="lang-name">Polski</span></option>
+            <option value="ja" lang="ja"><span class="lang-code">JA</span> <span class="lang-name">日本語</span></option>
+            <option value="ko" lang="ko"><span class="lang-code">KO</span> <span class="lang-name">한국어</span></option>
+          </select>
+        </div>
+
+        <a class="nav-cta header-cta-desktop" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer" data-i18n="nav.cta">Get on Android</a>
+
         <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
-          <span>Menu</span>
+          <span data-i18n="nav.menu">Menu</span>
         </button>
-
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="../#features">Features</a></li>
-          <li><a href="../#optical-lab">Optical Lab</a></li>
-          <li><a href="../#pricing">Pricing</a></li>
-          <li><a href="../guide/">User Guide</a></li>
-          <li><a href="../privacy/">Privacy</a></li>
-          <li><a href="./" aria-current="page">Support</a></li>
-          <li><a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer">Get on Android</a></li>
-        </ul>
-      </nav>
+      </div>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
     <section class="page-hero">
       <div class="container">
-        <span class="pill pill-target">Support &amp; Technical Help</span>
-        <h1>Support &amp; Troubleshooting</h1>
-        <p>
+        <span class="pill pill-target" data-i18n="support.eyebrow">Support &amp; Technical Help</span>
+        <h1 data-i18n="support.title">Support &amp; Troubleshooting</h1>
+        <p data-i18n="support.desc">
           Need help calibrating a phone with a thick camera bump, restoring your one-time Pro Job-Site Toolkit purchase, or reporting a device-specific sensor quirk? Everything you need is right here.
         </p>
       </div>
@@ -72,14 +107,14 @@
                 <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
               </svg>
             </div>
-            <h2>Restoring Your Pro Purchase</h2>
-            <p>
+            <h2 data-i18n="support.c1Title">Restoring Your Pro Purchase</h2>
+            <p data-i18n-html="support.c1Desc">
               Your one-time <strong>Pro Job-Site Toolkit</strong> unlock (<code>pro_toolkit_unlock</code>) is tied to your Google Play account and restores automatically on reinstall or new Android devices.
             </p>
             <ul class="spec-list">
-              <li>Ensure you are signed into Google Play with the same Google account used for purchase</li>
-              <li>Open <strong>&#9776; &rarr; Unlock Pro Toolkit</strong> and tap <strong>Already purchased? Restore</strong></li>
-              <li>Once verified online once, Pro entitlement stays cached locally for 100% offline use</li>
+              <li data-i18n="support.c1b1">Ensure you are signed into Google Play with the same Google account used for purchase</li>
+              <li data-i18n-html="support.c1b2">Open <strong>&#9776; &rarr; Unlock Pro Toolkit</strong> and tap <strong>Already purchased? Restore</strong></li>
+              <li data-i18n="support.c1b3">Once verified online once, Pro entitlement stays cached locally for 100% offline use</li>
             </ul>
           </article>
 
@@ -89,13 +124,13 @@
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
               </svg>
             </div>
-            <h2>Report a Bug or Request a Feature</h2>
-            <p>
+            <h2 data-i18n="support.c2Title">Report a Bug or Request a Feature</h2>
+            <p data-i18n="support.c2Desc">
               Found an issue on a specific Android device or foldable screen? Let us know your device model, Android version, and steps to reproduce via GitHub Issues.
             </p>
             <div class="hero-actions" style="padding-block-start: 0.4rem;">
-              <a class="btn btn-primary" href="https://github.com/DDS-Solutions/Bubble-Level-Angle-Tape-Marketing/issues" rel="noopener noreferrer">Open Support Issue</a>
-              <a class="btn btn-secondary" href="../guide/#troubleshooting">Calibration &amp; TTS Tips</a>
+              <a class="btn btn-primary" href="https://github.com/DDS-Solutions/Bubble-Level-Angle-Tape-Marketing/issues" rel="noopener noreferrer" data-i18n="support.c2Btn1">Open Support Issue</a>
+              <a class="btn btn-secondary" href="../guide/#troubleshooting" data-i18n="support.c2Btn2">Calibration &amp; TTS Tips</a>
             </div>
           </article>
 
@@ -105,12 +140,12 @@
                 <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
               </svg>
             </div>
-            <h2>Technical Compatibility</h2>
+            <h2 data-i18n="support.c3Title">Technical Compatibility</h2>
             <ul class="spec-list">
-              <li><strong>Minimum OS:</strong> Android 12 (API 31) and higher</li>
-              <li><strong>Sensors:</strong> Accelerometer / Gravity / Rotation Vector sensors</li>
-              <li><strong>Camera:</strong> Optional &mdash; core spirit level, protractor, and gallery photo measuring work without camera permission</li>
-              <li><strong>Voice Readouts:</strong> Uses Android&rsquo;s built-in Text-to-Speech engine (offline voices supported)</li>
+              <li data-i18n-html="support.c3b1"><strong>Minimum OS:</strong> Android 12 (API 31) and higher</li>
+              <li data-i18n-html="support.c3b2"><strong>Sensors:</strong> Accelerometer / Gravity / Rotation Vector sensors</li>
+              <li data-i18n-html="support.c3b3"><strong>Camera:</strong> Optional &mdash; core spirit level, protractor, and gallery photo measuring work without camera permission</li>
+              <li data-i18n-html="support.c3b4"><strong>Voice Readouts:</strong> Native Android Text-to-Speech in 10 languages (offline voices supported; zero mic permission)</li>
             </ul>
           </article>
 
@@ -120,9 +155,9 @@
                 <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
             </div>
-            <h2>Accuracy &amp; Intended Use Notice</h2>
-            <p>
-              Accuracy depends on device sensor hardware, calibration, protective case or camera-bump geometry, and camera parallax in optical modes. <strong>DDS Level: Angle &amp; Tape</strong> is a field-reference utility and is not a certified surveying, engineering, safety, or legal-for-trade instrument. Always verify critical structural or safety-sensitive measurements with calibrated physical instruments.
+            <h2 data-i18n="support.c4Title">Accuracy &amp; Intended Use Notice</h2>
+            <p data-i18n="support.c4Desc">
+              Accuracy depends on device sensor hardware, calibration, protective case or camera-bump geometry, and camera parallax in optical modes. DDS Level: Angle &amp; Tape is a field-reference utility and is not a certified surveying, engineering, safety, or legal-for-trade instrument. Always verify critical structural or safety-sensitive measurements with calibrated physical instruments.
             </p>
           </article>
         </div>
@@ -133,16 +168,17 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="padding-block-start: 0;">
-        <p>&copy; 2026 DDS Solutions. All rights reserved. &middot; <a href="../">Home</a> &middot; <a href="../guide/">User Guide</a> &middot; <a href="../privacy/">Privacy Policy</a></p>
+        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../guide/" data-i18n="nav.guide">User Guide</a> &middot; <a href="../privacy/" data-i18n="nav.privacy">Privacy Policy</a></p>
         <div class="theme-switcher" role="group" aria-label="Site color theme">
-          <button type="button" data-scheme="system" aria-pressed="true">System</button>
-          <button type="button" data-scheme="dark" aria-pressed="false">Dark</button>
-          <button type="button" data-scheme="light" aria-pressed="false">Light</button>
+          <button type="button" data-scheme="system" aria-pressed="true" data-i18n="theme.system">System</button>
+          <button type="button" data-scheme="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+          <button type="button" data-scheme="light" aria-pressed="false" data-i18n="theme.light">Light</button>
         </div>
       </div>
     </div>
   </footer>
 
   <script type="module" src="../assets/js/site.js"></script>
+  <script type="module" src="../assets/js/i18n.js"></script>
 </body>
 </html>

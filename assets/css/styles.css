@@ -327,7 +327,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1rem;
   min-block-size: 4.25rem;
 }
 
@@ -364,6 +364,246 @@ a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.site-header:not(.is-wide) .site-nav {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.site-header:not(.is-wide) .site-menu {
+  pointer-events: auto;
+}
+
+.site-header.is-wide .site-nav {
+  margin-inline-start: auto;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.header-cta-desktop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 38px;
+  padding: 0.45rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.1;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.header-cta-desktop:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.site-header:not(.is-wide) .header-cta-desktop {
+  display: none;
+}
+
+.site-header.is-wide .menu-mobile-cta {
+  display: none;
+}
+
+/* Header Language Selector — Progressive base-select with graceful native fallback */
+.lang-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-icon {
+  position: absolute;
+  inset-inline-start: 0.6rem;
+  pointer-events: none;
+  color: var(--text-muted);
+  z-index: 1;
+  transition: color 0.15s ease;
+}
+
+.lang-picker:hover .lang-icon,
+.lang-picker:focus-within .lang-icon {
+  color: var(--accent);
+}
+
+.lang-select {
+  min-block-size: 38px;
+  padding-block: 0.4rem;
+  padding-inline-start: 2rem;
+  padding-inline-end: 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  cursor: pointer;
+  max-inline-size: 7.5rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lang-select:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-elevated);
+}
+
+@supports (appearance: base-select) {
+  .lang-select,
+  .lang-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .lang-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    inline-size: auto;
+    max-inline-size: none;
+    padding-inline-start: 2rem;
+    padding-inline-end: 0.6rem;
+  }
+
+  .lang-select selectedcontent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .lang-select selectedcontent .lang-code {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .lang-select selectedcontent .lang-name {
+    display: none;
+  }
+
+  .lang-select::picker-icon {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    transition: rotate 0.18s ease, color 0.15s ease;
+  }
+
+  .lang-select:open::picker-icon {
+    rotate: 180deg;
+    color: var(--accent);
+  }
+
+  .lang-select::picker(select) {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface-elevated);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    padding: 0.35rem;
+    margin-block: 0.4rem;
+    min-inline-size: 12rem;
+    inset-inline-end: anchor(right);
+    inset-inline-start: auto;
+    position-try-fallbacks: flip-inline, flip-block;
+  }
+
+  .lang-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .lang-select option .lang-code {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    min-inline-size: 1.55rem;
+  }
+
+  .lang-select option .lang-name {
+    color: var(--text);
+  }
+
+  .lang-select option:hover,
+  .lang-select option:focus-visible {
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+
+  .lang-select option:checked {
+    background: var(--accent-soft);
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .lang-select option:checked .lang-code {
+    color: var(--accent);
+  }
+
+  .lang-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lang-select::picker(select) {
+      transition: opacity 0.16s ease, translate 0.16s ease, display 0.16s ease, overlay 0.16s ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .lang-select::picker(select):popover-open {
+      opacity: 1;
+      translate: 0 0;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 0.65rem;
+  }
+
+  .site-logo-accent {
+    display: none;
+  }
+
+  .menu-button {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.88rem;
+  }
 }
 
 .menu-button {
@@ -2131,6 +2371,7 @@ dialog.app-dialog::backdrop {
   .doc-card,
   .phone-bezel,
   .carousel-nav-btn,
+  .lang-select,
   .accordion details {
     border: 1px solid CanvasText;
   }
@@ -2140,6 +2381,7 @@ dialog.app-dialog::backdrop {
   }
 
   .btn-primary,
+  .header-cta-desktop,
   .site-menu .nav-cta {
     border: 2px solid ButtonText;
   }

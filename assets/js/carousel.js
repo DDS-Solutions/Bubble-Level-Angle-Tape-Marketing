@@ -219,8 +219,10 @@ function setupCarousel(root) {
     updateMetaUI(landedIndex);
 
     if (hasUserInteracted && landedIndex !== settledIndex && statusEl) {
-      const title = slides[landedIndex].dataset.screenTitle || `Screen ${landedIndex + 1}`;
-      statusEl.textContent = `Screen ${landedIndex + 1} of ${count}: ${title}`;
+      const slide = slides[landedIndex];
+      const posLabel = slide.getAttribute("aria-label") || `${landedIndex + 1} / ${count}`;
+      const title = slide.dataset.screenTitle || `${landedIndex + 1}`;
+      statusEl.textContent = `${posLabel}: ${title}`;
     }
     settledIndex = landedIndex;
 
@@ -278,6 +280,15 @@ function setupCarousel(root) {
   // Initial silent sync + initial CSS order parking
   updateMetaUI(0);
   applyParking(0, { lockOverflow: false });
+
+  // Re-sync visible caption & marker labels whenever site language changes
+  window.addEventListener("dds:langchange", () => {
+    markers.forEach((btn, i) => {
+      const slide = slides[i];
+      btn.setAttribute("aria-label", slide.dataset.markerName || `Go to screen ${i + 1}`);
+    });
+    updateMetaUI(activeIndex);
+  });
 }
 
 initScreenCarousels();

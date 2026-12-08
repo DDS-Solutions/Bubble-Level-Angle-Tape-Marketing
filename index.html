@@ -10,10 +10,26 @@
       if (s === "dark" || s === "light") {
         document.querySelector('meta[name="color-scheme"]').content = s;
       }
+      const supported = ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"];
+      const qp = new URLSearchParams(location.search).get("lang");
+      const saved = localStorage.getItem("dds-lang");
+      const navs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      const pick = (v) => {
+        if (!v) return null;
+        const base = String(v).toLowerCase().split("-")[0];
+        return supported.includes(base) ? base : null;
+      };
+      let lang = pick(qp) || pick(saved);
+      if (!lang) {
+        for (const n of navs) { lang = pick(n); if (lang) break; }
+      }
+      lang = lang || "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
     } catch {}
   </script>
   <title>DDS Level: Angle &amp; Tape — Precision Spirit Level, Photo Protractor &amp; Optical Tape for Android</title>
-  <meta name="description" content="Ad-free Android spirit level, 360° protractor, 2-line photo protractor with 2.5× loupe, reference-scale optical tape measure, hands-free voice, and A4 PDF job-site reports. 100% offline. No subscriptions.">
+  <meta name="description" content="Ad-free Android spirit level, 360° protractor, 2-line photo protractor with 2.5× loupe, reference-scale optical tape measure, 10-language hands-free voice, and A4 PDF job-site reports. 100% offline. No subscriptions.">
   <meta name="theme-color" content="#101216">
   <link rel="canonical" href="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/">
   <link rel="manifest" href="manifest.webmanifest">
@@ -24,14 +40,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DDS Solutions">
   <meta property="og:title" content="DDS Level: Angle &amp; Tape — Precision Level. Zero Ads.">
-  <meta property="og:description" content="Precision Android spirit level, 360° protractor, 2-line photo protractor with 2.5× magnifier loupe, optical tape measure, hands-free voice &amp; multi-page PDF job reports. 100% offline.">
+  <meta property="og:description" content="Precision Android spirit level, 360° protractor, 2-line photo protractor with 2.5× magnifier loupe, optical tape measure, 10-language hands-free voice &amp; multi-page PDF job reports. 100% offline.">
   <meta property="og:url" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/">
   <meta property="og:image" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DDS Level: Angle &amp; Tape — Precision Level. Zero Ads.">
-  <meta name="twitter:description" content="100% offline Android spirit level, photo protractor, optical tape, hands-free voice &amp; PDF reports. No ads. No subscriptions.">
+  <meta name="twitter:description" content="100% offline Android spirit level, photo protractor, optical tape, 10-language hands-free voice &amp; PDF reports. No ads. No subscriptions.">
   <meta name="twitter:image" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png">
 
   <!-- Web Fonts with crisp system fallbacks -->
@@ -47,6 +63,7 @@
       "name": "DDS Level: Angle & Tape",
       "operatingSystem": "Android 12+",
       "applicationCategory": "UtilitiesApplication",
+      "inLanguage": ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"],
       "offers": [
         {
           "@type": "Offer",
@@ -65,12 +82,13 @@
         "@type": "Organization",
         "name": "DDS Solutions"
       },
-      "description": "Precision Android spirit level, 360-degree protractor, AR camera inclinometer, 2-line optical/photo protractor with 2.5x magnifier loupe, reference-scale optical tape measure, hands-free voice readouts, and multi-page A4 PDF job-site reports."
+      "description": "Precision Android spirit level, 360-degree protractor, AR camera inclinometer, 2-line optical/photo protractor with 2.5x magnifier loupe, reference-scale optical tape measure, 10-language hands-free voice readouts, and multi-page A4 PDF job-site reports."
     }
   </script>
 </head>
-<body>
-  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+<body data-i18n-base="assets/i18n" data-page="home">
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
+  <p id="i18n-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -80,6 +98,44 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#optical-lab" data-i18n="nav.optical">Optical Lab</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="guide/" data-i18n="nav.guide">User Guide</a></li>
+          <li><a href="privacy/" data-i18n="nav.privacy">Privacy</a></li>
+          <li><a href="support/" data-i18n="nav.support">Support</a></li>
+          <li class="menu-mobile-cta"><a class="nav-cta" href="#download" data-open-dialog="play-dialog" data-i18n="nav.cta">Get on Android</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-picker">
+          <label for="lang-select" class="visually-hidden" data-i18n="nav.langLabel">Language</label>
+          <svg class="lang-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <select id="lang-select" class="lang-select" name="lang" aria-label="Language">
+            <button>
+              <selectedcontent></selectedcontent>
+            </button>
+            <option value="en" lang="en"><span class="lang-code">EN</span> <span class="lang-name">English</span></option>
+            <option value="es" lang="es"><span class="lang-code">ES</span> <span class="lang-name">Español</span></option>
+            <option value="de" lang="de"><span class="lang-code">DE</span> <span class="lang-name">Deutsch</span></option>
+            <option value="fr" lang="fr"><span class="lang-code">FR</span> <span class="lang-name">Français</span></option>
+            <option value="pt" lang="pt"><span class="lang-code">PT</span> <span class="lang-name">Português</span></option>
+            <option value="it" lang="it"><span class="lang-code">IT</span> <span class="lang-name">Italiano</span></option>
+            <option value="nl" lang="nl"><span class="lang-code">NL</span> <span class="lang-name">Nederlands</span></option>
+            <option value="pl" lang="pl"><span class="lang-code">PL</span> <span class="lang-name">Polski</span></option>
+            <option value="ja" lang="ja"><span class="lang-code">JA</span> <span class="lang-name">日本語</span></option>
+            <option value="ko" lang="ko"><span class="lang-code">KO</span> <span class="lang-name">한국어</span></option>
+          </select>
+        </div>
+
+        <button type="button" class="nav-cta header-cta-desktop" data-open-dialog="play-dialog" data-i18n="nav.cta">Get on Android</button>
+
         <button
           class="menu-button"
           type="button"
@@ -92,19 +148,9 @@
             <line x1="3" y1="12" x2="21" y2="12"/>
             <line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
-          <span>Menu</span>
+          <span data-i18n="nav.menu">Menu</span>
         </button>
-
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#optical-lab">Optical Lab</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="guide/">User Guide</a></li>
-          <li><a href="privacy/">Privacy</a></li>
-          <li><a href="support/">Support</a></li>
-          <li><a class="nav-cta" href="#download" data-open-dialog="play-dialog">Get on Android</a></li>
-        </ul>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -114,17 +160,17 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-eyebrow">
-            <span class="pill pill-safe"><span class="status-dot" aria-hidden="true"></span>100% Offline &middot; Zero Ads</span>
-            <span class="pill">Android 12+ &middot; Material 3</span>
+            <span class="pill pill-safe"><span class="status-dot" aria-hidden="true"></span><span data-i18n="home.hero.badge1">100% Offline &middot; Zero Ads</span></span>
+            <span class="pill" data-i18n="home.hero.badge2">Android 12+ &middot; 10 Voice Languages</span>
           </div>
 
           <h1 class="hero-title">
-            Precision Level.<br>
-            <span class="accent-word">Zero Ads.</span>
+            <span data-i18n="home.hero.titleLine1">Precision Level.</span><br>
+            <span class="accent-word" data-i18n="home.hero.titleLine2">Zero Ads.</span>
           </h1>
 
-          <p class="hero-lead">
-            Turn your Android phone into a fast, offline-first job-site instrument: 2D bull&rsquo;s-eye spirit level, 360&deg; protractor, 2-line photo protractor with 2.5&times; magnifier loupe, reference-scale optical tape measure, hands-free voice readouts, and print-ready A4 PDF reports.
+          <p class="hero-lead" data-i18n="home.hero.lead">
+            Turn your Android phone into a fast, offline-first job-site instrument: 2D bull&rsquo;s-eye spirit level, 360&deg; protractor, 2-line photo protractor with 2.5&times; magnifier loupe, reference-scale optical tape measure, 10-language hands-free voice readouts, and print-ready A4 PDF reports.
           </p>
 
           <div class="hero-actions" id="download">
@@ -132,23 +178,23 @@
               <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M3.609 1.814 13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.997.609-1.335Zm11.31 11.31 2.755 2.756-10.42 5.936 7.665-8.692Zm3.924-2.237 2.415 1.376a1.25 1.25 0 0 1 0 2.174l-2.415 1.376-2.99-2.463 2.99-2.463ZM7.254 2.184l10.42 5.936-2.755 2.756-7.665-8.692Z"/>
               </svg>
-              Get on Google Play
+              <span data-i18n="home.hero.ctaPrimary">Get on Google Play</span>
             </button>
-            <a class="btn btn-secondary" href="guide/">Read User Guide</a>
+            <a class="btn btn-secondary" href="guide/" data-i18n="home.hero.ctaSecondary">Read User Guide</a>
           </div>
 
           <ul class="hero-proof" aria-label="Core trust highlights">
             <li>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              No subscriptions &mdash; pay once, own forever
+              <span data-i18n="home.hero.proof1">No subscriptions &mdash; pay once, own forever</span>
             </li>
             <li>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              No internet or location permission
+              <span data-i18n="home.hero.proof2">No internet, mic, or location permission</span>
             </li>
             <li>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Cancels phone camera bumps
+              <span data-i18n="home.hero.proof3">Cancels phone camera bumps</span>
             </li>
           </ul>
         </div>
@@ -157,12 +203,12 @@
         <section class="screen-carousel" aria-roledescription="carousel" aria-label="DDS Level Android app screens">
           <div class="carousel-stage">
             <div class="carousel-controls">
-              <button type="button" class="carousel-nav-btn" data-direction="previous" aria-label="Previous screen">
+              <button type="button" class="carousel-nav-btn" data-direction="previous" aria-label="Previous screen" data-i18n-aria="home.carousel.prev">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="15 18 9 12 15 6"/>
                 </svg>
               </button>
-              <button type="button" class="carousel-nav-btn" data-direction="next" aria-label="Next screen">
+              <button type="button" class="carousel-nav-btn" data-direction="next" aria-label="Next screen" data-i18n-aria="home.carousel.next">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="9 18 15 12 9 6"/>
                 </svg>
@@ -172,6 +218,7 @@
             <div class="phone-bezel">
               <div class="carousel-track" tabindex="0" role="group" aria-label="App screenshots">
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 10"
+                  data-i18n-slide="0"
                   data-marker-name="Show 2D Bull's-Eye Spirit Level"
                   data-screen-title="2D Bull's-Eye Spirit Level"
                   data-screen-desc="Simultaneous Pitch &amp; Roll leveling locked Spring Green at 0.0° with 1-tap unit cycling and glass controls.">
@@ -180,6 +227,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 10"
+                  data-i18n-slide="1"
                   data-marker-name="Show Dual Tubular Vials"
                   data-screen-title="Dual Orthogonal Tubular Vials"
                   data-screen-desc="1-tap switch to horizontal Orange Roll and vertical Yellow Pitch vials matched directly to digital readouts.">
@@ -188,6 +236,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 10"
+                  data-i18n-slide="2"
                   data-marker-name="Show 360° Protractor Dial &amp; Target Snap"
                   data-screen-title="360° Protractor &amp; Target Snap"
                   data-screen-desc="Full circular dial with Orange Angle and Yellow Tilt needles, lockable Center Hub, and custom 45.0° target marker.">
@@ -196,6 +245,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 10"
+                  data-i18n-slide="3"
                   data-marker-name="Show Camera &amp; Optical Tools Launcher"
                   data-screen-title="Camera &amp; Optical Tools"
                   data-screen-desc="1-tap rail launcher for AR Camera Inclinometer, 2-Line Optical Protractor, and Reference-Scale Optical Tape.">
@@ -204,6 +254,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 10"
+                  data-i18n-slide="4"
                   data-marker-name="Show 2-Line Photo Protractor"
                   data-screen-title="2-Line Optical / Photo Protractor"
                   data-screen-desc="Measure interior &amp; reflex angles over live camera or gallery photos with 2.5× loupe and instant ½ Miter readout.">
@@ -212,6 +263,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 10"
+                  data-i18n-slide="5"
                   data-marker-name="Show Reference-Scale Optical Tape Measure"
                   data-screen-title="Reference-Scale Optical Tape"
                   data-screen-desc="Calibrate against a credit card or custom object and measure spans in 1/16&Prime; fractional inches or metric.">
@@ -220,6 +272,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 10"
+                  data-i18n-slide="6"
                   data-marker-name="Show 2-Step 180° Reversal Calibration Wizard"
                   data-screen-title="2-Step Camera-Bump Calibration"
                   data-screen-desc="Rotate 180° on any flat surface to cancel out uneven rear camera bumps without needing a level reference.">
@@ -228,6 +281,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 10"
+                  data-i18n-slide="7"
                   data-marker-name="Show Measurement History &amp; PDF Reports"
                   data-screen-title="History &amp; A4 PDF Reports"
                   data-screen-desc="Review saved gravity and optical measurements and export multi-page A4 PDF job-site reports, CSV, or text.">
@@ -236,6 +290,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 of 10"
+                  data-i18n-slide="8"
                   data-marker-name="Show App Settings &amp; 4 Display Themes"
                   data-screen-title="Settings &amp; 4 Display Themes"
                   data-screen-desc="Orientation lock plus Workshop Dark, High-Contrast Outdoor, Direct Sunlight Light, and Colorblind-Safe palettes.">
@@ -244,6 +299,7 @@
                 </figure>
 
                 <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 of 10"
+                  data-i18n-slide="9"
                   data-marker-name="Show Navigation Drawer"
                   data-screen-title="Organized Instrument Drawer"
                   data-screen-desc="Direct access to Optical tools, Auto-Hold Freeze, Spoken Voice Readouts, Calibration Wizard, and Settings.">
@@ -272,20 +328,20 @@
     <section class="metrics-band" aria-label="Key technical specifications">
       <div class="container metrics-grid">
         <div class="metric-item">
-          <span class="metric-value">0 Ads &amp; Trackers</span>
-          <span class="metric-label">Zero ad SDKs, zero analytics, zero internet permission</span>
+          <span class="metric-value" data-i18n="home.metrics.m1v">0 Ads &amp; Trackers</span>
+          <span class="metric-label" data-i18n="home.metrics.m1l">Zero ad SDKs, zero analytics, zero internet permission</span>
         </div>
         <div class="metric-item">
-          <span class="metric-value">4 Trade Units</span>
-          <span class="metric-label">Degrees (&deg;), Slope (%), Roof Pitch (:12), mm/m</span>
+          <span class="metric-value" data-i18n="home.metrics.m2v">4 Trade Units</span>
+          <span class="metric-label" data-i18n="home.metrics.m2l">Degrees (&deg;), Slope (%), Roof Pitch (:12), mm/m</span>
         </div>
         <div class="metric-item">
-          <span class="metric-value">2.5&times; Loupe + &frac12; Miter</span>
-          <span class="metric-label">Pixel-accurate 2-line optical protractor &amp; tape</span>
+          <span class="metric-value" data-i18n="home.metrics.m3v">10 Voice Languages</span>
+          <span class="metric-label" data-i18n="home.metrics.m3l">Localized TTS, final-settle &amp; Volume-key readouts</span>
         </div>
         <div class="metric-item">
-          <span class="metric-value">$3.99 Once</span>
-          <span class="metric-label">Generous free core; optional lifetime Pro toolkit</span>
+          <span class="metric-value" data-i18n="home.metrics.m4v">$3.99 Once</span>
+          <span class="metric-label" data-i18n="home.metrics.m4l">Generous free core; optional lifetime Pro toolkit</span>
         </div>
       </div>
     </section>
@@ -294,9 +350,9 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-head">
-          <span class="pill pill-accent">Core Precision Instruments</span>
-          <h2 class="section-title">Engineered like a physical tool, not adware.</h2>
-          <p class="section-desc">
+          <span class="pill pill-accent" data-i18n="home.features.eyebrow">Core Precision Instruments</span>
+          <h2 class="section-title" data-i18n="home.features.title">Engineered like a physical tool, not adware.</h2>
+          <p class="section-desc" data-i18n="home.features.desc">
             Every sensor mode opens instantaneously with zero splash bloat, hardware-calibrated accuracy, and color-matched telemetry designed for workshops, ladders, and rooftops.
           </p>
         </div>
@@ -308,14 +364,14 @@
                 <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/>
               </svg>
             </div>
-            <h3>2D Bull&rsquo;s-Eye Level &amp; Dual Orthogonal Vials</h3>
-            <p>
+            <h3 data-i18n="home.features.c1Title">2D Bull&rsquo;s-Eye Level &amp; Dual Orthogonal Vials</h3>
+            <p data-i18n="home.features.c1Desc">
               Switch with one tap between simultaneous 2-axis flat surface leveling and traditional horizontal/vertical tubular vials. Pitch indicators (Yellow) and Roll indicators (Orange) lock cleanly to Spring Green within &plusmn;0.5&deg; with anti-flicker hysteresis.
             </p>
             <ul class="spec-list">
-              <li>1-tap unit cycling between <code>&deg;</code>, <code>%</code>, <code>Rise:12</code>, and <code>mm/m</code></li>
-              <li>Relative Zero (Tare) with <code>REL</code> badge to compare any two sloped surfaces</li>
-              <li>3 low-pass sensor damping presets: Responsive, Balanced, and Construction</li>
+              <li data-i18n-html="home.features.c1b1">1-tap unit cycling between <code>&deg;</code>, <code>%</code>, <code>Rise:12</code>, and <code>mm/m</code></li>
+              <li data-i18n-html="home.features.c1b2">Relative Zero (Tare) with <code>REL</code> badge to compare any two sloped surfaces</li>
+              <li data-i18n="home.features.c1b3">3 low-pass sensor damping presets: Responsive, Balanced, and Construction</li>
             </ul>
           </article>
 
@@ -325,14 +381,14 @@
                 <circle cx="12" cy="12" r="9"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="2.5"/>
               </svg>
             </div>
-            <h3>360&deg; Protractor Dial &amp; Target Snap</h3>
-            <p>
+            <h3 data-i18n="home.features.c2Title">360&deg; Protractor Dial &amp; Target Snap</h3>
+            <p data-i18n="home.features.c2Desc">
               Rest any phone edge against walls, rafters, or conduit. Tap the Center Hub to lock/unlock the live reading, or long-press the hub to swap between Angle (Orange) and Tilt (Yellow) in Portrait or Landscape.
             </p>
             <ul class="spec-list">
-              <li>Custom target angle snapping across <code>0&deg;&ndash;360&deg;</code></li>
-              <li>Visual, haptic, and acoustic sonar confirmation on target lock</li>
-              <li>1-tap locked Portrait &harr; Landscape layout synchronization</li>
+              <li data-i18n-html="home.features.c2b1">Custom target angle snapping across <code>0&deg;&ndash;360&deg;</code></li>
+              <li data-i18n="home.features.c2b2">Visual, haptic, and acoustic sonar confirmation on target lock</li>
+              <li data-i18n="home.features.c2b3">1-tap locked Portrait &harr; Landscape layout synchronization</li>
             </ul>
           </article>
 
@@ -342,22 +398,22 @@
                 <path d="M21 12a9 9 0 1 1-9-9"/><polyline points="21 3 21 9 15 9"/>
               </svg>
             </div>
-            <h3>2-Step 180&deg; Reversal Calibration Wizard</h3>
-            <p>
+            <h3 data-i18n="home.features.c3Title">2-Step 180&deg; Reversal Calibration Wizard</h3>
+            <p data-i18n-html="home.features.c3Desc">
               Modern phone camera bumps ruin naive bubble levels. Our 2-Step Reversal Wizard reconstructs 3D unit gravity vectors (<code>g1 + g2</code>) to mathematically cancel out camera-bump tilt on <strong>any</strong> flat surface&mdash;even a sloped table or floor.
             </p>
             <div class="calibration-diagram" aria-label="2-step reversal calibration process">
               <div class="cal-step">
-                <strong>STEP 1</strong>
-                <span>Lay phone flat &amp; sample 1.0s</span>
+                <strong data-i18n="home.features.cal1Title">STEP 1</strong>
+                <span data-i18n="home.features.cal1Desc">Lay phone flat &amp; sample 1.0s</span>
               </div>
               <div class="cal-step">
-                <strong>STEP 2</strong>
-                <span>Rotate 180&deg; on exact same spot</span>
+                <strong data-i18n="home.features.cal2Title">STEP 2</strong>
+                <span data-i18n="home.features.cal2Desc">Rotate 180&deg; on exact same spot</span>
               </div>
               <div class="cal-step cal-result">
-                <strong>TRUE ZERO</strong>
-                <span>Camera bump offset cancelled</span>
+                <strong data-i18n="home.features.cal3Title">TRUE ZERO</strong>
+                <span data-i18n="home.features.cal3Desc">Camera bump offset cancelled</span>
               </div>
             </div>
           </article>
@@ -368,14 +424,14 @@
                 <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
               </svg>
             </div>
-            <h3>AR Camera Inclinometer &amp; Stamped Proof</h3>
-            <p>
+            <h3 data-i18n="home.features.c4Title">AR Camera Inclinometer &amp; Stamped Proof</h3>
+            <p data-i18n="home.features.c4Desc">
               Project live spirit levels and 360&deg; protractor dials straight over a CameraX viewfinder to sight distant rooflines, driveways, or wall frames&mdash;then capture telemetry-stamped JPEGs directly to Measurement History.
             </p>
             <ul class="spec-list">
-              <li>Cycleable optical guides: Theodolite Reticle, Vertical Plumb Line &amp; Framing/Tile Grid</li>
-              <li><code>SIGHT</code> / <code>FROZEN</code> optical angle freeze + job-site flashlight torch</li>
-              <li>Re-open any saved photo later to measure new corners with 2-Line Optical rays</li>
+              <li data-i18n="home.features.c4b1">Cycleable optical guides: Theodolite Reticle, Vertical Plumb Line &amp; Framing/Tile Grid</li>
+              <li data-i18n-html="home.features.c4b2"><code>SIGHT</code> / <code>FROZEN</code> optical angle freeze + job-site flashlight torch</li>
+              <li data-i18n="home.features.c4b3">Re-open any saved photo later to measure new corners with 2-Line Optical rays</li>
             </ul>
           </article>
         </div>
@@ -386,19 +442,19 @@
     <section class="section section-alt" id="optical-lab">
       <div class="container">
         <div class="section-head">
-          <span class="pill pill-target">Beyond Gravity Sensors</span>
-          <h2 class="section-title">What ordinary bubble levels simply can&rsquo;t do.</h2>
-          <p class="section-desc">
+          <span class="pill pill-target" data-i18n="home.lab.eyebrow">Beyond Gravity Sensors</span>
+          <h2 class="section-title" data-i18n="home.lab.title">What ordinary bubble levels simply can&rsquo;t do.</h2>
+          <p class="section-desc" data-i18n="home.lab.desc">
             Explore the four signature field workflows built natively into DDS Level: Angle &amp; Tape&mdash;with zero third-party SDK bloat and full offline reliability.
           </p>
         </div>
 
         <div class="tabs-shell" data-tabs>
           <div class="tablist-scroller" role="tablist" aria-label="Advanced instrument workflows">
-            <button type="button" role="tab" id="tab-optical" aria-selected="true" tabindex="0">2-Line Photo Protractor</button>
-            <button type="button" role="tab" id="tab-tape" aria-selected="false" tabindex="-1">Optical Tape Measure</button>
-            <button type="button" role="tab" id="tab-handsfree" aria-selected="false" tabindex="-1">Hands-Free Voice &amp; Auto-Hold</button>
-            <button type="button" role="tab" id="tab-pdf" aria-selected="false" tabindex="-1">PDF Job-Site Reports</button>
+            <button type="button" role="tab" id="tab-optical" aria-selected="true" tabindex="0" data-i18n="home.lab.t1">2-Line Photo Protractor</button>
+            <button type="button" role="tab" id="tab-tape" aria-selected="false" tabindex="-1" data-i18n="home.lab.t2">Optical Tape Measure</button>
+            <button type="button" role="tab" id="tab-handsfree" aria-selected="false" tabindex="-1" data-i18n="home.lab.t3">Hands-Free Voice &amp; Auto-Hold</button>
+            <button type="button" role="tab" id="tab-pdf" aria-selected="false" tabindex="-1" data-i18n="home.lab.t4">PDF Job-Site Reports</button>
           </div>
 
           <div class="tab-panels-stack">
@@ -406,16 +462,16 @@
             <div role="tabpanel" aria-labelledby="tab-optical" tabindex="0">
               <div class="tab-panel-inner">
                 <div class="tab-panel-copy">
-                  <span class="pill pill-target">Non-Gravity Angles</span>
-                  <h3>Measure any corner, miter, or photo to the pixel.</h3>
-                  <p>
+                  <span class="pill pill-target" data-i18n="home.lab.p1Badge">Non-Gravity Angles</span>
+                  <h3 data-i18n="home.lab.p1Title">Measure any corner, miter, or photo to the pixel.</h3>
+                  <p data-i18n-html="home.lab.p1Desc">
                     Gravity sensors only read relative to horizontal or vertical. Place three precision handles (Vertex <code>V</code>, Ray <code>A</code>, Ray <code>B</code>) over Live Camera, a Frozen Frame, or any Gallery Photo (via Android&rsquo;s zero-permission Photo Picker) to measure interior (<code>0&deg;&ndash;180&deg;</code>) and reflex (<code>180&deg;&ndash;360&deg;</code>) corners.
                   </p>
                   <ul class="spec-list">
-                    <li><strong>2.5&times; Magnifier Loupe</strong> offset above your thumb + <code>1&times;&ndash;6&times;</code> pinch-zoom &amp; pan</li>
-                    <li><strong>Instant &frac12; Miter (<code>&theta;/2</code>)</strong> &amp; supplementary readout for crown molding and trim saws</li>
-                    <li>Standard angles (<code>30&deg;, 45&deg;, 60&deg;, 90&deg;, 120&deg;, 135&deg;, 150&deg;, 180&deg;</code>) highlight Green within &plusmn;0.5&deg;</li>
-                    <li>Burns rays, shaded arc, miter badge, and timestamp straight onto saved JPEGs</li>
+                    <li data-i18n-html="home.lab.p1b1"><strong>2.5&times; Magnifier Loupe</strong> offset above your thumb + <code>1&times;&ndash;6&times;</code> pinch-zoom &amp; pan</li>
+                    <li data-i18n-html="home.lab.p1b2"><strong>Instant &frac12; Miter (<code>&theta;/2</code>)</strong> &amp; supplementary readout for crown molding and trim saws</li>
+                    <li data-i18n-html="home.lab.p1b3">Standard angles (<code>30&deg;, 45&deg;, 60&deg;, 90&deg;, 120&deg;, 135&deg;, 150&deg;, 180&deg;</code>) highlight Green within &plusmn;0.5&deg;</li>
+                    <li data-i18n="home.lab.p1b4">Burns rays, shaded arc, miter badge, and timestamp straight onto saved JPEGs</li>
                   </ul>
                 </div>
                 <div class="tab-visual" aria-label="2-Line Optical Protractor telemetry preview">
@@ -436,7 +492,7 @@
                       <span>SUPPLEMENTARY (180&deg; &minus; &theta;)</span>
                       <strong>88.6&deg;</strong>
                     </div>
-                    <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.2rem;">
+                    <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.2rem;" data-i18n="home.lab.p1Foot">
                       Aspect-ratio-safe pixel-space math &middot; Works on Live Camera, Frozen Frame, Gallery, or History Photos
                     </p>
                   </div>
@@ -448,16 +504,16 @@
             <div role="tabpanel" aria-labelledby="tab-tape" hidden="until-found">
               <div class="tab-panel-inner">
                 <div class="tab-panel-copy">
-                  <span class="pill pill-safe">Reference-Scale Distance</span>
-                  <h3>Measure spans on live frames or saved photos.</h3>
-                  <p>
+                  <span class="pill pill-safe" data-i18n="home.lab.p2Badge">Reference-Scale Distance</span>
+                  <h3 data-i18n="home.lab.p2Title">Measure spans on live frames or saved photos.</h3>
+                  <p data-i18n="home.lab.p2Desc">
                     Left your physical tape in the truck or need dimensions off a site photo? Set a known reference object in the same plane, lock the Yellow dashed reference bar, and drag the Green measurement bar across any opening, gap, or board.
                   </p>
                   <ul class="spec-list">
-                    <li>Built-in presets: <strong>Credit Card (85.6 mm)</strong>, US Dollar Bill, Light Switch Plate, US Letter, A4 Sheet, US Quarter, or Custom length</li>
-                    <li><strong>1-tap Fractional Inches (<code>1/16&Prime;</code>) &harr; Metric (<code>mm / cm / m</code>)</strong> toggle</li>
-                    <li>Floating Green midpoint callout pill burned cleanly onto stamped proof JPEGs</li>
-                    <li>Zero cloud upload&mdash;all image scaling runs locally on-device</li>
+                    <li data-i18n-html="home.lab.p2b1">Built-in presets: <strong>Credit Card (85.6 mm)</strong>, US Dollar Bill, Light Switch Plate, US Letter, A4 Sheet, US Quarter, or Custom length</li>
+                    <li data-i18n-html="home.lab.p2b2"><strong>1-tap Fractional Inches (<code>1/16&Prime;</code>) &harr; Metric (<code>mm / cm / m</code>)</strong> toggle</li>
+                    <li data-i18n="home.lab.p2b3">Floating Green midpoint callout pill burned cleanly onto stamped proof JPEGs</li>
+                    <li data-i18n="home.lab.p2b4">Zero cloud upload&mdash;all image scaling runs locally on-device</li>
                   </ul>
                 </div>
                 <div class="tab-visual" aria-label="Optical Tape Measure workflow preview">
@@ -478,7 +534,7 @@
                       <span>MEASURED SPAN (METRIC)</span>
                       <strong>363.5 mm (36.4 cm)</strong>
                     </div>
-                    <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.2rem;">
+                    <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.2rem;" data-i18n="home.lab.p2Foot">
                       Save stamped optical distance proofs straight into your job-site History &amp; PDF reports
                     </p>
                   </div>
@@ -486,38 +542,39 @@
               </div>
             </div>
 
-            <!-- Panel 3: Hands-Free Voice & Auto-Hold -->
+            <!-- Panel 3: Hands-Free Voice & Auto-Hold (Updated with Dec 8 Android features!) -->
             <div role="tabpanel" aria-labelledby="tab-handsfree" hidden="until-found">
               <div class="tab-panel-inner">
                 <div class="tab-panel-copy">
-                  <span class="pill pill-warning">Eyes-Free Job-Site Operation</span>
-                  <h3>Level an RV solo or check overhead joists without looking.</h3>
-                  <p>
-                    Pair our 5-state <strong>Auto-Hold Motion Freeze</strong> detector with independent <strong>Spoken Angle Readouts (Android TTS)</strong> so you never fumble for a lock button while holding a beam or backing onto leveling blocks.
+                  <span class="pill pill-warning" data-i18n="home.lab.p3Badge">10-Language Eyes-Free Operation</span>
+                  <h3 data-i18n="home.lab.p3Title">Level an RV solo or check overhead joists without looking.</h3>
+                  <p data-i18n="home.lab.p3Desc">
+                    Pair our 5-state Auto-Hold Motion Freeze detector with localized 10-language Spoken Angle Readouts (Android TTS) featuring automatic final-settle announcements and instant on-demand hardware Volume-key triggers.
                   </p>
                   <ul class="spec-list">
-                    <li><strong>Auto-Hold:</strong> Long-press Lock to arm; latches after <code>0.8s / 1.2s / 1.8s</code> steady dwell with distinct double-pulse vibration and <code>&ge;3&deg;</code> re-arm hysteresis</li>
-                    <li><strong>Spoken Voice TTS:</strong> Long-press Audio FAB to hear unit-aware directional cues (<em>&ldquo;Left 2.4 degrees&rdquo;</em>, <em>&ldquo;Level&rdquo;</em>, <em>&ldquo;Locked&rdquo;</em>) with anti-spam gating &amp; proximity-tone ducking</li>
-                    <li><strong>4 Acoustic Profiles:</strong> Classic Sonar, High Chirp, Subtle Pip, and Melodic Chime + Dynamic Pitch Escalation</li>
+                    <li data-i18n-html="home.lab.p3b1"><strong>10 Native Voice Languages &amp; Accents:</strong> English (US/UK/AU/CA/IN), Spanish, German, French, Portuguese, Italian, Dutch, Polish, Japanese &amp; Korean</li>
+                    <li data-i18n-html="home.lab.p3b2"><strong>Automatic Final-Settle &amp; On-Demand Readout:</strong> Always speaks the final settled reading once (<code>~0.9s</code> dwell); tap the readout / <code>VOICE</code> badge or <strong>short-press Volume Up/Down</strong> to speak immediately (hold Volume to adjust volume)</li>
+                    <li data-i18n-html="home.lab.p3b3"><strong>Auto-Hold Motion Freeze:</strong> Long-press Lock to arm; latches after <code>0.8s / 1.2s / 1.8s</code> steady dwell with double-pulse vibration &amp; <code>&ge;3&deg;</code> re-arm hysteresis</li>
+                    <li data-i18n-html="home.lab.p3b4"><strong>1-Tap Audio Cycle &amp; 4 Sonar Profiles:</strong> Tap Audio FAB to cycle Muted &rarr; Sound &rarr; Voice &rarr; Muted (long-press for Sound + Voice with automatic tone ducking)</li>
                   </ul>
                 </div>
                 <div class="tab-visual" aria-label="Hands-free voice and Auto-Hold telemetry preview">
                   <div class="tab-visual-header">
-                    <span>HANDS-FREE TELEMETRY</span>
+                    <span>HANDS-FREE TTS &middot; 10 LANGUAGES</span>
                     <span style="color: #00e5ff;">VOICE + AUTO-HOLD</span>
                   </div>
                   <div style="display: grid; gap: 0.65rem;">
                     <div style="padding: 0.7rem 0.85rem; border-radius: 10px; background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3);">
-                      <div style="font-size: 0.72rem; color: #00e5ff; margin-bottom: 0.25rem;">ANDROID TTS &middot; EVERY 3S</div>
+                      <div style="font-size: 0.72rem; color: #00e5ff; margin-bottom: 0.25rem;">FINAL-SETTLE &amp; ON-DEMAND TTS</div>
                       <div>&ldquo;Left 1.8 degrees &hellip; Level. Locked at 0.0 degrees.&rdquo;</div>
                     </div>
                     <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(0,230,118,0.12); border: 1px solid rgba(0,230,118,0.35);">
-                      <span>AUTO-HOLD DWELL</span>
-                      <strong style="color: #00e676;">1.2s BALANCED &middot; LATCHED</strong>
+                      <span>VOLUME KEY SHORT-PRESS</span>
+                      <strong style="color: #00e676;">SPEAK NOW (ZERO MIC)</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);">
-                      <span>RELEASE MODE</span>
-                      <strong>Tap to Release / Auto (&ge;15&deg;)</strong>
+                      <span>AUTO-HOLD DWELL</span>
+                      <strong>0.8s / 1.2s / 1.8s</strong>
                     </div>
                   </div>
                 </div>
@@ -528,16 +585,16 @@
             <div role="tabpanel" aria-labelledby="tab-pdf" hidden="until-found">
               <div class="tab-panel-inner">
                 <div class="tab-panel-copy">
-                  <span class="pill pill-accent">Client-Ready Documentation</span>
-                  <h3>Generate print-ready multi-page A4 PDF inspection reports offline.</h3>
-                  <p>
+                  <span class="pill pill-accent" data-i18n="home.lab.p4Badge">Client-Ready Documentation</span>
+                  <h3 data-i18n="home.lab.p4Title">Generate print-ready multi-page A4 PDF inspection reports offline.</h3>
+                  <p data-i18n-html="home.lab.p4Desc">
                     Select any gravity, optical angle, or optical tape entries from your 100-entry Measurement History, add a Job Title and inspector notes, and share a crisp multi-page A4 PDF built with native Android <code>PdfDocument</code>&mdash;zero external SDKs, zero cloud servers.
                   </p>
                   <ul class="spec-list">
-                    <li>Dark slate banner header, job metadata, summary counts, and <code>Page X of Y</code> footers</li>
-                    <li>Embeds stamped job-site photo thumbnails right beside timestamps and notes</li>
-                    <li>Also exports formula-injection-safe <strong>CSV</strong> spreadsheets and clean plain-text logs via Android <code>FileProvider</code></li>
-                    <li>Undo deletion in History with automatic orphaned-photo cleanup</li>
+                    <li data-i18n-html="home.lab.p4b1">Dark slate banner header, job metadata, summary counts, and <code>Page X of Y</code> footers</li>
+                    <li data-i18n="home.lab.p4b2">Embeds stamped job-site photo thumbnails right beside timestamps and notes</li>
+                    <li data-i18n-html="home.lab.p4b3">Also exports formula-injection-safe <strong>CSV</strong> spreadsheets and clean plain-text logs via Android <code>FileProvider</code></li>
+                    <li data-i18n="home.lab.p4b4">Undo deletion in History with automatic orphaned-photo cleanup</li>
                   </ul>
                 </div>
                 <div class="tab-visual" aria-label="Sample PDF job-site report preview">
@@ -582,9 +639,9 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <span class="pill">Job-Site Visibility &amp; Accessibility</span>
-          <h2 class="section-title">Four purpose-built themes&mdash;including Colorblind-Safe free.</h2>
-          <p class="section-desc">
+          <span class="pill" data-i18n="home.themes.eyebrow">Job-Site Visibility &amp; Accessibility</span>
+          <h2 class="section-title" data-i18n="home.themes.title">Four purpose-built themes&mdash;including Colorblind-Safe free.</h2>
+          <p class="section-desc" data-i18n="home.themes.desc">
             Whether you are in a dim basement, on a sun-drenched metal roof, or prefer a universal Okabe-Ito colorblind-safe palette, every instrument stays razor-legible.
           </p>
         </div>
@@ -599,10 +656,10 @@
             </div>
             <div class="theme-card-body">
               <div class="theme-card-head">
-                <h3>Workshop Dark</h3>
-                <span class="pill pill-safe">Free</span>
+                <h3 data-i18n="home.themes.t1Title">Workshop Dark</h3>
+                <span class="pill pill-safe" data-i18n="common.free">Free</span>
               </div>
-              <p>Low-glare dark charcoal glass with Safety Orange Roll/Angle, Vivid Yellow Pitch/Tilt, and Spring Green level confirmation.</p>
+              <p data-i18n="home.themes.t1Desc">Low-glare dark charcoal glass with Safety Orange Roll/Angle, Vivid Yellow Pitch/Tilt, and Spring Green level confirmation.</p>
             </div>
           </article>
 
@@ -615,10 +672,10 @@
             </div>
             <div class="theme-card-body">
               <div class="theme-card-head">
-                <h3>Colorblind-Safe</h3>
-                <span class="pill pill-safe">Free</span>
+                <h3 data-i18n="home.themes.t2Title">Colorblind-Safe</h3>
+                <span class="pill pill-safe" data-i18n="common.free">Free</span>
               </div>
-              <p>Universal Okabe-Ito palette replacing red/green cues with high-contrast Sky Blue, Amber-Orange, and Magenta-Rose.</p>
+              <p data-i18n="home.themes.t2Desc">Universal Okabe-Ito palette replacing red/green cues with high-contrast Sky Blue, Amber-Orange, and Magenta-Rose.</p>
             </div>
           </article>
 
@@ -631,10 +688,10 @@
             </div>
             <div class="theme-card-body">
               <div class="theme-card-head">
-                <h3>Direct Sunlight</h3>
-                <span class="pill pill-accent">Pro</span>
+                <h3 data-i18n="home.themes.t3Title">Direct Sunlight</h3>
+                <span class="pill pill-accent" data-i18n="common.pro">Pro</span>
               </div>
-              <p>High-luminance matte light surface with WCAG AA deep orange, deep amber, and emerald accents for harsh midday sun.</p>
+              <p data-i18n="home.themes.t3Desc">High-luminance matte light surface with WCAG AA deep orange, deep amber, and emerald accents for harsh midday sun.</p>
             </div>
           </article>
 
@@ -647,10 +704,10 @@
             </div>
             <div class="theme-card-body">
               <div class="theme-card-head">
-                <h3>High-Contrast</h3>
-                <span class="pill pill-accent">Pro</span>
+                <h3 data-i18n="home.themes.t4Title">High-Contrast</h3>
+                <span class="pill pill-accent" data-i18n="common.pro">Pro</span>
               </div>
-              <p>Pure OLED pitch-black background with bold white borders, Safety Yellow primary arcs, Cyan pitch, and Neon Green lock.</p>
+              <p data-i18n="home.themes.t4Desc">Pure OLED pitch-black background with bold white borders, Safety Yellow primary arcs, Cyan pitch, and Neon Green lock.</p>
             </div>
           </article>
         </div>
@@ -661,26 +718,26 @@
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="pill">Field-Tested Use Cases</span>
-          <h2 class="section-title">Built for tradespeople, inspectors, RV owners &amp; serious DIYers.</h2>
+          <span class="pill" data-i18n="home.trades.eyebrow">Field-Tested Use Cases</span>
+          <h2 class="section-title" data-i18n="home.trades.title">Built for tradespeople, inspectors, RV owners &amp; serious DIYers.</h2>
         </div>
 
         <div class="trades-grid">
           <article class="card reveal">
-            <h3>Finish Carpentry &amp; Trim</h3>
-            <p>Snap a photo of an out-of-square 91.4&deg; drywall corner, zoom in with the 2.5&times; loupe, and read the exact <code>45.7&deg;</code> miter saw cut immediately.</p>
+            <h3 data-i18n="home.trades.u1Title">Finish Carpentry &amp; Trim</h3>
+            <p data-i18n-html="home.trades.u1Desc">Snap a photo of an out-of-square 91.4&deg; drywall corner, zoom in with the 2.5&times; loupe, and read the exact <code>45.7&deg;</code> miter saw cut immediately.</p>
           </article>
           <article class="card reveal">
-            <h3>Roofing &amp; Framing</h3>
-            <p>Switch to <code>Rise:12</code> Roof Pitch, sight distant gables with the AR Theodolite Reticle, and snap to <code>45.0&deg;</code> or custom rafter angles.</p>
+            <h3 data-i18n="home.trades.u2Title">Roofing &amp; Framing</h3>
+            <p data-i18n-html="home.trades.u2Desc">Switch to <code>Rise:12</code> Roof Pitch, sight distant gables with the AR Theodolite Reticle, and snap to <code>45.0&deg;</code> or custom rafter angles.</p>
           </article>
           <article class="card reveal">
-            <h3>Home Inspection &amp; Punch Lists</h3>
-            <p>Capture telemetry-stamped proof photos of sloped floors or stairs, organize up to 100 entries, and email a multi-page A4 PDF report before leaving the site.</p>
+            <h3 data-i18n="home.trades.u3Title">Home Inspection &amp; Punch Lists</h3>
+            <p data-i18n="home.trades.u3Desc">Capture telemetry-stamped proof photos of sloped floors or stairs, organize up to 100 entries, and email a multi-page A4 PDF report before leaving the site.</p>
           </article>
           <article class="card reveal">
-            <h3>Solo RV &amp; Van Leveling</h3>
-            <p>Set your phone on the counter, enable Spoken Voice Readouts, and listen from the driver&rsquo;s seat as you pull onto leveling blocks&mdash;completely offline at remote sites.</p>
+            <h3 data-i18n="home.trades.u4Title">Solo RV &amp; Van Leveling</h3>
+            <p data-i18n="home.trades.u4Desc">Set your phone on the counter, enable 10-language Spoken Voice Readouts, and listen from the driver&rsquo;s seat as you pull onto leveling blocks&mdash;completely offline at remote sites.</p>
           </article>
         </div>
       </div>
@@ -690,9 +747,9 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-head centered">
-          <span class="pill pill-safe">No Subscriptions &middot; Zero Ads</span>
-          <h2 class="section-title">Generous free core. Honest one-time Pro upgrade.</h2>
-          <p class="section-desc">
+          <span class="pill pill-safe" data-i18n="home.pricing.eyebrow">No Subscriptions &middot; Zero Ads</span>
+          <h2 class="section-title" data-i18n="home.pricing.title">Generous free core. Honest one-time Pro upgrade.</h2>
+          <p class="section-desc" data-i18n="home.pricing.desc">
             Core leveling, all 4 trade units, 2-Step Camera-Bump Calibration, and Colorblind-Safe mode are 100% free forever with zero ads. Upgrade once if you need full job-site reporting and hands-free automation.
           </p>
         </div>
@@ -700,110 +757,110 @@
         <div class="pricing-cards">
           <article class="price-card reveal">
             <div>
-              <span class="pill pill-safe">Free Forever</span>
-              <h3 style="margin-top: 0.75rem; font-size: 1.45rem;">Precision Core</h3>
+              <span class="pill pill-safe" data-i18n="home.pricing.freeBadge">Free Forever</span>
+              <h3 style="margin-top: 0.75rem; font-size: 1.45rem;" data-i18n="home.pricing.freeTitle">Precision Core</h3>
             </div>
             <div class="price-amount">
               <span class="price-figure">$0</span>
-              <span class="price-cadence">Zero ads &middot; No account required</span>
+              <span class="price-cadence" data-i18n="home.pricing.freeCadence">Zero ads &middot; No account required</span>
             </div>
-            <p style="color: var(--text-secondary);">Everything you need for daily leveling, calibration, and trying out optical photo measurement on the job.</p>
+            <p style="color: var(--text-secondary);" data-i18n="home.pricing.freeDesc">Everything you need for daily leveling, calibration, and trying out optical photo measurement on the job.</p>
             <ul class="spec-list">
-              <li>2D Bull&rsquo;s-Eye, Dual Tubular Vials &amp; 360&deg; Protractor Dial</li>
-              <li>All 4 Trade Units (<code>&deg;</code>, <code>%</code>, <code>Rise:12</code>, <code>mm/m</code>) &amp; Tare (<code>REL</code>)</li>
-              <li>1-Tap &amp; 2-Step 180&deg; Reversal Calibration Wizard</li>
-              <li>Live AR Camera, 2-Line Optical Protractor &amp; Tape + <strong>3 free stamped photo saves</strong></li>
-              <li>Workshop Dark + Colorblind-Safe (Okabe-Ito) themes &amp; Classic Sonar</li>
-              <li>Last 10 History entries + plain-text sharing</li>
+              <li data-i18n="home.pricing.fb1">2D Bull&rsquo;s-Eye, Dual Tubular Vials &amp; 360&deg; Protractor Dial</li>
+              <li data-i18n-html="home.pricing.fb2">All 4 Trade Units (<code>&deg;</code>, <code>%</code>, <code>Rise:12</code>, <code>mm/m</code>) &amp; Tare (<code>REL</code>)</li>
+              <li data-i18n="home.pricing.fb3">1-Tap &amp; 2-Step 180&deg; Reversal Calibration Wizard</li>
+              <li data-i18n-html="home.pricing.fb4">Live AR Camera, 2-Line Optical Protractor &amp; Tape + <strong>3 free stamped photo saves</strong></li>
+              <li data-i18n="home.pricing.fb5">Workshop Dark + Colorblind-Safe (Okabe-Ito) themes &amp; Classic Sonar</li>
+              <li data-i18n="home.pricing.fb6">Last 10 History entries + plain-text sharing</li>
             </ul>
           </article>
 
           <article class="price-card featured reveal">
             <div>
-              <span class="pill pill-accent">One-Time Purchase &middot; Own Forever</span>
-              <h3 style="margin-top: 0.75rem; font-size: 1.45rem;">Pro Job-Site Toolkit</h3>
+              <span class="pill pill-accent" data-i18n="home.pricing.proBadge">One-Time Purchase &middot; Own Forever</span>
+              <h3 style="margin-top: 0.75rem; font-size: 1.45rem;" data-i18n="home.pricing.proTitle">Pro Job-Site Toolkit</h3>
             </div>
             <div class="price-amount">
               <span class="price-figure">$3.99</span>
-              <span class="price-cadence">One-time via Google Play &middot; No subscription</span>
+              <span class="price-cadence" data-i18n="home.pricing.proCadence">One-time via Google Play &middot; No subscription</span>
             </div>
-            <p style="color: var(--text-secondary);">Unlocks unlimited professional documentation, hands-free voice/Auto-Hold automation, and direct-sunlight themes across all your Android devices.</p>
+            <p style="color: var(--text-secondary);" data-i18n="home.pricing.proDesc">Unlocks unlimited professional documentation, 10-language hands-free voice/Auto-Hold automation, and direct-sunlight themes across all your Android devices.</p>
             <ul class="spec-list">
-              <li><strong>Unlimited Multi-Page A4 PDF Job-Site Reports</strong> &amp; CSV exports</li>
-              <li><strong>Unlimited</strong> AR Camera, 2-Line Optical &amp; Optical Tape stamped photo saves</li>
-              <li><strong>Hands-Free Spoken Angle Readouts</strong> (Voice TTS, 2s/3s/5s)</li>
-              <li><strong>Auto-Hold Motion Freeze</strong> (0.8s/1.2s/1.8s dwell + release modes)</li>
-              <li>Direct Sunlight Light &amp; High-Contrast Outdoor themes + 4 sonar profiles</li>
-              <li>Full <strong>100-entry</strong> Measurement History with instant offline license caching</li>
+              <li data-i18n-html="home.pricing.pb1"><strong>Unlimited Multi-Page A4 PDF Job-Site Reports</strong> &amp; CSV exports</li>
+              <li data-i18n-html="home.pricing.pb2"><strong>Unlimited</strong> AR Camera, 2-Line Optical &amp; Optical Tape stamped photo saves</li>
+              <li data-i18n-html="home.pricing.pb3"><strong>10-Language Spoken Voice Readouts</strong> (final-settle + Volume-key triggers)</li>
+              <li data-i18n-html="home.pricing.pb4"><strong>Auto-Hold Motion Freeze</strong> (0.8s/1.2s/1.8s dwell + release modes)</li>
+              <li data-i18n="home.pricing.pb5">Direct Sunlight Light &amp; High-Contrast Outdoor themes + 4 sonar profiles</li>
+              <li data-i18n-html="home.pricing.pb6">Full <strong>100-entry</strong> Measurement History with instant offline license caching</li>
             </ul>
           </article>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="tier-table-caption" class="table-wrapper">
-          <table class="comparison-table">
-            <caption id="tier-table-caption">Complete Free vs. Pro Job-Site Toolkit Feature Matrix</caption>
+          <table class="comparison-table" id="tier-comparison-table">
+            <caption id="tier-table-caption" data-i18n="home.table.caption">Complete Free vs. Pro Job-Site Toolkit Feature Matrix</caption>
             <thead>
               <tr>
-                <th scope="col">Capability</th>
-                <th scope="col">Free Forever (Zero Ads)</th>
-                <th scope="col">Pro Toolkit ($3.99 One-Time)</th>
+                <th scope="col" data-i18n="home.table.col1">Capability</th>
+                <th scope="col" data-i18n="home.table.col2">Free Forever (Zero Ads)</th>
+                <th scope="col" data-i18n="home.table.col3">Pro Toolkit ($3.99 One-Time)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">2D Bull&rsquo;s-Eye &amp; Dual Tubular Vials</th>
-                <td class="cell-yes">Full</td>
-                <td class="cell-yes">Full</td>
+                <th scope="row" data-i18n="home.table.r1">2D Bull&rsquo;s-Eye &amp; Dual Tubular Vials</th>
+                <td class="cell-yes" data-i18n="home.table.full">Full</td>
+                <td class="cell-yes" data-i18n="home.table.full">Full</td>
               </tr>
               <tr>
-                <th scope="row">360&deg; Protractor, Hub Lock &amp; Target Snap (0&deg;&ndash;360&deg;)</th>
-                <td class="cell-yes">Full</td>
-                <td class="cell-yes">Full</td>
+                <th scope="row" data-i18n="home.table.r2">360&deg; Protractor, Hub Lock &amp; Target Snap (0&deg;&ndash;360&deg;)</th>
+                <td class="cell-yes" data-i18n="home.table.full">Full</td>
+                <td class="cell-yes" data-i18n="home.table.full">Full</td>
               </tr>
               <tr>
-                <th scope="row">4 Trade Units (&deg;, %, Rise:12, mm/m) &amp; Tare (REL)</th>
-                <td class="cell-yes">Full</td>
-                <td class="cell-yes">Full</td>
+                <th scope="row" data-i18n="home.table.r3">4 Trade Units (&deg;, %, Rise:12, mm/m) &amp; Tare (REL)</th>
+                <td class="cell-yes" data-i18n="home.table.full">Full</td>
+                <td class="cell-yes" data-i18n="home.table.full">Full</td>
               </tr>
               <tr>
-                <th scope="row">1-Tap &amp; 2-Step 180&deg; Reversal Calibration Wizard</th>
-                <td class="cell-yes">Full (fixes camera bumps free)</td>
-                <td class="cell-yes">Full</td>
+                <th scope="row" data-i18n="home.table.r4">1-Tap &amp; 2-Step 180&deg; Reversal Calibration Wizard</th>
+                <td class="cell-yes" data-i18n="home.table.r4f">Full (fixes camera bumps free)</td>
+                <td class="cell-yes" data-i18n="home.table.full">Full</td>
               </tr>
               <tr>
-                <th scope="row">AR Camera Inclinometer &amp; Sighting Guides</th>
-                <td>Live View + 3 free stamped saves</td>
-                <td class="cell-pro">Unlimited stamped photos</td>
+                <th scope="row" data-i18n="home.table.r5">AR Camera Inclinometer &amp; Sighting Guides</th>
+                <td data-i18n="home.table.r5f">Live View + 3 free stamped saves</td>
+                <td class="cell-pro" data-i18n="home.table.r5p">Unlimited stamped photos</td>
               </tr>
               <tr>
-                <th scope="row">2-Line Optical Protractor &amp; Optical Tape + 2.5&times; Loupe</th>
-                <td>Full live/photo measure + 3 free saves</td>
-                <td class="cell-pro">Unlimited saves &amp; re-measures</td>
+                <th scope="row" data-i18n="home.table.r6">2-Line Optical Protractor &amp; Optical Tape + 2.5&times; Loupe</th>
+                <td data-i18n="home.table.r6f">Full live/photo measure + 3 free saves</td>
+                <td class="cell-pro" data-i18n="home.table.r6p">Unlimited saves &amp; re-measures</td>
               </tr>
               <tr>
-                <th scope="row">Auto-Hold (Motion-Sensitive Freeze)</th>
-                <td class="cell-muted">Pro Toolkit</td>
-                <td class="cell-pro">All dwell &amp; release modes</td>
+                <th scope="row" data-i18n="home.table.r7">Auto-Hold (Motion-Sensitive Freeze)</th>
+                <td class="cell-muted" data-i18n="home.table.proOnly">Pro Toolkit</td>
+                <td class="cell-pro" data-i18n="home.table.r7p">All dwell &amp; release modes</td>
               </tr>
               <tr>
-                <th scope="row">Spoken Angle Readouts (Hands-Free Voice TTS)</th>
-                <td class="cell-muted">Pro Toolkit</td>
-                <td class="cell-pro">Unlimited (2s / 3s / 5s)</td>
+                <th scope="row" data-i18n="home.table.r8">Spoken Angle Readouts (10-Language Voice TTS)</th>
+                <td class="cell-muted" data-i18n="home.table.proOnly">Pro Toolkit</td>
+                <td class="cell-pro" data-i18n="home.table.r8p">Unlimited (2s/3s/5s, final-settle, Volume key)</td>
               </tr>
               <tr>
-                <th scope="row">Display Themes</th>
-                <td>Workshop Dark + Colorblind-Safe</td>
-                <td class="cell-pro">+ Direct Sunlight &amp; High-Contrast</td>
+                <th scope="row" data-i18n="home.table.r9">Display Themes</th>
+                <td data-i18n="home.table.r9f">Workshop Dark + Colorblind-Safe</td>
+                <td class="cell-pro" data-i18n="home.table.r9p">+ Direct Sunlight &amp; High-Contrast</td>
               </tr>
               <tr>
-                <th scope="row">Acoustic Proximity Profiles</th>
-                <td>Classic Sonar + Haptics</td>
-                <td class="cell-pro">All 4 profiles + Dynamic Pitch</td>
+                <th scope="row" data-i18n="home.table.r10">Acoustic Proximity Profiles</th>
+                <td data-i18n="home.table.r10f">Classic Sonar + Haptics</td>
+                <td class="cell-pro" data-i18n="home.table.r10p">All 4 profiles + Dynamic Pitch</td>
               </tr>
               <tr>
-                <th scope="row">Measurement History &amp; Exports</th>
-                <td>Last 10 entries + Text share</td>
-                <td class="cell-pro">100 entries + A4 PDF Reports + CSV</td>
+                <th scope="row" data-i18n="home.table.r11">Measurement History &amp; Exports</th>
+                <td data-i18n="home.table.r11f">Last 10 entries + Text share</td>
+                <td class="cell-pro" data-i18n="home.table.r11p">100 entries + A4 PDF Reports + CSV</td>
               </tr>
             </tbody>
           </table>
@@ -815,14 +872,14 @@
     <section class="section section-alt" id="privacy">
       <div class="container privacy-grid">
         <div class="hero-copy">
-          <span class="pill pill-safe">Verifiable Privacy-First Architecture</span>
-          <h2 class="section-title">No internet permission. No ad tracking. No creepy gallery scans.</h2>
-          <p class="section-desc">
+          <span class="pill pill-safe" data-i18n="home.privacy.eyebrow">Verifiable Privacy-First Architecture</span>
+          <h2 class="section-title" data-i18n="home.privacy.title">No internet permission. No ad tracking. No creepy gallery scans.</h2>
+          <p class="section-desc" data-i18n-html="home.privacy.desc">
             Most free bubble levels demand GPS location, full storage access, and advertising IDs just to show you a vial. Inspect our actual Android manifest: only <code>VIBRATE</code> and optional <code>CAMERA</code> are declared, and gallery imports use Android&rsquo;s zero-permission Photo Picker.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-secondary" href="privacy/">Read Full Privacy Policy</a>
-            <a class="btn btn-ghost" href="support/">Accuracy &amp; Support Info</a>
+            <a class="btn btn-secondary" href="privacy/" data-i18n="home.privacy.cta1">Read Full Privacy Policy</a>
+            <a class="btn btn-ghost" href="support/" data-i18n="home.privacy.cta2">Accuracy &amp; Support Info</a>
           </div>
         </div>
 
@@ -850,52 +907,52 @@
     <section class="section" id="faq">
       <div class="container">
         <div class="section-head centered">
-          <span class="pill">Common Questions</span>
-          <h2 class="section-title">Frequently Asked Questions</h2>
+          <span class="pill" data-i18n="home.faq.eyebrow">Common Questions</span>
+          <h2 class="section-title" data-i18n="home.faq.title">Frequently Asked Questions</h2>
         </div>
 
         <section class="accordion" aria-label="Frequently asked questions">
           <details open>
-            <summary>How does 2-Step 180&deg; Reversal Calibration fix uneven phone camera bumps?</summary>
+            <summary data-i18n="home.faq.q1">How does 2-Step 180&deg; Reversal Calibration fix uneven phone camera bumps?</summary>
             <div class="accordion-body">
-              <p>
+              <p data-i18n-html="home.faq.a1">
                 When a phone sits flat on a table, its rear camera bump introduces a constant physical tilt offset. By sampling gravity once, rotating the phone 180&deg; on the exact same spot, and sampling again, DDS Level averages the two 3D unit gravity vectors (<code>g1 + g2</code>). The surface&rsquo;s own slope cancels out completely, isolating your phone&rsquo;s exact camera-bump offset even if the table isn&rsquo;t level.
               </p>
             </div>
           </details>
 
           <details>
-            <summary>Does DDS Level really work 100% offline&mdash;including the Pro unlock?</summary>
+            <summary data-i18n="home.faq.q2">Does DDS Level really work 100% offline&mdash;including the Pro unlock?</summary>
             <div class="accordion-body">
-              <p>
-                Yes. All sensor math, 2-line optical geometry, Android Text-to-Speech voice guidance, and native <code>PdfDocument</code> report generation execute strictly on your phone. Once you unlock the one-time Pro Job-Site Toolkit via Google Play Billing, your entitlement is cached locally so you keep full Pro access in basements, metal buildings, and off-grid campsites.
+              <p data-i18n-html="home.faq.a2">
+                Yes. All sensor math, 2-line optical geometry, 10-language Android Text-to-Speech voice guidance, and native <code>PdfDocument</code> report generation execute strictly on your phone. Once you unlock the one-time Pro Job-Site Toolkit via Google Play Billing, your entitlement is cached locally so you keep full Pro access in basements, metal buildings, and off-grid campsites.
               </p>
             </div>
           </details>
 
           <details>
-            <summary>Can I measure angles or distances on photos I already took?</summary>
+            <summary data-i18n="home.faq.q3">Can I measure angles or distances on photos I already took?</summary>
             <div class="accordion-body">
-              <p>
+              <p data-i18n-html="home.faq.a3">
                 Yes! Open the <strong>2-Line Optical Protractor</strong> or <strong>Optical Tape Measure</strong> and tap <strong>Import Photo</strong>. The app uses Android&rsquo;s native system Photo Picker (requiring zero broad storage permissions) so you can zoom up to 6&times;, align handles with the 2.5&times; Magnifier Loupe, and save a stamped proof JPEG. You can also tap <em>Measure Angle on Photo</em> on any saved photo in History.
               </p>
             </div>
           </details>
 
           <details>
-            <summary>Are there any subscriptions, trials that auto-renew, or banner ads?</summary>
+            <summary data-i18n="home.faq.q4">Are there any subscriptions, trials that auto-renew, or banner ads?</summary>
             <div class="accordion-body">
-              <p>
-                Never. DDS Level: Angle &amp; Tape is 100% ad-free in both the Free and Pro tiers, with no subscriptions and no auto-renewing trials. You get 3 free stamped photo saves to test optical and AR documentation on the job, and if you want unlimited saves, PDF reports, hands-free voice, and Auto-Hold, it is a single one-time <strong>$3.99</strong> unlock via Google Play.
+              <p data-i18n-html="home.faq.a4">
+                Never. DDS Level: Angle &amp; Tape is 100% ad-free in both the Free and Pro tiers, with no subscriptions and no auto-renewing trials. You get 3 free stamped photo saves to test optical and AR documentation on the job, and if you want unlimited saves, PDF reports, 10-language hands-free voice, and Auto-Hold, it is a single one-time <strong>$3.99</strong> unlock via Google Play.
               </p>
             </div>
           </details>
 
           <details>
-            <summary>What Android version is required?</summary>
+            <summary data-i18n="home.faq.q5">What Android version and spoken voice languages are supported?</summary>
             <div class="accordion-body">
-              <p>
-                DDS Level: Angle &amp; Tape is built natively with Kotlin, Jetpack Compose, Material 3, and CameraX for <strong>Android 12 (API 31) and higher</strong>, targeting the latest Android SDK with full Portrait and Landscape layout support.
+              <p data-i18n-html="home.faq.a5">
+                DDS Level: Angle &amp; Tape is built natively with Kotlin, Jetpack Compose, Material 3, and CameraX for <strong>Android 12 (API 31) and higher</strong>. Hands-free Spoken Voice Readouts ship native phrasing in <strong>10 languages</strong> (English, Spanish, German, French, Portuguese, Italian, Dutch, Polish, Japanese, and Korean) with regional English accent matching.
               </p>
             </div>
           </details>
@@ -908,14 +965,14 @@
       <div class="container">
         <div class="cta-banner">
           <div>
-            <h2>Ready for a level that respects your craft?</h2>
-            <p>
+            <h2 data-i18n="home.cta.title">Ready for a level that respects your craft?</h2>
+            <p data-i18n="home.cta.desc">
               Install DDS Level: Angle &amp; Tape free on Android&mdash;zero ads, zero tracking, instant startup, and built for real job-site work.
             </p>
           </div>
           <div class="cta-banner-actions">
-            <button type="button" class="btn btn-primary" data-open-dialog="play-dialog">Get on Google Play</button>
-            <a class="btn btn-secondary" href="guide/" style="background: rgba(255,255,255,0.08); color: #ffffff; border-color: rgba(255,255,255,0.25);">Explore User Guide</a>
+            <button type="button" class="btn btn-primary" data-open-dialog="play-dialog" data-i18n="home.hero.ctaPrimary">Get on Google Play</button>
+            <a class="btn btn-secondary" href="guide/" style="background: rgba(255,255,255,0.08); color: #ffffff; border-color: rgba(255,255,255,0.25);" data-i18n="home.cta.secondary">Explore User Guide</a>
           </div>
         </div>
       </div>
@@ -930,50 +987,50 @@
             <img src="assets/img/app-icon.webp" alt="" width="30" height="30" loading="lazy">
             <span>DDS Level<span class="site-logo-accent">: Angle &amp; Tape</span></span>
           </a>
-          <p>
+          <p data-i18n="footer.about">
             Precision spirit level, 360&deg; protractor, 2-line photo protractor, optical tape measure &amp; PDF job-site reporting for Android. Built by DDS Solutions.
           </p>
-          <p style="font-size: 0.82rem;">
+          <p style="font-size: 0.82rem;" data-i18n="footer.disclaimer">
             Field-reference instrument only; not a certified surveying or legal-for-trade device. Always verify critical structural measurements with calibrated physical instruments.
           </p>
         </div>
 
         <div class="footer-col">
-          <h2>Product</h2>
+          <h2 data-i18n="footer.colProduct">Product</h2>
           <ul class="footer-links">
-            <li><a href="#features">Core Features</a></li>
-            <li><a href="#optical-lab">Optical &amp; Tape Lab</a></li>
-            <li><a href="#pricing">Free vs. Pro Pricing</a></li>
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#features" data-i18n="nav.features">Core Features</a></li>
+            <li><a href="#optical-lab" data-i18n="nav.optical">Optical &amp; Tape Lab</a></li>
+            <li><a href="#pricing" data-i18n="nav.pricing">Free vs. Pro Pricing</a></li>
+            <li><a href="#faq" data-i18n="footer.faq">FAQ</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h2>Documentation</h2>
+          <h2 data-i18n="footer.colDocs">Documentation</h2>
           <ul class="footer-links">
-            <li><a href="guide/">Complete User Guide</a></li>
-            <li><a href="guide/#calibration">Camera-Bump Calibration</a></li>
-            <li><a href="guide/#optical">Optical Protractor &amp; Tape</a></li>
-            <li><a href="guide/#reports">PDF Job-Site Reports</a></li>
+            <li><a href="guide/" data-i18n="nav.guide">Complete User Guide</a></li>
+            <li><a href="guide/#calibration" data-i18n="footer.calLink">Camera-Bump Calibration</a></li>
+            <li><a href="guide/#optical" data-i18n="footer.optLink">Optical Protractor &amp; Tape</a></li>
+            <li><a href="guide/#reports" data-i18n="footer.pdfLink">PDF Job-Site Reports</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h2>Trust &amp; Support</h2>
+          <h2 data-i18n="footer.colTrust">Trust &amp; Support</h2>
           <ul class="footer-links">
-            <li><a href="privacy/">Privacy Policy</a></li>
-            <li><a href="support/">Support &amp; Troubleshooting</a></li>
-            <li><a href="https://github.com/DDS-Solutions/Bubble-Level-Angle-Tape-Marketing" rel="noopener noreferrer">GitHub Pages Repo</a></li>
+            <li><a href="privacy/" data-i18n="nav.privacy">Privacy Policy</a></li>
+            <li><a href="support/" data-i18n="nav.support">Support &amp; Troubleshooting</a></li>
+            <li><a href="https://github.com/DDS-Solutions/Bubble-Level-Angle-Tape-Marketing" rel="noopener noreferrer" data-i18n="footer.repo">GitHub Pages Repo</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 DDS Solutions. All rights reserved. Package ID: <code>com.ddssolutions.ddslevel</code></p>
+        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> <span data-i18n="footer.pkg">Package ID:</span> <code>com.ddssolutions.ddslevel</code></p>
         <div class="theme-switcher" role="group" aria-label="Site color theme">
-          <button type="button" data-scheme="system" aria-pressed="true">System</button>
-          <button type="button" data-scheme="dark" aria-pressed="false">Dark</button>
-          <button type="button" data-scheme="light" aria-pressed="false">Light</button>
+          <button type="button" data-scheme="system" aria-pressed="true" data-i18n="theme.system">System</button>
+          <button type="button" data-scheme="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
+          <button type="button" data-scheme="light" aria-pressed="false" data-i18n="theme.light">Light</button>
         </div>
       </div>
     </div>
@@ -984,22 +1041,22 @@
     <div class="dialog-inner">
       <div class="dialog-header">
         <div>
-          <span class="pill pill-safe" style="margin-bottom: 0.5rem;">Android 12+ &middot; Free Core</span>
-          <h2 id="play-dialog-title" style="font-size: 1.4rem;">Get DDS Level: Angle &amp; Tape</h2>
+          <span class="pill pill-safe" style="margin-bottom: 0.5rem;" data-i18n="dialog.badge">Android 12+ &middot; Free Core</span>
+          <h2 id="play-dialog-title" style="font-size: 1.4rem;" data-i18n="dialog.title">Get DDS Level: Angle &amp; Tape</h2>
         </div>
         <button type="button" class="dialog-close" aria-label="Close dialog" data-close-dialog>&times;</button>
       </div>
-      <p style="color: var(--text-secondary);">
+      <p style="color: var(--text-secondary);" data-i18n-html="dialog.desc">
         DDS Level: Angle &amp; Tape (<code>com.ddssolutions.ddslevel</code>) is distributed on Google Play with zero ads, zero trackers, and an optional one-time <strong>$3.99</strong> Pro Job-Site Toolkit unlock.
       </p>
-      <div class="callout safe">
+      <div class="callout safe" data-i18n-html="dialog.note">
         <strong>Closed Testing / Early Access:</strong> Joining our Android beta or checking Play Store availability? Open the Google Play listing below or visit our Support page for tester enrollment details.
       </div>
       <div class="dialog-actions">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer">Open Google Play</a>
-        <a class="btn btn-secondary" href="support/">Closed Testing &amp; Support</a>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer" data-i18n="dialog.openPlay">Open Google Play</a>
+        <a class="btn btn-secondary" href="support/" data-i18n="dialog.support">Closed Testing &amp; Support</a>
         <form method="dialog">
-          <button class="btn btn-ghost" value="close">Close</button>
+          <button class="btn btn-ghost" value="close" data-i18n="dialog.close">Close</button>
         </form>
       </div>
     </div>
@@ -1007,5 +1064,6 @@
 
   <script type="module" src="assets/js/site.js"></script>
   <script type="module" src="assets/js/carousel.js"></script>
+  <script type="module" src="assets/js/i18n.js"></script>
 </body>
 </html>

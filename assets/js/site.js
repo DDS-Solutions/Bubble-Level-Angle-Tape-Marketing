@@ -78,6 +78,10 @@ function initResponsiveNav() {
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(measure);
   }
+  window.addEventListener("dds:langchange", () => {
+    lastCollapsedWidth = 0;
+    requestAnimationFrame(measure);
+  });
   measure();
 }
 
