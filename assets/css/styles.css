@@ -728,314 +728,211 @@ a {
   flex-shrink: 0;
 }
 
-/* --- Interactive Hardware Instrument Simulator --- */
+/* --- 1:1 Android Phone Screenshot Carousel (Modern Web Guidance) --- */
 
-.sim-shell {
-  --sim-bg-top: #141414;
-  --sim-bg-bot: #0d0d0d;
-  --sim-surface: rgba(255, 255, 255, 0.08);
-  --sim-border: rgba(255, 255, 255, 0.16);
-  --sim-text: #ffffff;
-  --sim-text-muted: rgba(255, 255, 255, 0.72);
-  --sim-accent: #ff5722;
-  --sim-safe: #00e676;
-  --sim-warning: #ffd600;
-  --sim-target: #00e5ff;
-  --sim-dial: #111317;
-  --sim-tick: rgba(255, 255, 255, 0.68);
-  --sim-tick-minor: rgba(255, 255, 255, 0.24);
-  --sim-on-accent: #0d0d0d;
-
-  background: linear-gradient(165deg, var(--sim-bg-top), var(--sim-bg-bot));
-  color: var(--sim-text);
-  border-radius: var(--radius-xl);
-  border: 2px solid color-mix(in srgb, var(--border-strong) 85%, transparent);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  padding: 1.15rem;
+.screen-carousel {
   display: grid;
-  gap: 0.9rem;
+  justify-items: center;
+  gap: 0.95rem;
+  min-inline-size: 0;
+}
+
+.carousel-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  inline-size: 100%;
+  max-inline-size: 27rem;
+}
+
+.carousel-controls {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.carousel-nav-btn {
+  pointer-events: auto;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, scale 0.15s ease;
+}
+
+.carousel-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  scale: 1.05;
+}
+
+.phone-bezel {
+  position: relative;
+  inline-size: min(17.5rem, calc(100% - 6.5rem));
+  aspect-ratio: 9 / 20;
+  border-radius: 28px;
+  padding: 9px;
+  background: linear-gradient(145deg, #2a2f3a 0%, #12151b 45%, #232833 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 32px 68px -20px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 440px) {
+  .phone-bezel {
+    inline-size: min(15.25rem, calc(100% - 5.25rem));
+    border-radius: 24px;
+    padding: 7px;
+  }
+
+  .carousel-nav-btn {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+}
+
+.carousel-track {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  background: #0d0d0d;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.carousel-track > * {
+  flex: 0 0 100%;
+  inline-size: 100%;
+  block-size: 100%;
+  scroll-snap-align: center;
+  margin: 0;
   position: relative;
 }
 
-.sim-shell[data-sim-theme="colorblind-safe"] {
-  --sim-bg-top: #11161d;
-  --sim-bg-bot: #0a0e14;
-  --sim-surface: rgba(226, 236, 255, 0.11);
-  --sim-border: rgba(226, 236, 255, 0.24);
-  --sim-text: #ffffff;
-  --sim-text-muted: rgba(255, 255, 255, 0.76);
-  --sim-accent: #e69f00;
-  --sim-safe: #56b4e9;
-  --sim-warning: #f0e442;
-  --sim-target: #cc79a7;
-  --sim-dial: #0e141c;
-  --sim-tick: rgba(226, 236, 255, 0.85);
-  --sim-tick-minor: rgba(226, 236, 255, 0.3);
-  --sim-on-accent: #0a0e14;
+/* Continuous looping via CSS order parking (Modern Web Guidance carousel pattern) */
+.carousel-track > :first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
 }
 
-.sim-shell[data-sim-theme="daylight-light"] {
-  --sim-bg-top: #f4f6f9;
-  --sim-bg-bot: #e4e9f0;
-  --sim-surface: rgba(255, 255, 255, 0.92);
-  --sim-border: rgba(15, 23, 42, 0.22);
-  --sim-text: #0f172a;
-  --sim-text-muted: #475569;
-  --sim-accent: #bf360c;
-  --sim-safe: #00793b;
-  --sim-warning: #7d4800;
-  --sim-target: #006b8f;
-  --sim-dial: #ffffff;
-  --sim-tick: #0f172a;
-  --sim-tick-minor: rgba(15, 23, 42, 0.35);
-  --sim-on-accent: #ffffff;
+.carousel-track > :last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
 }
 
-.sim-shell[data-sim-theme="high-contrast"] {
-  --sim-bg-top: #000000;
-  --sim-bg-bot: #050505;
-  --sim-surface: rgba(255, 255, 255, 0.14);
-  --sim-border: rgba(255, 255, 255, 0.65);
-  --sim-text: #ffffff;
-  --sim-text-muted: rgba(255, 255, 255, 0.86);
-  --sim-accent: #ffd600;
-  --sim-safe: #00ff7f;
-  --sim-warning: #00f0ff;
-  --sim-target: #00f0ff;
-  --sim-dial: #040404;
-  --sim-tick: #ffd600;
-  --sim-tick-minor: rgba(255, 255, 255, 0.55);
-  --sim-on-accent: #000000;
+.carousel-slide img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.sim-topbar {
-  display: flex;
+.carousel-caption-bar {
+  display: grid;
+  gap: 0.2rem;
+  text-align: center;
+  justify-items: center;
+  max-inline-size: 24rem;
+  padding-inline: 0.5rem;
+}
+
+.carousel-caption-head {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  gap: 0.55rem;
 }
 
-.sim-mode-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  background: var(--sim-surface);
-  padding: 0.25rem;
-  border-radius: 10px;
-  border: 1px solid var(--sim-border);
-}
-
-.sim-mode-btn {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--sim-text-muted);
+.carousel-counter {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.38rem 0.65rem;
-  border-radius: 7px;
-  cursor: pointer;
-  min-block-size: 32px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.sim-mode-btn[aria-pressed="true"] {
-  background: var(--sim-accent);
-  color: var(--sim-on-accent);
-}
-
-.sim-unit-pill {
-  appearance: none;
-  border: 1px solid var(--sim-border);
-  background: var(--sim-surface);
-  color: var(--sim-text);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
   font-weight: 700;
-  padding: 0.35rem 0.7rem;
+  padding: 0.16rem 0.5rem;
   border-radius: 999px;
-  cursor: pointer;
-  min-block-size: 34px;
-}
-
-.sim-unit-pill:hover {
-  border-color: var(--sim-accent);
-}
-
-.sim-hud {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.sim-readout {
-  background: var(--sim-surface);
-  border: 1px solid var(--sim-border);
-  border-radius: 12px;
-  padding: 0.6rem 0.85rem;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.sim-readout-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--sim-text-muted);
-}
-
-.sim-readout-value {
-  font-family: var(--font-mono);
-  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   font-variant-numeric: tabular-nums;
 }
 
-.sim-readout[data-axis="roll"] .sim-readout-value {
-  color: var(--sim-accent);
-}
-.sim-readout[data-axis="pitch"] .sim-readout-value {
-  color: var(--sim-warning);
-}
-.sim-readout[data-state="level"] .sim-readout-value {
-  color: var(--sim-safe);
-}
-.sim-readout[data-axis="optical"] .sim-readout-value {
-  color: var(--sim-target);
-}
-
-.sim-stage {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--sim-dial);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--sim-border);
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.sim-stage svg {
-  inline-size: 100%;
-  block-size: 100%;
-}
-
-.sim-badge-row {
-  position: absolute;
-  inset-block-start: 0.65rem;
-  inset-inline: 0.65rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.4rem;
-  pointer-events: none;
-}
-
-.sim-badge {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+.carousel-caption-title {
+  font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.22rem 0.55rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.carousel-caption-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  min-block-size: 2.5em;
+}
+
+.carousel-markers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+/* WCAG 2.5.8 >=24x24px target size with background-clip padding-box */
+.carousel-marker {
+  appearance: none;
+  box-sizing: content-box;
+  inline-size: 9px;
+  block-size: 9px;
+  padding: 8px;
+  border: 0;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.58);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.sim-badge[data-tone="safe"] {
-  background: rgba(0, 230, 118, 0.18);
-  border-color: var(--sim-safe);
-  color: var(--sim-safe);
-}
-
-.sim-badge[data-tone="target"] {
-  background: rgba(0, 229, 255, 0.16);
-  border-color: var(--sim-target);
-  color: var(--sim-target);
-}
-
-.sim-controls {
-  display: grid;
-  gap: 0.65rem;
-}
-
-.sim-slider-row {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr auto;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--sim-text-muted);
-}
-
-.sim-slider-row input[type="range"] {
-  inline-size: 100%;
-  accent-color: var(--sim-accent);
+  background-color: var(--border-strong);
+  background-clip: content-box;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: inline-size 0.2s ease, background-color 0.2s ease;
 }
 
-.sim-action-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-block-start: 0.25rem;
-  border-block-start: 1px solid var(--sim-border);
+.carousel-marker:hover {
+  background-color: var(--text-secondary);
 }
 
-.sim-mini-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.sim-chip {
-  appearance: none;
-  border: 1px solid var(--sim-border);
-  background: var(--sim-surface);
-  color: var(--sim-text);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.32rem 0.62rem;
-  border-radius: 7px;
-  cursor: pointer;
-  min-block-size: 32px;
-}
-
-.sim-chip[aria-pressed="true"] {
-  border-color: var(--sim-safe);
-  color: var(--sim-safe);
-}
-
-.sim-theme-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.sim-theme-btn {
-  appearance: none;
+/* WCAG 1.4.1: active marker changes both shape (elongated pill) and color */
+.carousel-marker[aria-current="true"] {
   inline-size: 26px;
-  block-size: 26px;
-  border-radius: 50%;
-  border: 2px solid var(--sim-border);
-  padding: 0;
-  cursor: pointer;
-  position: relative;
-}
-
-.sim-theme-btn[aria-pressed="true"] {
-  border-color: var(--sim-text);
-  box-shadow: 0 0 0 2px var(--sim-accent);
+  background-color: var(--accent);
 }
 
 /* ==========================================================================
@@ -2222,8 +2119,6 @@ dialog.app-dialog::backdrop {
    ========================================================================== */
 
 @media (pointer: coarse) {
-  .sim-mode-btn,
-  .sim-chip,
   .theme-switcher button {
     min-block-size: 40px;
   }
@@ -2234,9 +2129,14 @@ dialog.app-dialog::backdrop {
   .card,
   .price-card,
   .doc-card,
-  .sim-shell,
+  .phone-bezel,
+  .carousel-nav-btn,
   .accordion details {
     border: 1px solid CanvasText;
+  }
+
+  .carousel-marker[aria-current="true"] {
+    outline: 2px solid Highlight;
   }
 
   .btn-primary,

@@ -153,63 +153,118 @@
           </ul>
         </div>
 
-        <!-- Interactive Live Instrument Simulator -->
-        <aside class="sim-shell" id="instrument-sim" data-sim-theme="workshop-dark" aria-label="Interactive DDS Level instrument simulator">
-          <div class="sim-topbar">
-            <div class="sim-mode-bar" role="group" aria-label="Instrument mode">
-              <button type="button" class="sim-mode-btn" data-sim-mode="level" aria-pressed="true">Level</button>
-              <button type="button" class="sim-mode-btn" data-sim-mode="protractor" aria-pressed="false">360&deg; Dial</button>
-              <button type="button" class="sim-mode-btn" data-sim-mode="optical" aria-pressed="false">2-Line</button>
-              <button type="button" class="sim-mode-btn" data-sim-mode="tape" aria-pressed="false">Tape</button>
-            </div>
-            <button type="button" class="sim-unit-pill" id="sim-unit-btn" aria-label="Cycle measurement unit">Unit: &deg;</button>
-          </div>
-
-          <div class="sim-hud" aria-live="off">
-            <div class="sim-readout" id="sim-readout-1" data-axis="roll" data-state="level">
-              <span class="sim-readout-label" id="sim-readout-1-label">ROLL</span>
-              <span class="sim-readout-value" id="sim-readout-1-val">0.0&deg;</span>
-            </div>
-            <div class="sim-readout" id="sim-readout-2" data-axis="pitch" data-state="level">
-              <span class="sim-readout-label" id="sim-readout-2-label">PITCH</span>
-              <span class="sim-readout-value" id="sim-readout-2-val">0.0&deg;</span>
-            </div>
-          </div>
-
-          <div class="sim-stage">
-            <div class="sim-badge-row">
-              <span class="sim-badge" id="sim-badge-left">2D BULL&rsquo;S-EYE</span>
-              <span class="sim-badge" id="sim-badge-right" data-tone="safe">LEVEL &middot; 0.0&deg;</span>
-            </div>
-            <div id="sim-stage" style="inline-size: 100%; block-size: 100%;"></div>
-          </div>
-
-          <div class="sim-controls">
-            <div class="sim-slider-row" id="sim-slider-1-row">
-              <label for="sim-slider-1" id="sim-slider-1-label">Roll (&deg;)</label>
-              <input id="sim-slider-1" type="range" min="-20" max="20" step="0.2" value="0">
-              <span id="sim-slider-1-readout">0.0&deg;</span>
-            </div>
-            <div class="sim-slider-row" id="sim-slider-2-row">
-              <label for="sim-slider-2" id="sim-slider-2-label">Pitch (&deg;)</label>
-              <input id="sim-slider-2" type="range" min="-20" max="20" step="0.2" value="0">
-              <span id="sim-slider-2-readout">0.0&deg;</span>
+        <!-- 1:1 Android App Screenshot Carousel -->
+        <section class="screen-carousel" aria-roledescription="carousel" aria-label="DDS Level Android app screens">
+          <div class="carousel-stage">
+            <div class="carousel-controls">
+              <button type="button" class="carousel-nav-btn" data-direction="previous" aria-label="Previous screen">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button type="button" class="carousel-nav-btn" data-direction="next" aria-label="Next screen">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
             </div>
 
-            <div class="sim-action-row">
-              <div class="sim-mini-actions">
-                <button type="button" class="sim-chip" id="sim-action-a" aria-pressed="false">Dual Tubes</button>
-                <button type="button" class="sim-chip" id="sim-action-b" aria-pressed="false">Zero (Tare)</button>
+            <div class="phone-bezel">
+              <div class="carousel-track" tabindex="0" role="group" aria-label="App screenshots">
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 10"
+                  data-marker-name="Show 2D Bull's-Eye Spirit Level"
+                  data-screen-title="2D Bull's-Eye Spirit Level"
+                  data-screen-desc="Simultaneous Pitch &amp; Roll leveling locked Spring Green at 0.0° with 1-tap unit cycling and glass controls.">
+                  <img src="assets/img/screens/01-spirit-level-2d.webp" width="540" height="1200" fetchpriority="high"
+                    alt="DDS Level 2D Bull's-Eye Spirit Level screen locked green at 0.0 degrees Pitch and Roll with DEG unit switcher and calibration controls.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 10"
+                  data-marker-name="Show Dual Tubular Vials"
+                  data-screen-title="Dual Orthogonal Tubular Vials"
+                  data-screen-desc="1-tap switch to horizontal Orange Roll and vertical Yellow Pitch vials matched directly to digital readouts.">
+                  <img src="assets/img/screens/02-dual-tubular-vials.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level Dual Orthogonal Tubular Vials screen showing 1.5 degrees Yellow Pitch and 2.6 degrees Orange Roll.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 10"
+                  data-marker-name="Show 360° Protractor Dial &amp; Target Snap"
+                  data-screen-title="360° Protractor &amp; Target Snap"
+                  data-screen-desc="Full circular dial with Orange Angle and Yellow Tilt needles, lockable Center Hub, and custom 45.0° target marker.">
+                  <img src="assets/img/screens/03-protractor-360-target.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level 360-degree Protractor Dial screen displaying active 45.0 degree target angle badge, cyan target needle, and center hub readout.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 10"
+                  data-marker-name="Show Camera &amp; Optical Tools Launcher"
+                  data-screen-title="Camera &amp; Optical Tools"
+                  data-screen-desc="1-tap rail launcher for AR Camera Inclinometer, 2-Line Optical Protractor, and Reference-Scale Optical Tape.">
+                  <img src="assets/img/screens/04-camera-optical-tools.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level Camera and Optical Tools sheet showing AR Camera Inclinometer, 2-Line Optical Protractor, and Optical Tape Measure.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 10"
+                  data-marker-name="Show 2-Line Photo Protractor"
+                  data-screen-title="2-Line Optical / Photo Protractor"
+                  data-screen-desc="Measure interior &amp; reflex angles over live camera or gallery photos with 2.5× loupe and instant ½ Miter readout.">
+                  <img src="assets/img/screens/05-optical-protractor.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level 2-Line Optical Protractor measuring a 90.0 degree angle with 45.0 degree Miter and 90.0 degree Supplementary readouts.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 10"
+                  data-marker-name="Show Reference-Scale Optical Tape Measure"
+                  data-screen-title="Reference-Scale Optical Tape"
+                  data-screen-desc="Calibrate against a credit card or custom object and measure spans in 1/16&Prime; fractional inches or metric.">
+                  <img src="assets/img/screens/06-optical-tape-measure.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level Reference-Scale Optical Tape Measure showing 5 3/16 inches and 13.2 cm with yellow dashed reference scale bar.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 10"
+                  data-marker-name="Show 2-Step 180° Reversal Calibration Wizard"
+                  data-screen-title="2-Step Camera-Bump Calibration"
+                  data-screen-desc="Rotate 180° on any flat surface to cancel out uneven rear camera bumps without needing a level reference.">
+                  <img src="assets/img/screens/07-calibration-wizard.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level 2-Step Calibration Wizard dialog displaying Step 1 of 2 with live raw pitch and roll telemetry.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 10"
+                  data-marker-name="Show Measurement History &amp; PDF Reports"
+                  data-screen-title="History &amp; A4 PDF Reports"
+                  data-screen-desc="Review saved gravity and optical measurements and export multi-page A4 PDF job-site reports, CSV, or text.">
+                  <img src="assets/img/screens/08-history-pdf-reports.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level Measurement History sheet showing saved measurements with PDF report, CSV download, and Share buttons.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 of 10"
+                  data-marker-name="Show App Settings &amp; 4 Display Themes"
+                  data-screen-title="Settings &amp; 4 Display Themes"
+                  data-screen-desc="Orientation lock plus Workshop Dark, High-Contrast Outdoor, Direct Sunlight Light, and Colorblind-Safe palettes.">
+                  <img src="assets/img/screens/09-settings-themes.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level App Settings screen showing Portrait and Landscape orientation lock and four appearance theme cards.">
+                </figure>
+
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 of 10"
+                  data-marker-name="Show Navigation Drawer"
+                  data-screen-title="Organized Instrument Drawer"
+                  data-screen-desc="Direct access to Optical tools, Auto-Hold Freeze, Spoken Voice Readouts, Calibration Wizard, and Settings.">
+                  <img src="assets/img/screens/10-navigation-drawer.webp" width="540" height="1200" loading="lazy"
+                    alt="DDS Level navigation drawer organized into Optical and Camera Tools, Hands-Free and Calibration, and Workspace sections.">
+                </figure>
               </div>
-              <div class="sim-theme-dots" role="group" aria-label="Preview app display theme">
-                <button type="button" class="sim-theme-btn" data-sim-theme-btn="workshop-dark" aria-pressed="true" aria-label="Workshop Dark theme" style="background: linear-gradient(135deg, #141414 55%, #ff5722 55%);"></button>
-                <button type="button" class="sim-theme-btn" data-sim-theme-btn="colorblind-safe" aria-pressed="false" aria-label="Colorblind-Safe Okabe-Ito theme" style="background: linear-gradient(135deg, #11161d 55%, #56b4e9 55%);"></button>
-                <button type="button" class="sim-theme-btn" data-sim-theme-btn="daylight-light" aria-pressed="false" aria-label="Direct Sunlight Light theme" style="background: linear-gradient(135deg, #f4f6f9 55%, #bf360c 55%);"></button>
-                <button type="button" class="sim-theme-btn" data-sim-theme-btn="high-contrast" aria-pressed="false" aria-label="High-Contrast Outdoor theme" style="background: linear-gradient(135deg, #000000 55%, #ffd600 55%);"></button>
-              </div>
             </div>
           </div>
-        </aside>
+
+          <div class="carousel-caption-bar">
+            <div class="carousel-caption-head">
+              <span class="carousel-counter">01 / 10</span>
+              <span class="carousel-caption-title">2D Bull&rsquo;s-Eye Spirit Level</span>
+            </div>
+            <p class="carousel-caption-desc">Simultaneous Pitch &amp; Roll leveling locked Spring Green at 0.0&deg; with 1-tap unit cycling and glass controls.</p>
+          </div>
+
+          <p class="visually-hidden" role="status" aria-live="polite"></p>
+          <nav class="carousel-markers" aria-label="Choose an app screen"></nav>
+        </section>
       </div>
     </section>
 
@@ -951,6 +1006,6 @@
   </dialog>
 
   <script type="module" src="assets/js/site.js"></script>
-  <script type="module" src="assets/js/simulator.js"></script>
+  <script type="module" src="assets/js/carousel.js"></script>
 </body>
 </html>

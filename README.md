@@ -10,7 +10,7 @@ Official GitHub Pages marketing, documentation, privacy policy, and support webs
 
 | Route | Purpose |
 | :--- | :--- |
-| `/` | Flagship marketing landing page with live interactive instrument simulator (2D Spirit Level, 360° Protractor, 2-Line Optical Protractor, Optical Tape Measure), feature lab, 4 built-in themes, Free vs. Pro matrix, and FAQ |
+| `/` | Flagship marketing landing page with a 10-screen 1:1 Android app screenshot carousel (captured directly from the app), optical workflow lab, 4 built-in themes, Free vs. Pro matrix, and FAQ |
 | `/guide/` | Complete searchable end-user Field Manual & shortcuts reference synced with the Android app |
 | `/privacy/` | Official Privacy Policy & Data Safety transparency page (`/privacy-policy.html` redirects cleanly to `/privacy/`) |
 | `/support/` | Support, Pro purchase restoration, device compatibility, and Accuracy & Intended Use Notice |
