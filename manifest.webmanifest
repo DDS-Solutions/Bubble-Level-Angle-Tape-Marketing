@@ -1,0 +1,21 @@
+{
+  "name": "DDS Level: Angle & Tape",
+  "short_name": "DDS Level",
+  "description": "Precision Android spirit level, 360° protractor, 2-line photo protractor, reference-scale optical tape measure, hands-free voice, and A4 PDF job-site reports.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0e1014",
+  "theme_color": "#ff5722",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

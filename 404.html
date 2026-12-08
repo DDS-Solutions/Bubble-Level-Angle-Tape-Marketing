@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "dark" || s === "light") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>404 — Off Level | DDS Level: Angle &amp; Tape</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/Bubble-Level-Angle-Tape-Marketing/assets/img/favicon-32.png">
+  <link rel="stylesheet" href="/Bubble-Level-Angle-Tape-Marketing/assets/css/styles.css">
+</head>
+<body>
+  <main class="container" style="min-block-size: 100dvh; display: grid; place-items: center; padding-block: 3rem;">
+    <article class="card" style="max-inline-size: 34rem; text-align: center; justify-items: center; padding: 2.5rem;">
+      <span class="pill pill-accent">404 &middot; OUT OF PLUMB</span>
+      <h1 style="font-size: clamp(2rem, 5vw, 3rem);">Page Not Found</h1>
+      <p>
+        The page you requested isn&rsquo;t on this site. Return to the DDS Level: Angle &amp; Tape homepage, User Guide, or Privacy Policy.
+      </p>
+      <div class="hero-actions" style="justify-content: center;">
+        <a class="btn btn-primary" href="/Bubble-Level-Angle-Tape-Marketing/">Back to Home</a>
+        <a class="btn btn-secondary" href="/Bubble-Level-Angle-Tape-Marketing/guide/">User Guide</a>
+        <a class="btn btn-ghost" href="/Bubble-Level-Angle-Tape-Marketing/privacy/">Privacy Policy</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
