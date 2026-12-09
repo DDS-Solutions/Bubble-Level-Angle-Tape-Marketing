@@ -10,7 +10,7 @@ Official GitHub Pages marketing, documentation, privacy policy, and support webs
 
 | Route | Purpose |
 | :--- | :--- |
-| `/` | Flagship marketing landing page with a 10-screen 1:1 Android app screenshot carousel (captured directly from the app), optical workflow lab, 4 built-in themes, Free vs. Pro matrix, and FAQ |
+| `/` | Flagship marketing landing page with a 10-screen 1:1 Android app screenshot carousel, filterable 10-scenario Real-World Use Case Gallery (with docked actual app UI, step-by-step helpers & Regular vs. Pro comparisons), optical workflow lab, 4 built-in themes, Free vs. Pro matrix, and FAQ |
 | `/guide/` | Complete searchable end-user Field Manual & shortcuts reference synced with the Android app |
 | `/privacy/` | Official Privacy Policy & Data Safety transparency page (`/privacy-policy.html` redirects cleanly to `/privacy/`) |
 | `/support/` | Support, Pro purchase restoration, device compatibility, and Accuracy & Intended Use Notice |
@@ -24,7 +24,7 @@ Official GitHub Pages marketing, documentation, privacy policy, and support webs
 
 - **Zero build-step static HTML5 + Modern CSS3 + Vanilla ES Modules** — deploys instantaneously on GitHub Pages via `.github/workflows/pages.yml` (`actions/deploy-pages@v4`).
 - **10-Language Internationalization (i18n)** — Mirrors the Android app's 10 voice languages (`en`, `es`, `de`, `fr`, `pt`, `it`, `nl`, `pl`, `ja`, `ko`) with automatic `navigator.languages` detection on first visit, `?lang=` URL overrides, `localStorage` persistence across pages/tabs, and a header language picker (`assets/js/i18n.js` + `assets/i18n/*.json`).
-- **Color Palette Synced with `BubbleLevelColors.kt`** — Workshop Dark (`#141414`, Safety Orange `#FF5722`, Vivid Yellow `#FFD600`, Spring Green `#00E676`, Target Cyan `#00E5FF`), Colorblind-Safe (Okabe-Ito), Direct Sunlight Light, and High-Contrast Outdoor.
+- **Canonical Anti-Drift Design System** — Single source of truth in [assets/css/tokens.css](assets/css/tokens.css), mirrored in [design-tokens.json](design-tokens.json) and documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), synchronized 1:1 with Android `BubbleLevelColors.kt` & `Color.kt` (Workshop Dark, Direct Sunlight Light, High-Contrast Outdoor, and Okabe-Ito Colorblind-Safe).
 - **SEO & Social Ready** — JSON-LD `SoftwareApplication` metadata, `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, and custom 1200×630 Open Graph preview card (`assets/img/og-banner.png`).
 
 ---

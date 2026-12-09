@@ -1,0 +1,116 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "product": "DDS Level: Angle & Tape",
+    "packageId": "com.ddssolutions.ddslevel",
+    "sourceOfTruth": "assets/css/tokens.css",
+    "androidPaletteSource": "app/src/main/java/com/example/bubblelevel/ui/theme/BubbleLevelColors.kt",
+    "version": "1.1.0",
+    "updated": "2026-12-08"
+  },
+  "brand": {
+    "safetyOrange": { "$value": "#ff5722", "$type": "color", "$description": "Roll / primary CTA / brand accent (Color.kt SafetyOrange)" },
+    "vividYellow": { "$value": "#ffd600", "$type": "color", "$description": "Pitch / hold / warning highlight (Color.kt VividYellow)" },
+    "springGreen": { "$value": "#00e676", "$type": "color", "$description": "Level locked / aligned / Regular Free tier indicator (Color.kt SpringGreen)" },
+    "targetCyan": { "$value": "#00e5ff", "$type": "color", "$description": "Target snap / optical reference bar (Color.kt TargetCyan)" }
+  },
+  "themes": {
+    "workshopDark": {
+      "bg": { "$value": "#0e1014", "$type": "color" },
+      "bgAlt": { "$value": "#14171d", "$type": "color" },
+      "surface": { "$value": "#171b22", "$type": "color" },
+      "surfaceElevated": { "$value": "#1d222b", "$type": "color" },
+      "surfaceSubtle": { "$value": "rgba(255, 255, 255, 0.05)", "$type": "color" },
+      "border": { "$value": "rgba(255, 255, 255, 0.11)", "$type": "color" },
+      "borderStrong": { "$value": "rgba(255, 255, 255, 0.24)", "$type": "color" },
+      "text": { "$value": "#f4f7fb", "$type": "color" },
+      "textSecondary": { "$value": "#cbd5e1", "$type": "color" },
+      "textMuted": { "$value": "#94a3b8", "$type": "color" },
+      "accent": { "$value": "#ff6b3d", "$type": "color" },
+      "accentHover": { "$value": "#ff8259", "$type": "color" },
+      "accentSoft": { "$value": "rgba(255, 87, 34, 0.16)", "$type": "color" },
+      "safe": { "$value": "#00e676", "$type": "color" },
+      "safeSoft": { "$value": "rgba(0, 230, 118, 0.14)", "$type": "color" },
+      "warning": { "$value": "#ffd600", "$type": "color" },
+      "warningSoft": { "$value": "rgba(255, 214, 0, 0.14)", "$type": "color" },
+      "target": { "$value": "#00e5ff", "$type": "color" },
+      "targetSoft": { "$value": "rgba(0, 229, 255, 0.14)", "$type": "color" },
+      "onAccent": { "$value": "#0d0f12", "$type": "color" },
+      "gridLine": { "$value": "rgba(255, 255, 255, 0.036)", "$type": "color" },
+      "headerBg": { "$value": "rgba(14, 16, 20, 0.84)", "$type": "color" }
+    },
+    "daylightLight": {
+      "bg": { "$value": "#f4f6f9", "$type": "color" },
+      "bgAlt": { "$value": "#e8edf3", "$type": "color" },
+      "surface": { "$value": "#ffffff", "$type": "color" },
+      "surfaceElevated": { "$value": "#fafbfd", "$type": "color" },
+      "surfaceSubtle": { "$value": "rgba(15, 23, 42, 0.045)", "$type": "color" },
+      "border": { "$value": "rgba(15, 23, 42, 0.13)", "$type": "color" },
+      "borderStrong": { "$value": "rgba(15, 23, 42, 0.28)", "$type": "color" },
+      "text": { "$value": "#0f172a", "$type": "color" },
+      "textSecondary": { "$value": "#334155", "$type": "color" },
+      "textMuted": { "$value": "#475569", "$type": "color" },
+      "accent": { "$value": "#bf360c", "$type": "color" },
+      "accentHover": { "$value": "#9a2a08", "$type": "color" },
+      "accentSoft": { "$value": "rgba(191, 54, 12, 0.1)", "$type": "color" },
+      "safe": { "$value": "#00793b", "$type": "color" },
+      "safeSoft": { "$value": "rgba(0, 121, 59, 0.11)", "$type": "color" },
+      "warning": { "$value": "#7d4800", "$type": "color" },
+      "warningSoft": { "$value": "rgba(125, 72, 0, 0.11)", "$type": "color" },
+      "target": { "$value": "#006b8f", "$type": "color" },
+      "targetSoft": { "$value": "rgba(0, 107, 143, 0.11)", "$type": "color" },
+      "onAccent": { "$value": "#ffffff", "$type": "color" },
+      "gridLine": { "$value": "rgba(15, 23, 42, 0.045)", "$type": "color" },
+      "headerBg": { "$value": "rgba(244, 246, 249, 0.86)", "$type": "color" }
+    },
+    "highContrastAndroid": {
+      "bg": { "$value": "#000000", "$type": "color" },
+      "accent": { "$value": "#ffd600", "$type": "color" },
+      "safe": { "$value": "#00ff7f", "$type": "color" },
+      "target": { "$value": "#00f0ff", "$type": "color" }
+    },
+    "colorblindSafeAndroid": {
+      "bg": { "$value": "#11161d", "$type": "color" },
+      "accent": { "$value": "#e69f00", "$type": "color" },
+      "safe": { "$value": "#56b4e9", "$type": "color" },
+      "warning": { "$value": "#f0e442", "$type": "color" },
+      "target": { "$value": "#cc79a7", "$type": "color" }
+    }
+  },
+  "typography": {
+    "fontDisplay": { "$value": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif", "$type": "fontFamily" },
+    "fontSans": { "$value": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif", "$type": "fontFamily" },
+    "fontMono": { "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "$type": "fontFamily" }
+  },
+  "radii": {
+    "sm": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "14px", "$type": "dimension" },
+    "lg": { "$value": "20px", "$type": "dimension" },
+    "xl": { "$value": "28px", "$type": "dimension" },
+    "pill": { "$value": "999px", "$type": "dimension" }
+  },
+  "layout": {
+    "containerMax": { "$value": "76rem", "$type": "dimension" },
+    "gutter": { "$value": "clamp(1rem, 3.2vw, 2rem)", "$type": "dimension" },
+    "sectionSpace": { "$value": "clamp(3.5rem, 7vw, 6.25rem)", "$type": "dimension" },
+    "gridBackgroundSize": { "$value": "36px", "$type": "dimension" }
+  },
+  "motion": {
+    "fast": { "$value": "150ms", "$type": "duration" },
+    "base": { "$value": "240ms", "$type": "duration" },
+    "slow": { "$value": "360ms", "$type": "duration" },
+    "easeStandard": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" }
+  },
+  "tierBadges": {
+    "regularFree": {
+      "backgroundToken": "--safe-soft",
+      "foregroundToken": "--safe",
+      "label": "Regular · Free"
+    },
+    "pro": {
+      "backgroundToken": "--accent-soft",
+      "foregroundToken": "--accent",
+      "label": "Pro · $3.99"
+    }
+  }
+}

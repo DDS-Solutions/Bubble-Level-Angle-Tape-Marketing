@@ -206,6 +206,10 @@ function initDialogs() {
       const dialog = dialogId ? document.getElementById(dialogId) : null;
       if (dialog && typeof dialog.showModal === "function") {
         event.preventDefault();
+        const currentDialog = trigger.closest("dialog");
+        if (currentDialog && currentDialog !== dialog && currentDialog.open) {
+          currentDialog.close();
+        }
         dialog.showModal();
       }
     });
