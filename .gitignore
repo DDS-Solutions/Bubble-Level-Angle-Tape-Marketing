@@ -1,5 +1,7 @@
 .DS_Store
 Thumbs.db
 .tmp/
+.fallow/
+_site/
 .env
 *.log

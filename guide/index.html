@@ -4,54 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      const s = localStorage.getItem("color-scheme");
-      if (s === "dark" || s === "light") {
-        document.querySelector('meta[name="color-scheme"]').content = s;
-      }
-      const supported = ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"];
-      const qp = new URLSearchParams(location.search).get("lang");
-      const saved = localStorage.getItem("dds-lang");
-      const navs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
-      const pick = (v) => { if (!v) return null; const b = String(v).toLowerCase().split("-")[0]; return supported.includes(b) ? b : null; };
-      let lang = pick(qp) || pick(saved);
-      if (!lang) { for (const n of navs) { lang = pick(n); if (lang) break; } }
-      lang = lang || "en";
-      document.documentElement.lang = lang;
-      document.documentElement.dataset.lang = lang;
-    } catch {}
-  </script>
-  <title>User Guide &amp; Field Manual | DDS Level: Angle &amp; Tape</title>
-  <meta name="description" content="Complete end-user field manual for DDS Level: Angle &amp; Tape — quick shortcuts, 2-step reversal calibration, 2-line optical protractor, optical tape measure, Auto-Hold, 10-language voice readouts, and PDF job reports.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1014">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f9">
+  <script src="../assets/js/boot.js"></script>
+  <title>User Guide &amp; Field Manual | DDS Level for Android</title>
+  <meta name="description" content="Field manual for DDS Level: shortcuts, 2-step camera-bump calibration, photo protractor, optical tape, Auto-Hold, 10-language voice &amp; PDF reports.">
   <link rel="canonical" href="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/guide/">
+  <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/img/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DDS Solutions">
+  <meta property="og:title" content="User Guide &amp; Field Manual | DDS Level for Android">
+  <meta property="og:description" content="Shortcuts, 2-step reversal calibration, 2-line photo protractor, optical tape measure, Auto-Hold, 10-language voice, and PDF job reports.">
+  <meta property="og:url" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/guide/">
+  <meta property="og:image" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DDS Level: Angle &amp; Tape offline Android bubble level, photo protractor, and optical tape measure">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="User Guide &amp; Field Manual | DDS Level for Android">
+  <meta name="twitter:description" content="Complete field manual for DDS Level on Android — shortcuts, calibration, optical tools, voice, and PDF export.">
+  <meta name="twitter:image" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png">
+  <meta name="twitter:image:alt" content="DDS Level: Angle &amp; Tape offline Android bubble level, photo protractor, and optical tape measure">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/" },
+        { "@type": "ListItem", "position": 2, "name": "User Guide & Field Manual", "item": "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/guide/" }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to Calibrate Out a Phone Camera Bump Using 2-Step 180-Degree Reversal",
+      "description": "Cancel rear camera-bump tilt on any flat table or floor without needing a known level reference surface.",
+      "totalTime": "PT15S",
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Open the wizard", "text": "Open the navigation drawer and choose 2-Step Calibration Wizard." },
+        { "@type": "HowToStep", "position": 2, "name": "Record Step 1", "text": "Place your phone flat on any sturdy flat table or floor, hold steady for 1.0 second, and tap Record Step 1." },
+        { "@type": "HowToStep", "position": 3, "name": "Rotate 180 degrees and calibrate", "text": "Rotate the phone 180 degrees flat on the exact same spot, hold steady, and tap Record Step 2 & Calibrate. DDS Level sums both gravity vectors (g1 + g2) to cancel surface slope and store true zero." }
+      ]
+    }
+  </script>
 </head>
-<body data-i18n-base="../assets/i18n" data-page="guide">
+<body data-i18n-base="../assets/i18n" data-page="guide" data-sw-path="../sw.js">
   <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
   <p id="i18n-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-logo" href="../">
-        <img src="../assets/img/app-icon.webp" alt="" width="34" height="34">
+        <img src="../assets/img/app-icon-sm.webp" alt="" width="34" height="34" decoding="async">
         <span>DDS Level<span class="site-logo-accent">: Angle &amp; Tape</span></span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="a11y.primaryNav">
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="../#features" data-i18n="nav.features">Features</a></li>
           <li><a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a></li>
+          <li><a href="../#use-cases" data-i18n="nav.useCases">Use Cases</a></li>
           <li><a href="../#pricing" data-i18n="nav.pricing">Pricing</a></li>
           <li><a href="./" aria-current="page" data-i18n="nav.guide">User Guide</a></li>
           <li><a href="../privacy/" data-i18n="nav.privacy">Privacy</a></li>
           <li><a href="../support/" data-i18n="nav.support">Support</a></li>
-          <li class="menu-mobile-cta"><a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer" data-i18n="nav.cta">Get on Android</a></li>
+          <li class="menu-mobile-cta"><button type="button" class="nav-cta" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button></li>
         </ul>
       </nav>
 
@@ -61,7 +87,7 @@
           <svg class="lang-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
           </svg>
-          <select id="lang-select" class="lang-select" name="lang" aria-label="Language">
+          <select id="lang-select" class="lang-select" name="lang">
             <button><selectedcontent></selectedcontent></button>
             <option value="en" lang="en"><span class="lang-code">EN</span> <span class="lang-name">English</span></option>
             <option value="es" lang="es"><span class="lang-code">ES</span> <span class="lang-name">Español</span></option>
@@ -76,7 +102,7 @@
           </select>
         </div>
 
-        <a class="nav-cta header-cta-desktop" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer" data-i18n="nav.cta">Get on Android</a>
+        <button type="button" class="nav-cta header-cta-desktop" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button>
 
         <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -102,103 +128,103 @@
             <label for="guide-search" class="visually-hidden" data-i18n="guide.searchLabel">Filter guide sections</label>
             <input id="guide-search" type="search" placeholder="Filter guide (e.g. miter, calibration, voice, PDF, tare)..." data-i18n-placeholder="guide.searchPlaceholder" autocomplete="off">
           </div>
-          <p id="guide-search-status" aria-live="polite" style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.45rem;"></p>
+          <p id="guide-search-status" class="guide-search-status" aria-live="polite" data-status-template="Showing {n} of {total} guide sections for &quot;{q}&quot;." data-i18n-template="guide.searchStatus"></p>
         </search>
       </div>
     </section>
 
     <div class="container doc-layout">
-      <aside class="doc-toc" aria-label="Guide table of contents">
+      <aside class="doc-toc" aria-label="Guide table of contents" data-i18n-aria="a11y.guideToc">
         <h2 data-i18n="guide.tocTitle">Sections</h2>
         <ol>
           <li><a href="#shortcuts" data-i18n="guide.s1">1. Quick Reference &amp; Shortcuts</a></li>
-          <li><a href="#core-modes" data-i18n="guide.s2">2. Spirit Level &amp; 360&deg; Protractor</a></li>
-          <li><a href="#units-tare" data-i18n="guide.s3">3. Trade Units &amp; Tare (REL)</a></li>
-          <li><a href="#calibration" data-i18n="guide.s4">4. Calibration &amp; Reversal Wizard</a></li>
-          <li><a href="#ar-camera" data-i18n="guide.s5">5. AR Camera Inclinometer</a></li>
-          <li><a href="#optical" data-i18n="guide.s6">6. 2-Line Optical &amp; Tape Measure</a></li>
-          <li><a href="#auto-hold" data-i18n="guide.s7">7. Auto-Hold Motion Freeze</a></li>
-          <li><a href="#voice-audio" data-i18n="guide.s8">8. Spoken Voice &amp; Proximity Audio</a></li>
-          <li><a href="#reports" data-i18n="guide.s9">9. History &amp; PDF Job-Site Reports</a></li>
-          <li><a href="#settings" data-i18n="guide.s10">10. Settings &amp; 4 Display Themes</a></li>
-          <li><a href="#troubleshooting" data-i18n="guide.s11">11. Troubleshooting &amp; Accuracy</a></li>
+          <li><a href="#core-modes" data-i18n="guide.toc2">2. Spirit Level &amp; 360&deg; Protractor</a></li>
+          <li><a href="#units-tare" data-i18n="guide.toc3">3. Trade Units &amp; Relative Zero</a></li>
+          <li><a href="#calibration" data-i18n="guide.toc4">4. Calibration &amp; Reversal Wizard</a></li>
+          <li><a href="#ar-camera" data-i18n="guide.toc5">5. AR Camera Inclinometer</a></li>
+          <li><a href="#optical" data-i18n="guide.toc6">6. 2-Line Optical &amp; Tape Measure</a></li>
+          <li><a href="#auto-hold" data-i18n="guide.toc7">7. Auto-Hold Motion Freeze</a></li>
+          <li><a href="#voice-audio" data-i18n="guide.toc8">8. Spoken Voice &amp; Proximity Audio</a></li>
+          <li><a href="#reports" data-i18n="guide.toc9">9. History &amp; PDF Job-Site Reports</a></li>
+          <li><a href="#settings" data-i18n="guide.toc10">10. Settings &amp; 4 Display Themes</a></li>
+          <li><a href="#troubleshooting" data-i18n="guide.toc11">11. Troubleshooting &amp; Accuracy</a></li>
         </ol>
       </aside>
 
       <div class="doc-article">
         <section class="doc-card" id="shortcuts">
           <h2 data-i18n="guide.s1">1. Quick Reference &amp; Shortcuts</h2>
-          <p>Master every tap, long-press, and hardware volume-key shortcut across Portrait and Landscape modes:</p>
+          <p data-i18n="guide.s1Lead">Master every tap, long-press, and hardware volume-key shortcut across Portrait and Landscape modes:</p>
           <div tabindex="0" role="region" aria-labelledby="shortcuts-caption" class="table-wrapper">
-            <table class="comparison-table" style="--label-1: 'Control'; --label-2: 'Tap Action'; --label-3: 'Long-Press Action';">
-              <caption id="shortcuts-caption">On-Screen Controls &amp; Shortcuts</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Control</th>
-                  <th scope="col">Tap Action</th>
-                  <th scope="col">Long-Press Action</th>
+            <table class="comparison-table" id="shortcuts-table" role="table">
+              <caption id="shortcuts-caption" data-i18n="guide.shortcutsCaption">On-Screen Controls &amp; Shortcuts</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader" data-i18n="guide.thControl">Control</th>
+                  <th scope="col" role="columnheader" data-i18n="guide.thTap">Tap Action</th>
+                  <th scope="col" role="columnheader" data-i18n="guide.thLong">Long-Press Action</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Mode Toggle (top center)</th>
-                  <td>Switch between <strong>Level</strong> and <strong>Protractor</strong></td>
-                  <td class="cell-muted">&mdash;</td>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc1c">Mode Toggle (top center)</th>
+                  <td role="cell" data-i18n-html="guide.sc1t">Switch between <strong>Level</strong> and <strong>Protractor</strong></td>
+                  <td role="cell" class="cell-muted"><span aria-hidden="true">&mdash;</span><span class="visually-hidden" data-i18n="a11y.noAction">None</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">Tare / GPS Icon (top left)</th>
-                  <td>Set or clear temporary <code>0.0&deg;</code> relative baseline (<code>REL</code>)</td>
-                  <td class="cell-muted">&mdash;</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc2c">Tare / Crosshair Icon (top left)</th>
+                  <td role="cell" data-i18n-html="guide.sc2t">Set or clear temporary <code>0.0&deg;</code> relative baseline (<code>REL</code>)</td>
+                  <td role="cell" class="cell-muted"><span aria-hidden="true">&mdash;</span><span class="visually-hidden" data-i18n="a11y.noAction">None</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">Mode Shortcut (below Tare)</th>
-                  <td>Toggle <strong>2D Bull&rsquo;s-Eye &harr; Dual Tubes</strong> (Level) or <strong>Set Target Angle</strong> (Protractor)</td>
-                  <td class="cell-muted">&mdash;</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc3c">Mode Shortcut (below Tare)</th>
+                  <td role="cell" data-i18n-html="guide.sc3t">Toggle <strong>2D Bull&rsquo;s-Eye &harr; Dual Tubes</strong> (Level) or <strong>Set Target Angle</strong> (Protractor)</td>
+                  <td role="cell" class="cell-muted"><span aria-hidden="true">&mdash;</span><span class="visually-hidden" data-i18n="a11y.noAction">None</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">Protractor Center Circle (Hub)</th>
-                  <td><strong>Lock / unlock</strong> the active center reading (Angle or Tilt)</td>
-                  <td>Switch center hub between <strong>Angle (Orange)</strong> and <strong>Tilt (Yellow)</strong></td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc4c">Protractor Center Circle (Hub)</th>
+                  <td role="cell" data-i18n-html="guide.sc4t"><strong>Lock / unlock</strong> the active center reading (Angle or Tilt)</td>
+                  <td role="cell" data-i18n-html="guide.sc4l">Switch center hub between <strong>Angle (Orange)</strong> and <strong>Tilt (Yellow)</strong></td>
                 </tr>
-                <tr>
-                  <th scope="row">Unit Pill (HUD / Side Card)</th>
-                  <td>1-tap cycle through <code>&deg;</code>, <code>%</code>, <code>:12</code>, and <code>mm/m</code></td>
-                  <td class="cell-muted">&mdash;</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc5c">Unit Pill (HUD / Side Card)</th>
+                  <td role="cell" data-i18n-html="guide.sc5t">1-tap cycle through <code>&deg;</code>, <code>%</code>, <code>:12</code>, and <code>mm/m</code></td>
+                  <td role="cell" class="cell-muted"><span aria-hidden="true">&mdash;</span><span class="visually-hidden" data-i18n="a11y.noAction">None</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">Audio FAB (top right)</th>
-                  <td>Cycle <strong>Muted &rarr; Sound Only &rarr; Voice Only &rarr; Muted</strong> <em>(Pro; Sound &harr; Muted on Free)</em> &mdash; 1-tap mutes when Voice or Both are active</td>
-                  <td>Toggle <strong>Spoken Voice</strong> independently (enables <strong>Sound + Voice</strong> when Sound is already on)</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc6c">Audio Button (top right)</th>
+                  <td role="cell" data-i18n-html="guide.sc6t">Cycle <strong>Muted &rarr; Sound Only &rarr; Voice Only &rarr; Muted</strong> <em>(Pro; Sound &harr; Muted on Free)</em> &mdash; 1-tap mutes when Voice or Both are active</td>
+                  <td role="cell" data-i18n-html="guide.sc6l">Toggle <strong>Spoken Voice</strong> independently (enables <strong>Sound + Voice</strong> when Sound is already on)</td>
                 </tr>
-                <tr>
-                  <th scope="row">Angle Readout / <code>VOICE</code> Badge <em>(Voice ON)</em></th>
-                  <td><strong>Speak current reading immediately</strong> (live or locked / Auto-Held)</td>
-                  <td class="cell-muted">&mdash;</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n-html="guide.sc7c">Angle Readout / <code>VOICE</code> Badge <em>(Voice ON)</em></th>
+                  <td role="cell" data-i18n-html="guide.sc7t"><strong>Speak current reading immediately</strong> (live or locked / Auto-Held)</td>
+                  <td role="cell" class="cell-muted"><span aria-hidden="true">&mdash;</span><span class="visually-hidden" data-i18n="a11y.noAction">None</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">Hardware Volume Buttons <em>(Voice ON)</em></th>
-                  <td><strong>Short-press:</strong> Speak current reading immediately without changing volume</td>
-                  <td><strong>Hold:</strong> Adjust TTS voice volume normally</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n-html="guide.sc8c">Hardware Volume Buttons <em>(Voice ON)</em></th>
+                  <td role="cell" data-i18n-html="guide.sc8t"><strong>Short-press:</strong> Speak current reading immediately without changing volume</td>
+                  <td role="cell" data-i18n-html="guide.sc8l"><strong>Hold:</strong> Adjust TTS voice volume normally</td>
                 </tr>
-                <tr>
-                  <th scope="row">History FAB (middle right)</th>
-                  <td>Open <strong>Measurement History</strong> (PDF, CSV, Text, Photos)</td>
-                  <td class="cell-muted">&mdash;</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc9c">History Button (middle right)</th>
+                  <td role="cell" data-i18n-html="guide.sc9t">Open <strong>Measurement History</strong> (PDF, CSV, Text, Photos)</td>
+                  <td role="cell" class="cell-muted"><span aria-hidden="true">&mdash;</span><span class="visually-hidden" data-i18n="a11y.noAction">None</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">Save FAB (bottom right)</th>
-                  <td>Log current measurement with custom name &amp; site notes</td>
-                  <td class="cell-muted">&mdash;</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc10c">Save Button (bottom right)</th>
+                  <td role="cell" data-i18n="guide.sc10t">Log current measurement with custom name &amp; site notes</td>
+                  <td role="cell" class="cell-muted"><span aria-hidden="true">&mdash;</span><span class="visually-hidden" data-i18n="a11y.noAction">None</span></td>
                 </tr>
-                <tr>
-                  <th scope="row">Lock Button (bottom left)</th>
-                  <td>Manual <strong>Lock / Unlock</strong> (or release active Auto-Hold)</td>
-                  <td>Toggle <strong>Auto-Hold (Motion Freeze)</strong> on/off</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc11c">Lock Button (bottom left)</th>
+                  <td role="cell" data-i18n-html="guide.sc11t">Manual <strong>Lock / Unlock</strong> (or release active Auto-Hold)</td>
+                  <td role="cell" data-i18n-html="guide.sc11l">Toggle <strong>Auto-Hold (Motion Freeze)</strong> on/off</td>
                 </tr>
-                <tr>
-                  <th scope="row">Rotation Icon (bottom right)</th>
-                  <td>1-tap toggle between locked <strong>Portrait</strong> and <strong>Landscape</strong></td>
-                  <td class="cell-muted">&mdash;</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader" data-i18n="guide.sc12c">Rotation Icon (bottom right)</th>
+                  <td role="cell" data-i18n-html="guide.sc12t">1-tap toggle between locked <strong>Portrait</strong> and <strong>Landscape</strong></td>
+                  <td role="cell" class="cell-muted"><span aria-hidden="true">&mdash;</span><span class="visually-hidden" data-i18n="a11y.noAction">None</span></td>
                 </tr>
               </tbody>
             </table>
@@ -207,137 +233,140 @@
 
         <section class="doc-card" id="core-modes">
           <h2 data-i18n="guide.s2">2. Core Modes: Spirit Level &amp; 360&deg; Protractor</h2>
-          <h3>Spirit Level Mode (Flat Surfaces)</h3>
+          <h3 data-i18n="guide.s2h1">Spirit Level Mode (Flat Surfaces)</h3>
           <ul>
-            <li><strong>2D Bull&rsquo;s-Eye Level:</strong> Checks Pitch (front/back) and Roll (left/right) simultaneously for countertops, tables, appliances, and RV floors. The bubble always drifts toward the <strong>high side</strong> of the surface.</li>
-            <li><strong>Dual Orthogonal Tubular Vials:</strong> Tap the circle/tube toggle below Tare to switch to traditional horizontal and vertical spirit tubes.</li>
-            <li><strong>Color-Matched Readouts:</strong> Pitch indicators and <code>P</code> are <strong>Yellow</strong>; Roll indicators and <code>R</code> are <strong>Orange</strong>. Each axis snaps cleanly to <strong>Green</strong> within <code>&plusmn;0.5&deg;</code> of level (with anti-flicker hysteresis).</li>
+            <li data-i18n-html="guide.s2b1"><strong>2D Bull&rsquo;s-Eye Level:</strong> Checks Pitch (front/back) and Roll (left/right) simultaneously for countertops, tables, appliances, and RV floors. The bubble always drifts toward the <strong>high side</strong> of the surface.</li>
+            <li data-i18n-html="guide.s2b2"><strong>Dual Orthogonal Tubular Vials:</strong> Tap the circle/tube toggle on the left rail below Tare to switch to traditional horizontal and vertical spirit tubes.</li>
+            <li data-i18n-html="guide.s2b3"><strong>Color-Matched Readouts:</strong> Pitch indicators and <code>P</code> are <strong>Yellow</strong>; Roll indicators and <code>R</code> are <strong>Orange</strong>. Each axis snaps cleanly to <strong>Green</strong> within <code>&plusmn;0.5&deg;</code> of level (with anti-flicker hysteresis).</li>
           </ul>
-          <h3>360&deg; Protractor Mode (Edges &amp; Vertical Plumb)</h3>
+          <h3 data-i18n="guide.s2h2">360&deg; Protractor Mode (Edges &amp; Vertical Plumb)</h3>
           <ul>
-            <li>Rest any edge of your phone against a wall, door frame, conduit pipe, or rafter.</li>
-            <li><strong>Center Hub Button:</strong> Tap once to lock/unlock the displayed reading; long-press (haptic confirmed) to toggle the center hub between <strong>Angle (Orange)</strong> and <strong>Tilt (Yellow)</strong> in both Portrait and Landscape.</li>
-            <li><strong>Target Angle Snapping:</strong> Tap the target crosshairs shortcut (below Tare) to pick a preset or enter any custom angle from <code>0&deg;</code> to <code>360&deg;</code>. Aligning within <code>&plusmn;0.5&deg;</code> turns the marker green with haptic/audio confirmation.</li>
+            <li data-i18n="guide.s2b4">Rest any edge of your phone against a wall, door frame, conduit pipe, or rafter.</li>
+            <li data-i18n-html="guide.s2b5"><strong>Center Hub Button:</strong> Tap once to lock/unlock the displayed reading; long-press (haptic confirmed) to toggle the center hub between <strong>Angle (Orange)</strong> and <strong>Tilt (Yellow)</strong> in both Portrait and Landscape.</li>
+            <li data-i18n-html="guide.s2b6"><strong>Target Angle Snapping:</strong> Tap the target crosshairs shortcut (below Tare) to pick a preset or enter any custom angle from <code>0&deg;</code> to <code>360&deg;</code>. Aligning within <code>&plusmn;0.5&deg;</code> turns the marker green with haptic/audio confirmation.</li>
           </ul>
         </section>
 
         <section class="doc-card" id="units-tare">
           <h2 data-i18n="guide.s3">3. Trade Units &amp; Relative Zero (Tare)</h2>
-          <p>Tap the live Unit Pill in the HUD or open <strong>&#9776; &rarr; Additional Level Features &rarr; Measurement Units</strong> to switch readouts and photo stamps across:</p>
+          <p data-i18n-html="guide.s3Lead">Tap the live Unit Pill in the HUD or open <strong>&#9776; &rarr; Additional Level Features &rarr; Measurement Units</strong> to switch readouts and photo stamps across:</p>
           <ul>
-            <li><strong>Degrees (<code>&deg;</code>):</strong> Standard angular measurement (e.g., <code>45.0&deg;</code>).</li>
-            <li><strong>Slope / Grade (<code>%</code>):</strong> Rise &divide; run &times; 100 (e.g., <code>45&deg; = 100.0%</code>).</li>
-            <li><strong>Roof Pitch (<code>Rise : 12</code>):</strong> Vertical inches of rise per 12 horizontal inches of run (e.g., <code>45&deg; = 12.0:12</code>).</li>
-            <li><strong>Millimeters per Meter (<code>mm/m</code>):</strong> Metric gradient standard (e.g., <code>1000.0 mm/m</code> at <code>45&deg;</code>).</li>
+            <li data-i18n-html="guide.s3b1"><strong>Degrees (<code>&deg;</code>):</strong> Standard angular measurement (e.g., <code>45.0&deg;</code>).</li>
+            <li data-i18n-html="guide.s3b2"><strong>Slope / Grade (<code>%</code>):</strong> Rise &divide; run &times; 100 (e.g., <code>45&deg; = 100.0%</code>).</li>
+            <li data-i18n-html="guide.s3b3"><strong>Roof Pitch (<code>Rise : 12</code>):</strong> Vertical inches of rise per 12 horizontal inches of run (e.g., <code>45&deg; = 12.0:12</code>).</li>
+            <li data-i18n-html="guide.s3b4"><strong>Millimeters per Meter (<code>mm/m</code>):</strong> Metric gradient standard (e.g., <code>1000.0 mm/m</code> at <code>45&deg;</code>).</li>
           </ul>
-          <h3>Measuring Relative Angles (Tare)</h3>
+          <h3 data-i18n="guide.s3h1">Measuring Relative Angles (Tare)</h3>
           <ol>
-            <li>Place the phone on <strong>Surface A</strong> and tap the <strong>Tare (GPS)</strong> icon. A yellow <code>REL</code> badge appears and the display zeroes to <code>0.0&deg;</code>.</li>
-            <li>Move the phone to <strong>Surface B</strong> to read the exact angular difference between A and B.</li>
-            <li>Tap Tare again to return to absolute gravity zero.</li>
+            <li data-i18n-html="guide.s3t1">Place the phone on <strong>Surface A</strong> and tap the <strong>Tare (Crosshair)</strong> icon at top left. A yellow <code>REL</code> badge appears and the display zeroes to <code>0.0&deg;</code>.</li>
+            <li data-i18n-html="guide.s3t2">Move the phone to <strong>Surface B</strong> to read the exact angular difference between A and B.</li>
+            <li data-i18n="guide.s3t3">Tap Tare again to return to absolute gravity zero.</li>
           </ol>
-          <div class="callout">
+          <div class="callout" data-i18n="guide.s3Note">
             Switching modes, toggling orientation, calibrating, or entering Camera mode automatically clears Tare and displays a brief confirmation notice.
           </div>
         </section>
 
         <section class="doc-card" id="calibration">
           <h2 data-i18n="guide.s4">4. Calibration (Quick &amp; 2-Step Reversal Wizard)</h2>
-          <p>Rear camera bumps and protective cases often tilt a phone slightly when laid flat. DDS Level stores flat Level and Protractor edge calibration offsets independently for Portrait and Landscape.</p>
-          <h3>Quick Surface / Edge Calibration</h3>
+          <p data-i18n="guide.s4Lead">Rear camera bumps and protective cases often tilt a phone slightly when laid flat. DDS Level stores flat Level and Protractor edge calibration offsets independently for Portrait and Landscape.</p>
+          <h3 data-i18n="guide.s4h1">Quick Surface / Edge Calibration</h3>
           <ol>
-            <li>Rest the phone on a <strong>known level surface</strong> (Level mode) or <strong>known level rail</strong> (Protractor mode).</li>
-            <li>Tap <strong>Calibrate</strong> and hold steady for <strong>1.0 second</strong>. If motion exceeds <code>0.5&deg;</code>, sampling aborts safely so bad offsets are never saved.</li>
-            <li>Tap <strong>Reset</strong> anytime to restore factory sensor zero (includes an <strong>Undo</strong> Snackbar action).</li>
+            <li data-i18n-html="guide.s4q1">Rest the phone on a <strong>known level surface</strong> (Level mode) or <strong>known level rail</strong> (Protractor mode).</li>
+            <li data-i18n-html="guide.s4q2">Tap <strong>Calibrate</strong> and hold steady for <strong>1.0 second</strong>. If motion exceeds <code>0.5&deg;</code>, sampling aborts safely so bad offsets are never saved.</li>
+            <li data-i18n-html="guide.s4q3">Tap <strong>Reset</strong> anytime to restore factory sensor zero (includes an <strong>Undo</strong> Snackbar action).</li>
           </ol>
-          <h3>2-Step 180&deg; Reversal Calibration Wizard (No Level Surface Needed)</h3>
+          <h3 data-i18n="guide.s4h2">2-Step 180&deg; Reversal Calibration Wizard (No Level Surface Needed)</h3>
           <ol>
-            <li>Open <strong>&#9776; &rarr; 2-Step Calibration Wizard</strong>.</li>
-            <li><strong>Step 1:</strong> Place your phone flat on <em>any</em> flat table or floor, hold steady, and tap <strong>Record Step 1</strong>.</li>
-            <li><strong>Step 2:</strong> Rotate the phone <strong>180&deg;</strong> flat on the exact same spot, hold steady, and tap <strong>Record Step 2 &amp; Calibrate</strong>.</li>
-            <li>DDS Level sums the two 3D unit gravity vectors (<code>g1 + g2</code>) to mathematically cancel out table slope and isolate true sensor/camera-bump zero.</li>
+            <li data-i18n-html="guide.s4w1">Open <strong>&#9776; &rarr; 2-Step Calibration Wizard</strong>.</li>
+            <li data-i18n-html="guide.s4w2"><strong>Step 1:</strong> Place your phone flat on <em>any</em> flat table or floor, hold steady, and tap <strong>Record Step 1</strong>.</li>
+            <li data-i18n-html="guide.s4w3"><strong>Step 2:</strong> Rotate the phone <strong>180&deg;</strong> flat on the exact same spot, hold steady, and tap <strong>Record Step 2 &amp; Calibrate</strong>.</li>
+            <li data-i18n-html="guide.s4w4">DDS Level sums the two 3D unit gravity vectors (<code>g1 + g2</code>) to mathematically cancel out table slope and isolate true sensor/camera-bump zero.</li>
           </ol>
         </section>
 
         <section class="doc-card" id="ar-camera">
           <h2 data-i18n="guide.s5">5. AR Camera Inclinometer &amp; Stamped Photos</h2>
           <ol>
-            <li>Tap the <strong>Camera / Optical</strong> shortcut on the left rail (or open <strong>&#9776; &rarr; AR Camera Inclinometer</strong>).</li>
-            <li>Tap the grid icon in the top bar to cycle optical sighting overlays: <strong>Off</strong>, <strong>Theodolite Reticle Sight</strong>, <strong>Vertical Plumb Line</strong>, and <strong>Framing / Tile Grid</strong>.</li>
-            <li>Tap <strong>SIGHT</strong> to freeze the optical reading (<code>FROZEN</code>) while inspecting or snapping a shot.</li>
-            <li>Toggle the flashlight icon for dim attics or basements, then tap the orange shutter button to burn pitch, roll, active unit, notes, and timestamp directly onto a saved JPEG in History.</li>
+            <li data-i18n-html="guide.s5b1">Tap the <strong>Camera / Optical</strong> shortcut on the left rail (or open <strong>&#9776; &rarr; AR Camera Inclinometer</strong>).</li>
+            <li data-i18n-html="guide.s5b2">Tap the grid icon in the top bar to cycle optical sighting overlays: <strong>Off</strong>, <strong>Theodolite Reticle Sight</strong>, <strong>Vertical Plumb Line</strong>, and <strong>Framing / Tile Grid</strong>.</li>
+            <li data-i18n-html="guide.s5b3">Tap <strong>SIGHT</strong> to freeze the optical reading (<code>FROZEN</code>) while inspecting or snapping a shot.</li>
+            <li data-i18n="guide.s5b4">Toggle the flashlight icon for dim attics or basements, then tap the orange shutter button to burn pitch, roll, active unit, notes, and timestamp directly onto a saved JPEG in History.</li>
           </ol>
         </section>
 
         <section class="doc-card" id="optical">
           <h2 data-i18n="guide.s6">6. 2-Line Optical Protractor &amp; Optical Tape Measure</h2>
-          <h3>2-Line Optical / Photo Protractor</h3>
+          <h3 data-i18n="guide.s6h1">2-Line Optical / Photo Protractor</h3>
           <ol>
-            <li>Launch from the left rail, navigation drawer, or tap <strong>Measure Angle on Photo</strong> on any saved History image.</li>
-            <li>Use <strong>Live Camera</strong>, tap <strong>Freeze</strong> for a crisp still frame, or tap <strong>Import Photo</strong> (uses Android Photo Picker&mdash;works even without camera permission).</li>
-            <li>Drag the <strong>Orange Vertex (<code>V</code>)</strong> onto the corner and align the <strong>Cyan (<code>A</code>)</strong> and <strong>Yellow (<code>B</code>)</strong> ray handles. Pinch to zoom (<code>1&times;&ndash;6&times;</code>) and use the offset <strong>2.5&times; Magnifier Loupe</strong> so your thumb never blocks the corner.</li>
-            <li>Toggle <strong>Interior &le;180&deg; / Reflex &ge;180&deg;</strong> and <strong>&frac12; Miter</strong> to read the exact miter saw cut angle (<code>&theta; / 2</code>) and supplementary angle. Standard angles (<code>30&deg;&ndash;180&deg;</code>) turn Green within <code>&plusmn;0.5&deg;</code>.</li>
-            <li>Tap <strong>Save</strong> to burn rays, arc, angle badge, and telemetry footer onto a JPEG logged with an <code>OPTICAL</code> badge.</li>
+            <li data-i18n-html="guide.s6p1">Launch from the left rail, navigation drawer, or tap <strong>Measure Angle on Photo</strong> on any saved History image.</li>
+            <li data-i18n-html="guide.s6p2">Use <strong>Live Camera</strong>, tap <strong>Freeze</strong> for a crisp still frame, or tap <strong>Import Photo</strong> (uses Android Photo Picker&mdash;works even without camera permission).</li>
+            <li data-i18n-html="guide.s6p3">Drag the <strong>Orange Vertex (<code>V</code>)</strong> onto the corner and align the <strong>Cyan (<code>A</code>)</strong> and <strong>Yellow (<code>B</code>)</strong> ray handles. Pinch to zoom (<code>1&times;&ndash;6&times;</code>) and use the offset <strong>2.5&times; Magnifier Loupe</strong> so your thumb never blocks the corner.</li>
+            <li data-i18n-html="guide.s6p4">Toggle <strong>Interior &le;180&deg; / Reflex &ge;180&deg;</strong> and <strong>&frac12; Miter</strong> to read the exact miter saw cut angle (<code>&theta; / 2</code>) and supplementary angle. Standard angles (<code>30&deg;&ndash;180&deg;</code>) turn Green within <code>&plusmn;0.5&deg;</code>.</li>
+            <li data-i18n-html="guide.s6p5">Tap <strong>Save</strong> to burn rays, arc, angle badge, and telemetry footer onto a JPEG logged with an <code>OPTICAL</code> badge.</li>
           </ol>
-          <h3>Reference-Scale Optical Tape Measure</h3>
+          <h3 data-i18n="guide.s6h2">Reference-Scale Optical Tape Measure</h3>
           <ol>
-            <li>Switch to the <strong>Tape</strong> tab in the top switcher pill.</li>
-            <li>Place a known reference object in the same plane next to your target (Credit Card <code>85.6 mm</code>, US Quarter, US Dollar Bill, Light Switch Plate, US Letter, A4 Sheet, or custom fractional/metric length).</li>
-            <li>Tap <strong>Ref Scale</strong>, align the <strong>Yellow dashed reference bar</strong> to the object, and tap <strong>Lock Ref</strong>.</li>
-            <li>Drag the <strong>Green solid measurement bar</strong> across the span and toggle <strong>Fractional Inches (<code>1/16&Prime;</code>) &harr; Metric</strong> with one tap.</li>
+            <li data-i18n-html="guide.s6t1">Switch to the <strong>Tape</strong> tab in the top switcher pill.</li>
+            <li data-i18n-html="guide.s6t2">Place a known reference object in the same plane next to your target (Credit Card <code>85.6 mm</code>, US Quarter, US Dollar Bill, Light Switch Plate, US Letter, A4 Sheet, or custom fractional/metric length).</li>
+            <li data-i18n-html="guide.s6t3">Tap <strong>Ref Scale</strong>, align the <strong>Yellow dashed reference bar</strong> to the object, and tap <strong>Lock Ref</strong>.</li>
+            <li data-i18n-html="guide.s6t4">Drag the <strong>Green solid measurement bar</strong> across the span and tap the <strong>Cyan unit pill</strong> to toggle <strong>Fractional Inches (<code>1/16&Prime;</code>) &harr; Metric</strong> with one tap.</li>
           </ol>
         </section>
 
         <section class="doc-card" id="auto-hold">
           <h2 data-i18n="guide.s7">7. Auto-Hold (Motion-Sensitive Freeze)</h2>
-          <p>Long-press the <strong>Lock</strong> button (or open <strong>&#9776; &rarr; App Settings &rarr; Auto-Hold</strong>) to arm hands-free capture for overhead joists, behind appliances, or tight spaces.</p>
+          <p data-i18n-html="guide.s7Lead">Long-press the <strong>Lock</strong> button (or open <strong>&#9776; &rarr; App Settings &rarr; Auto-Hold</strong>) to arm hands-free capture for overhead joists, behind appliances, or tight spaces.</p>
           <ul>
-            <li><strong>Hold Dwell Delay:</strong> Fast (<code>0.8s</code>), Balanced (<code>1.2s</code> &middot; Recommended), or Steady (<code>1.8s</code>).</li>
-            <li><strong>Tap to Release (Recommended):</strong> Keeps the captured angle locked as you pull the phone down to read or save. Requires <code>&ge;3&deg;</code> movement after release before re-arming so it never immediately re-locks on the same spot.</li>
-            <li><strong>Auto-Release on Move:</strong> Holds for a <code>2.5s</code> read grace period, then releases automatically once tilted <code>&ge;15&deg;</code>.</li>
-            <li><strong>Confirmation:</strong> Distinct double-pulse vibration + optional acknowledgment chime + immediate spoken readout if Voice is active.</li>
+            <li data-i18n-html="guide.s7b1"><strong>Hold Dwell Delay:</strong> Fast (<code>0.8s</code>), Balanced (<code>1.2s</code> &middot; Recommended), or Steady (<code>1.8s</code>).</li>
+            <li data-i18n-html="guide.s7b2"><strong>Tap to Release (Recommended):</strong> Keeps the captured angle locked as you pull the phone down to read or save. Requires <code>&ge;3&deg;</code> movement after release before re-arming so it never immediately re-locks on the same spot.</li>
+            <li data-i18n-html="guide.s7b3"><strong>Auto-Release on Move:</strong> Holds for a <code>2.5s</code> read grace period, then releases automatically once tilted <code>&ge;15&deg;</code>.</li>
+            <li data-i18n-html="guide.s7b4"><strong>Confirmation:</strong> Distinct double-pulse vibration + optional acknowledgment chime + immediate spoken readout if Voice is active.</li>
           </ul>
         </section>
 
         <section class="doc-card" id="voice-audio">
           <h2 data-i18n="guide.s8">8. Spoken Angle Readouts (Voice) &amp; Proximity Audio</h2>
           <ul>
-            <li><strong>Proximity Audio Tones &amp; 1-Tap Audio FAB Cycle:</strong> Tap the Audio FAB to cycle <strong>Muted &rarr; Sound Only &rarr; Voice Only &rarr; Muted</strong> (Pro; Sound &harr; Muted on Free). Long-press the Audio FAB anytime to toggle Voice independently (combining <strong>Sound + Voice</strong> with automatic proximity-tone ducking). Choose from <em>Classic Sonar</em>, <em>High Chirp</em>, <em>Subtle Pip</em>, or <em>Melodic Chime</em> plus Dynamic Pitch Escalation in Settings.</li>
-            <li><strong>Smart Announcements &amp; Automatic Final-Settle Readout:</strong> Uses <code>&ge;0.5&deg;</code> periodic change gating while moving (`2s / 3s / 5s` intervals), and <strong>automatically speaks the final settled reading once</strong> after holding steady for <code>~0.9s</code> whenever the final value differs by even <code>0.1&deg;</code>&mdash;then stays quiet until moved again. Immediately announces <em>&ldquo;Level&rdquo;</em>, <em>&ldquo;Target reached&rdquo;</em>, and <em>&ldquo;Locked&rdquo;</em>.</li>
-            <li><strong>Instant On-Demand Readout (Zero Mic Permission):</strong> Tap the numeric angle readout (Portrait Spirit HUD, Landscape telemetry card, or Camera HUD) or tap the cyan <code>VOICE</code> badge (available in both Spirit and Protractor modes) to hear the live or locked/Auto-Held value immediately.</li>
-            <li><strong>Hardware Volume Keys (When Voice Is ON):</strong> <strong>Short-press Volume Up or Volume Down</strong> on the measuring screen to speak the current reading immediately without changing volume; <strong>hold</strong> either volume key to adjust TTS volume normally.</li>
-            <li><strong>Regional Accents &amp; 10-Language Voice:</strong> Automatically matches your device&rsquo;s regional English accent (US, UK, AU, CA, IN) and ships native spoken templates in <strong>10 languages</strong> (English, Spanish, German, French, Portuguese, Italian, Dutch, Polish, Japanese, and Korean), keeping decimal pronunciation synced to the active TTS voice.</li>
+            <li data-i18n-html="guide.s8b1"><strong>Proximity Audio Tones &amp; 1-Tap Audio Cycle:</strong> Tap the Audio button to cycle <strong>Muted &rarr; Sound Only &rarr; Voice Only &rarr; Muted</strong> (Pro; Sound &harr; Muted on Free). Long-press the Audio button anytime to toggle Voice independently (combining <strong>Sound + Voice</strong> with automatic proximity-tone ducking). Choose from <em>Classic Sonar</em>, <em>High Chirp</em>, <em>Subtle Pip</em>, or <em>Melodic Chime</em> plus Dynamic Pitch Escalation in Settings.</li>
+            <li data-i18n-html="guide.s8b2"><strong>Smart Announcements &amp; Automatic Final-Settle Readout:</strong> Uses <code>&ge;0.5&deg;</code> periodic change gating while moving (<code>2s / 3s / 5s</code> intervals), and <strong>automatically speaks the final settled reading once</strong> after holding steady for <code>~0.9s</code> whenever the final value differs by even <code>0.1&deg;</code>&mdash;then stays quiet until moved again. Immediately announces <em>&ldquo;Level&rdquo;</em>, <em>&ldquo;Target reached&rdquo;</em>, and <em>&ldquo;Locked&rdquo;</em>.</li>
+            <li data-i18n-html="guide.s8b3"><strong>Instant On-Demand Readout (Zero Mic Permission):</strong> Tap the numeric angle readout (Portrait Spirit HUD, Landscape telemetry card, or Camera HUD) or tap the cyan <code>VOICE</code> badge (available in both Spirit and Protractor modes) to hear the live or locked/Auto-Held value immediately.</li>
+            <li data-i18n-html="guide.s8b4"><strong>Hardware Volume Keys (When Voice Is ON):</strong> <strong>Short-press Volume Up or Volume Down</strong> on the measuring screen to speak the current reading immediately without changing volume; <strong>hold</strong> either volume key to adjust TTS volume normally.</li>
+            <li data-i18n-html="guide.s8b5"><strong>Regional Accents &amp; 10-Language Voice:</strong> Automatically matches your device&rsquo;s regional English accent (US, UK, AU, CA, IN) and ships native spoken templates in <strong>10 languages</strong> (English, Spanish, German, French, Portuguese, Italian, Dutch, Polish, Japanese, and Korean), keeping decimal pronunciation synced to the active TTS voice.</li>
           </ul>
         </section>
 
         <section class="doc-card" id="reports">
           <h2 data-i18n="guide.s9">9. Measurement History &amp; PDF Job-Site Reports</h2>
-          <p>Open the <strong>History FAB</strong> to browse saved gravity, optical angle, and optical tape measurements (latest 10 free; full 100 entries in Pro Toolkit).</p>
+          <p data-i18n-html="guide.s9Lead">Open the <strong>History</strong> button to browse saved gravity, optical angle, and optical tape measurements (latest 10 free; full 100 entries in Pro Toolkit).</p>
           <ol>
-            <li>Tap the <strong>PDF icon</strong> in the History top bar to select entries (or tap <strong>Select All</strong>).</li>
-            <li>Tap <strong>Export PDF (N)</strong>, enter an optional <strong>Job / Report Title</strong> and <strong>Inspector / Site Notes</strong>.</li>
-            <li>Tap <strong>Generate &amp; Share PDF</strong> to build a print-friendly multi-page A4 PDF locally with embedded photo thumbnails, summary counts, and <code>Page X of Y</code> footers.</li>
+            <li data-i18n-html="guide.s9b1">Tap the <strong>PDF icon</strong> in the History top bar to select entries (or tap <strong>Select All</strong>).</li>
+            <li data-i18n-html="guide.s9b2">Tap <strong>Export PDF (N)</strong>, enter an optional <strong>Job / Report Title</strong> and <strong>Inspector / Site Notes</strong>.</li>
+            <li data-i18n-html="guide.s9b3">Tap <strong>Generate &amp; Share PDF</strong> to build a print-friendly multi-page A4 PDF locally with embedded photo thumbnails, summary counts, and <code>Page X of Y</code> footers.</li>
           </ol>
-          <p>You can also tap <strong>Share CSV</strong> for spreadsheet-ready exports or <strong>Share</strong> for formatted plain-text summaries.</p>
+          <p data-i18n-html="guide.s9Foot">You can also tap <strong>Share CSV</strong> for spreadsheet-ready exports or <strong>Share</strong> for formatted plain-text summaries.</p>
+          <div class="callout" data-i18n-html="guide.s9BackupNote">
+            <strong>Backup reminder:</strong> Because cloud auto-backup is disabled (<code>allowBackup="false"</code>) to keep job-site records strictly private, uninstalling DDS Level permanently deletes unexported measurements and photos. Export important PDFs or CSVs first.
+          </div>
         </section>
 
         <section class="doc-card" id="settings">
           <h2 data-i18n="guide.s10">10. App Settings &amp; 4 Display Themes</h2>
           <ul>
-            <li><strong>Workshop Dark (Free):</strong> Low-glare charcoal dark UI with Safety Orange, Vivid Yellow, and Spring Green indicators.</li>
-            <li><strong>Colorblind-Safe (Free):</strong> Universal Okabe-Ito palette using high-contrast Sky Blue, Amber-Orange, and High-Luma Yellow.</li>
-            <li><strong>Direct Sunlight Light (Pro):</strong> Crisp matte light surface with WCAG AA deep orange, amber, and emerald accents; camera overlays stay dark-backed for video legibility.</li>
-            <li><strong>High-Contrast Outdoor (Pro):</strong> Pitch-black OLED background with bold white borders, Safety Yellow, Cyan, and Neon Green accents.</li>
+            <li data-i18n-html="guide.s10b1"><strong>Workshop Dark (Free):</strong> Low-glare charcoal dark UI with Safety Orange, Vivid Yellow, Spring Green, and Target Cyan indicators.</li>
+            <li data-i18n-html="guide.s10b2"><strong>Colorblind-Safe (Free):</strong> Universal Okabe-Ito palette using high-contrast Sky Blue, Amber-Orange, Yellow, and Magenta-Rose indicators.</li>
+            <li data-i18n-html="guide.s10b3"><strong>Direct Sunlight Light (Pro):</strong> Crisp matte light surface with WCAG AA deep orange, deep amber, emerald, and deep cyan accents; camera overlays stay dark-backed for video legibility.</li>
+            <li data-i18n-html="guide.s10b4"><strong>High-Contrast Outdoor (Pro):</strong> Pitch-black OLED background with bold white borders, Safety Yellow, Cyan, and Neon Green accents.</li>
           </ul>
         </section>
 
         <section class="doc-card" id="troubleshooting">
           <h2 data-i18n="guide.s11">11. Troubleshooting &amp; Accuracy Tips</h2>
           <ul>
-            <li><strong>Flat table reads slightly tilted:</strong> Run the <strong>2-Step Calibration Wizard</strong> to cancel out rear camera bump thickness on any flat surface.</li>
-            <li><strong>Optical angles look slightly skewed:</strong> Keep the phone lens parallel to the wall or molding to minimize perspective foreshortening, then tap <strong>Freeze</strong> and align with the <strong>2.5&times; Magnifier Loupe</strong>.</li>
-            <li><strong>TTS voice unavailable:</strong> Enable <em>Speech Recognition &amp; Synthesis from Google</em> (or another TTS engine) in Android <strong>System Settings &rarr; Accessibility &rarr; Text-to-speech output</strong>, then tap <strong>Test Voice Readout</strong>.</li>
-            <li><strong>Camera permission denied:</strong> Core leveling and the 2-Line Optical / Tape tools still work without camera permission by tapping <strong>Import Photo</strong> from your gallery.</li>
+            <li data-i18n-html="guide.s11b1"><strong>Flat table reads slightly tilted:</strong> Run the <strong>2-Step Calibration Wizard</strong> to cancel out rear camera bump thickness on any flat surface.</li>
+            <li data-i18n-html="guide.s11b2"><strong>Optical angles look slightly skewed:</strong> Keep the phone lens parallel to the wall or molding to minimize perspective foreshortening, then tap <strong>Freeze</strong> and align with the <strong>2.5&times; Magnifier Loupe</strong>.</li>
+            <li data-i18n-html="guide.s11b3"><strong>TTS voice unavailable:</strong> Enable <em>Speech Recognition &amp; Synthesis from Google</em> (or another TTS engine) in Android <strong>System Settings &rarr; Accessibility &rarr; Text-to-speech output</strong>, then tap <strong>Test Voice Readout</strong>.</li>
+            <li data-i18n-html="guide.s11b4"><strong>Camera permission denied:</strong> Core leveling and the 2-Line Optical / Tape tools still work without camera permission by tapping <strong>Import Photo</strong> from your gallery.</li>
           </ul>
         </section>
       </div>
@@ -346,9 +375,9 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="padding-block-start: 0;">
-        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../privacy/" data-i18n="nav.privacy">Privacy Policy</a> &middot; <a href="../support/" data-i18n="nav.support">Support</a></p>
-        <div class="theme-switcher" role="group" aria-label="Site color theme">
+      <div class="footer-bottom footer-bottom-flush">
+        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a> &middot; <a href="../#use-cases" data-i18n="nav.useCases">Use Cases</a> &middot; <a href="../privacy/" data-i18n="footer.linkPrivacy">Privacy Policy</a> &middot; <a href="../support/" data-i18n="nav.support">Support</a></p>
+        <div class="theme-switcher" role="group" aria-label="Site color theme" data-i18n-aria="a11y.themeSwitcher">
           <button type="button" data-scheme="system" aria-pressed="true" data-i18n="theme.system">System</button>
           <button type="button" data-scheme="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
           <button type="button" data-scheme="light" aria-pressed="false" data-i18n="theme.light">Light</button>
@@ -357,7 +386,35 @@
     </div>
   </footer>
 
-  <script type="module" src="../assets/js/site.js"></script>
+  <!-- Native Modal Dialog for Pre-Launch / Closed Testing Status (Google Play not yet published) -->
+  <dialog id="play-dialog" class="app-dialog" closedby="any" aria-labelledby="play-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <span class="pill pill-warning dialog-pill-gap" data-i18n="dialog.badge">Pre-Launch &middot; Android 12+</span>
+          <h2 id="play-dialog-title" class="dialog-title-sm" data-i18n="dialog.title">Coming Soon to Google Play</h2>
+        </div>
+        <form method="dialog" class="dialog-close-form">
+          <button class="dialog-close" value="close" aria-label="Close dialog" data-i18n-aria="a11y.closeDialog" autofocus>&times;</button>
+        </form>
+      </div>
+      <p class="text-secondary-copy" data-i18n-html="dialog.desc">
+        DDS Level: Angle &amp; Tape (<code>com.ddssolutions.ddslevel</code>) is in pre-launch closed testing and is <strong>not yet publicly published on Google Play</strong>. At release, the core app will be free with zero ads, plus an optional one-time <strong>US$3.99</strong> Pro Job-Site Toolkit unlock.
+      </p>
+      <div class="callout safe" data-i18n-html="dialog.note">
+        <strong>Closed Testing / Early Access:</strong> Check our Support &amp; Early Access page for tester enrollment updates, placeholder launch details, or to follow release progress on GitHub.
+      </div>
+      <div class="dialog-actions">
+        <a class="btn btn-primary" href="../support/#beta-testing" data-i18n="dialog.support">Early Access &amp; Testing</a>
+        <button type="button" class="btn btn-secondary" disabled aria-disabled="true" data-i18n="dialog.playPending">Google Play (Not Published Yet)</button>
+        <form method="dialog">
+          <button class="btn btn-ghost" value="close" data-i18n="dialog.close">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
   <script type="module" src="../assets/js/i18n.js"></script>
+  <script type="module" src="../assets/js/site.js"></script>
 </body>
 </html>

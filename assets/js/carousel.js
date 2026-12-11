@@ -1,10 +1,9 @@
 /**
  * DDS Level: Angle & Tape — Accessible 1:1 App Screenshot Carousel
- * Implements Modern Web Guidance carousel pattern:
  * - Native scroll-snap track with continuous looping via CSS order parking (zero DOM clones)
- * - RAF-throttled live marker & caption updates + scrollend (with debounced scroll fallback)
- * - Pending-target resolution for rapid Previous/Next clicks
- * - Respects prefers-reduced-motion
+ * - RAF-throttled marker & caption updates + scrollend with watchdog timer fallback
+ * - Multi-step direction queue, keyboard navigation (RTL-aware), ResizeObserver re-seating
+ * - Localized live region refresh on dds:langchange
  */
 
 function initScreenCarousels() {
@@ -32,12 +31,12 @@ function setupCarousel(root) {
 
   const canLoop = count >= 3;
   const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isRtl = () => getComputedStyle(track).direction === "rtl";
 
   if (canLoop && !CSS.supports("order: sibling-count()")) {
     track.style.setProperty("--children-count", String(count));
   }
 
-  // Build marker buttons from slides' data-marker-name attributes
   const markers = slides.map((slide, index) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -54,27 +53,65 @@ function setupCarousel(root) {
   let pendingStartScrollLeft = null;
   let rafId = null;
   let settleTimer = null;
+  let watchdogTimer = null;
+  let resizeRaf = null;
   let hasUserInteracted = false;
-  let queuedDirection = null;
+  let queuedSteps = 0;
+  let isProgrammaticParking = false;
+  let unlockRaf1 = null;
+  let unlockRaf2 = null;
+  let parkingClearRaf = null;
+
+  const cancelOverflowUnlock = () => {
+    if (unlockRaf1 !== null) cancelAnimationFrame(unlockRaf1);
+    if (unlockRaf2 !== null) cancelAnimationFrame(unlockRaf2);
+    unlockRaf1 = null;
+    unlockRaf2 = null;
+  };
+
+  const clearWatchdog = () => {
+    if (watchdogTimer !== null) {
+      clearTimeout(watchdogTimer);
+      watchdogTimer = null;
+    }
+  };
+
+  const armWatchdog = () => {
+    clearWatchdog();
+    watchdogTimer = setTimeout(() => {
+      watchdogTimer = null;
+      handleSettle(true);
+    }, 650);
+  };
+
+  const markProgrammaticScroll = () => {
+    isProgrammaticParking = true;
+    if (parkingClearRaf !== null) cancelAnimationFrame(parkingClearRaf);
+    parkingClearRaf = requestAnimationFrame(() => {
+      parkingClearRaf = requestAnimationFrame(() => {
+        isProgrammaticParking = false;
+        parkingClearRaf = null;
+      });
+    });
+  };
 
   const getVisualOrderSlides = () => {
-    return slides
-      .map((el, domIndex) => ({
-        el,
-        domIndex,
-        order: Number(getComputedStyle(el).order) || 0,
-        left: el.offsetLeft
-      }))
-      .sort((a, b) => a.left - b.left);
+    const list = slides.map((el, domIndex) => ({
+      el,
+      domIndex,
+      left: el.getBoundingClientRect().left
+    }));
+    return isRtl() ? list.sort((a, b) => b.left - a.left) : list.sort((a, b) => a.left - b.left);
   };
 
   const getNearestDomIndex = () => {
-    const center = track.scrollLeft + track.clientWidth / 2;
+    const trackRect = track.getBoundingClientRect();
+    const center = trackRect.left + trackRect.width / 2;
     let bestIdx = 0;
     let bestDist = Infinity;
     for (let i = 0; i < count; i++) {
-      const slide = slides[i];
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const rect = slides[i].getBoundingClientRect();
+      const slideCenter = rect.left + rect.width / 2;
       const dist = Math.abs(slideCenter - center);
       if (dist < bestDist) {
         bestDist = dist;
@@ -82,6 +119,20 @@ function setupCarousel(root) {
       }
     }
     return bestIdx;
+  };
+
+  const getDeltaToCenter = (slide) => {
+    const trackRect = track.getBoundingClientRect();
+    const slideRect = slide.getBoundingClientRect();
+    return slideRect.left + slideRect.width / 2 - (trackRect.left + trackRect.width / 2);
+  };
+
+  const updateStatusText = (index) => {
+    if (!statusEl) return;
+    const slide = slides[index];
+    const posLabel = slide.getAttribute("aria-label") || `${index + 1} / ${count}`;
+    const title = slide.dataset.screenTitle || `${index + 1}`;
+    statusEl.textContent = `${posLabel}: ${title}`;
   };
 
   const updateMetaUI = (index) => {
@@ -110,26 +161,32 @@ function setupCarousel(root) {
     if (prevProp === nextProp) return;
 
     const currentSlide = slides[index];
-    const beforeLeft = currentSlide.offsetLeft;
-
+    const beforeLeft = currentSlide.getBoundingClientRect().left;
     const prevSnap = track.style.scrollSnapType;
     track.style.scrollSnapType = "none";
+    cancelOverflowUnlock();
+
     if (lockOverflow) {
       track.style.overflowX = "hidden";
+    } else {
+      track.style.overflowX = "";
     }
 
     track.style.setProperty("--current", nextProp);
 
-    const afterLeft = currentSlide.offsetLeft;
+    const afterLeft = currentSlide.getBoundingClientRect().left;
     const delta = afterLeft - beforeLeft;
-    if (delta !== 0) {
+    if (Math.abs(delta) >= 0.5) {
+      markProgrammaticScroll();
       track.scrollBy({ left: delta, behavior: "instant" });
     }
 
     track.style.scrollSnapType = prevSnap;
     if (lockOverflow) {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
+      unlockRaf1 = requestAnimationFrame(() => {
+        unlockRaf1 = null;
+        unlockRaf2 = requestAnimationFrame(() => {
+          unlockRaf2 = null;
           track.style.overflowX = "";
         });
       });
@@ -138,24 +195,26 @@ function setupCarousel(root) {
 
   const releaseParkingToDomOrder = (currentIndex) => {
     if (!canLoop) return;
+    cancelOverflowUnlock();
+    track.style.overflowX = "";
     const currentSlide = slides[currentIndex];
-    const beforeLeft = currentSlide.offsetLeft;
+    const beforeLeft = currentSlide.getBoundingClientRect().left;
     const prevSnap = track.style.scrollSnapType;
     track.style.scrollSnapType = "none";
     track.style.setProperty("--current", "initial");
-    const afterLeft = currentSlide.offsetLeft;
+    const afterLeft = currentSlide.getBoundingClientRect().left;
     const delta = afterLeft - beforeLeft;
-    if (delta !== 0) {
+    if (Math.abs(delta) >= 0.5) {
+      markProgrammaticScroll();
       track.scrollBy({ left: delta, behavior: "instant" });
     }
     track.style.scrollSnapType = prevSnap;
   };
 
-  const scrollToSlide = (targetIndex) => {
+  const scrollToSlide = (targetIndex, { instant = false } = {}) => {
     const slide = slides[targetIndex];
     if (!slide) return;
-    const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-    const delta = targetLeft - track.scrollLeft;
+    const delta = getDeltaToCenter(slide);
 
     pendingTarget = targetIndex;
     pendingStartScrollLeft = track.scrollLeft;
@@ -164,26 +223,40 @@ function setupCarousel(root) {
     if (Math.abs(delta) < 1) {
       pendingTarget = null;
       pendingStartScrollLeft = null;
-      handleSettle();
+      handleSettle(true);
       return;
     }
 
+    const useInstant = instant || reducedMotion();
     track.scrollBy({
       left: delta,
-      behavior: reducedMotion() ? "instant" : "smooth"
+      behavior: useInstant ? "instant" : "smooth"
     });
 
-    if (reducedMotion()) {
-      handleSettle();
+    if (useInstant) {
+      handleSettle(true);
+    } else {
+      armWatchdog();
     }
+  };
+
+  const jumpToDomIndex = (targetIndex) => {
+    hasUserInteracted = true;
+    queuedSteps = 0;
+    const current = pendingTarget !== null ? pendingTarget : getNearestDomIndex();
+    if (targetIndex === current) return;
+    if (canLoop) {
+      releaseParkingToDomOrder(current);
+    }
+    scrollToSlide(targetIndex);
   };
 
   const stepDirection = (dir) => {
     hasUserInteracted = true;
 
-    // If slides are temporarily unparked during a marker jump, queue this click until settle
     if (canLoop && track.style.getPropertyValue("--current") === "initial") {
-      queuedDirection = dir;
+      queuedSteps = Math.max(-count, Math.min(count, queuedSteps + dir));
+      armWatchdog();
       return;
     }
 
@@ -193,20 +266,27 @@ function setupCarousel(root) {
     if (visPos === -1) return;
 
     const nextVisPos = visPos + dir;
-    if (nextVisPos < 0 || nextVisPos >= visual.length) return;
+    if (nextVisPos < 0 || nextVisPos >= visual.length) {
+      if (canLoop) {
+        queuedSteps = Math.max(-count, Math.min(count, queuedSteps + dir));
+        armWatchdog();
+      }
+      return;
+    }
 
-    const nextDomIndex = visual[nextVisPos].domIndex;
-    scrollToSlide(nextDomIndex);
+    scrollToSlide(visual[nextVisPos].domIndex);
   };
 
-  const handleSettle = () => {
-    // Ignore stale settle right where a new scroll was just requested
+  const handleSettle = (force = false) => {
+    clearWatchdog();
     if (
+      !force &&
       pendingTarget !== null &&
       pendingStartScrollLeft !== null &&
       Math.abs(track.scrollLeft - pendingStartScrollLeft) < 2 &&
       getNearestDomIndex() !== pendingTarget
     ) {
+      armWatchdog();
       return;
     }
 
@@ -214,21 +294,18 @@ function setupCarousel(root) {
     pendingTarget = null;
     pendingStartScrollLeft = null;
 
-    const shouldSkipOverflowLock = queuedDirection !== null;
+    const shouldSkipOverflowLock = queuedSteps !== 0;
     applyParking(landedIndex, { lockOverflow: !shouldSkipOverflowLock });
     updateMetaUI(landedIndex);
 
-    if (hasUserInteracted && landedIndex !== settledIndex && statusEl) {
-      const slide = slides[landedIndex];
-      const posLabel = slide.getAttribute("aria-label") || `${landedIndex + 1} / ${count}`;
-      const title = slide.dataset.screenTitle || `${landedIndex + 1}`;
-      statusEl.textContent = `${posLabel}: ${title}`;
+    if (hasUserInteracted && landedIndex !== settledIndex) {
+      updateStatusText(landedIndex);
     }
     settledIndex = landedIndex;
 
-    if (queuedDirection !== null) {
-      const dir = queuedDirection;
-      queuedDirection = null;
+    if (queuedSteps !== 0) {
+      const dir = queuedSteps > 0 ? 1 : -1;
+      queuedSteps -= dir;
       stepDirection(dir);
     }
   };
@@ -237,22 +314,33 @@ function setupCarousel(root) {
   prevBtn?.addEventListener("click", () => stepDirection(-1));
   nextBtn?.addEventListener("click", () => stepDirection(1));
 
-  markers.forEach((btn, targetIndex) => {
-    btn.addEventListener("click", () => {
-      hasUserInteracted = true;
-      const current = pendingTarget !== null ? pendingTarget : getNearestDomIndex();
-      if (targetIndex === current) return;
-      if (canLoop) {
-        releaseParkingToDomOrder(current);
-      }
-      scrollToSlide(targetIndex);
-    });
+  // Keyboard navigation directly on the focusable carousel track
+  track.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const rtlFactor = isRtl() ? -1 : 1;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stepDirection(1 * rtlFactor);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stepDirection(-1 * rtlFactor);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      jumpToDomIndex(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      jumpToDomIndex(count - 1);
+    }
   });
 
-  // Live RAF-throttled marker updates during manual swipe/drag
+  markers.forEach((btn, targetIndex) => {
+    btn.addEventListener("click", () => jumpToDomIndex(targetIndex));
+  });
+
   track.addEventListener(
     "scroll",
     () => {
+      if (isProgrammaticParking) return;
       hasUserInteracted = true;
       if (pendingTarget === null && rafId === null) {
         rafId = requestAnimationFrame(() => {
@@ -264,30 +352,49 @@ function setupCarousel(root) {
         });
       }
 
-      // Fallback settle detection only where native scrollend is unsupported
       if (!("onscrollend" in window)) {
         clearTimeout(settleTimer);
-        settleTimer = setTimeout(handleSettle, 140);
+        settleTimer = setTimeout(() => handleSettle(false), 140);
+      } else if (canLoop && track.style.getPropertyValue("--current") === "initial") {
+        armWatchdog();
       }
     },
     { passive: true }
   );
 
   if ("onscrollend" in window) {
-    track.addEventListener("scrollend", handleSettle);
+    track.addEventListener("scrollend", () => handleSettle(false));
   }
 
-  // Initial silent sync + initial CSS order parking
+  // Re-seat active slide cleanly on container resize / orientation change
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => {
+      if (resizeRaf !== null) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = null;
+        if (pendingTarget !== null) return;
+        const delta = getDeltaToCenter(slides[activeIndex]);
+        if (Math.abs(delta) >= 1) {
+          markProgrammaticScroll();
+          track.scrollBy({ left: delta, behavior: "instant" });
+        }
+      });
+    });
+    ro.observe(track);
+  }
+
   updateMetaUI(0);
   applyParking(0, { lockOverflow: false });
 
-  // Re-sync visible caption & marker labels whenever site language changes
   window.addEventListener("dds:langchange", () => {
     markers.forEach((btn, i) => {
       const slide = slides[i];
       btn.setAttribute("aria-label", slide.dataset.markerName || `Go to screen ${i + 1}`);
     });
     updateMetaUI(activeIndex);
+    if (hasUserInteracted) {
+      updateStatusText(activeIndex);
+    }
   });
 }
 

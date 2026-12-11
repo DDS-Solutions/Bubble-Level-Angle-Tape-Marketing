@@ -4,54 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      const s = localStorage.getItem("color-scheme");
-      if (s === "dark" || s === "light") {
-        document.querySelector('meta[name="color-scheme"]').content = s;
-      }
-      const supported = ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"];
-      const qp = new URLSearchParams(location.search).get("lang");
-      const saved = localStorage.getItem("dds-lang");
-      const navs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
-      const pick = (v) => { if (!v) return null; const b = String(v).toLowerCase().split("-")[0]; return supported.includes(b) ? b : null; };
-      let lang = pick(qp) || pick(saved);
-      if (!lang) { for (const n of navs) { lang = pick(n); if (lang) break; } }
-      lang = lang || "en";
-      document.documentElement.lang = lang;
-      document.documentElement.dataset.lang = lang;
-    } catch {}
-  </script>
-  <title>Support, Troubleshooting &amp; Release Info | DDS Level: Angle &amp; Tape</title>
-  <meta name="description" content="Get support for DDS Level: Angle &amp; Tape by DDS Solutions — Pro purchase restoration, calibration tips, 10-language TTS troubleshooting, accuracy disclaimer, and bug reporting.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1014">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f9">
+  <script src="../assets/js/boot.js"></script>
+  <title>Support &amp; Early Access | DDS Level: Angle &amp; Tape</title>
+  <meta name="description" content="Android closed-testing updates, Pro purchase restoration, calibration tips, 10-language voice troubleshooting &amp; issue reporting for DDS Level.">
   <link rel="canonical" href="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/support/">
+  <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/img/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DDS Solutions">
+  <meta property="og:title" content="Support &amp; Early Access | DDS Level: Angle &amp; Tape">
+  <meta property="og:description" content="Closed-testing enrollment updates, Pro purchase restore, calibration tips, 10-language TTS help, and bug reporting.">
+  <meta property="og:url" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/support/">
+  <meta property="og:image" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DDS Level: Angle &amp; Tape offline Android bubble level, photo protractor, and optical tape measure">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Support &amp; Early Access | DDS Level: Angle &amp; Tape">
+  <meta name="twitter:description" content="Closed-testing updates, Pro purchase restoration, camera-bump calibration tips, and bug reporting for DDS Level.">
+  <meta name="twitter:image" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png">
+  <meta name="twitter:image:alt" content="DDS Level: Angle &amp; Tape offline Android bubble level, photo protractor, and optical tape measure">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/" },
+        { "@type": "ListItem", "position": 2, "name": "Support & Early Access", "item": "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/support/" }
+      ]
+    }
+  </script>
 </head>
-<body data-i18n-base="../assets/i18n" data-page="support">
+<body data-i18n-base="../assets/i18n" data-page="support" data-sw-path="../sw.js">
   <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
   <p id="i18n-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-logo" href="../">
-        <img src="../assets/img/app-icon.webp" alt="" width="34" height="34">
+        <img src="../assets/img/app-icon-sm.webp" alt="" width="34" height="34" decoding="async">
         <span>DDS Level<span class="site-logo-accent">: Angle &amp; Tape</span></span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="a11y.primaryNav">
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="../#features" data-i18n="nav.features">Features</a></li>
           <li><a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a></li>
+          <li><a href="../#use-cases" data-i18n="nav.useCases">Use Cases</a></li>
           <li><a href="../#pricing" data-i18n="nav.pricing">Pricing</a></li>
           <li><a href="../guide/" data-i18n="nav.guide">User Guide</a></li>
           <li><a href="../privacy/" data-i18n="nav.privacy">Privacy</a></li>
           <li><a href="./" aria-current="page" data-i18n="nav.support">Support</a></li>
-          <li class="menu-mobile-cta"><a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer" data-i18n="nav.cta">Get on Android</a></li>
+          <li class="menu-mobile-cta"><button type="button" class="nav-cta" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button></li>
         </ul>
       </nav>
 
@@ -61,7 +73,7 @@
           <svg class="lang-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
           </svg>
-          <select id="lang-select" class="lang-select" name="lang" aria-label="Language">
+          <select id="lang-select" class="lang-select" name="lang">
             <button><selectedcontent></selectedcontent></button>
             <option value="en" lang="en"><span class="lang-code">EN</span> <span class="lang-name">English</span></option>
             <option value="es" lang="es"><span class="lang-code">ES</span> <span class="lang-name">Español</span></option>
@@ -76,7 +88,7 @@
           </select>
         </div>
 
-        <a class="nav-cta header-cta-desktop" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer" data-i18n="nav.cta">Get on Android</a>
+        <button type="button" class="nav-cta header-cta-desktop" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button>
 
         <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -91,10 +103,10 @@
   <main id="main-content" tabindex="-1">
     <section class="page-hero">
       <div class="container">
-        <span class="pill pill-target" data-i18n="support.eyebrow">Support &amp; Technical Help</span>
-        <h1 data-i18n="support.title">Support &amp; Troubleshooting</h1>
+        <span class="pill pill-target" data-i18n="support.eyebrow">Support &amp; Early Access</span>
+        <h1 data-i18n="support.title">Support, Closed Testing &amp; Help</h1>
         <p data-i18n="support.desc">
-          Need help calibrating a phone with a thick camera bump, restoring your one-time Pro Job-Site Toolkit purchase, or reporting a device-specific sensor quirk? Everything you need is right here.
+          Looking to join Android closed testing, restore your one-time Pro Job-Site Toolkit unlock, calibrate a thick camera bump, or report a device-specific sensor quirk? Everything is right here.
         </p>
       </div>
     </section>
@@ -102,6 +114,26 @@
     <section class="section">
       <div class="container">
         <div class="bento-grid">
+          <article class="card beta-banner" id="beta-testing">
+            <span class="pill pill-warning" data-i18n="support.betaBadge">Pre-Launch &middot; Not Yet Published</span>
+            <h2 data-i18n="support.betaTitle">Android Closed Testing &amp; Launch Access</h2>
+            <p data-i18n-html="support.betaDesc">
+              <strong>DDS Level: Angle &amp; Tape</strong> (<code>com.ddssolutions.ddslevel</code>) is preparing for Google Play release and is <strong>not yet publicly downloadable</strong>. Once Google Play closed testing opens, the opt-in link and direct store listing will be posted right here.
+            </p>
+            <ol class="beta-steps">
+              <li data-i18n="support.betaS1">Verify your Android device runs Android 12 (API 31) or higher.</li>
+              <li data-i18n="support.betaS2">Request early-access tester updates via GitHub Issues (do not post personal phone numbers publicly) or check back for the Google Group opt-in link at launch.</li>
+              <li data-i18n="support.betaS3">Once published, install the free zero-ad core straight from Google Play and optionally unlock Pro (US$3.99 one-time).</li>
+            </ol>
+            <div class="placeholder-note" data-i18n-html="support.betaPlaceholders">
+              <strong>Pending launch links (placeholders):</strong> Google Play Store listing &mdash; <em>Pending publication</em> (<code>com.ddssolutions.ddslevel</code>) &middot; Direct support email &mdash; <code>support@dds-solutions.example</code> <em>(placeholder &mdash; replace before public launch)</em>.
+            </div>
+            <div class="hero-actions support-card-actions">
+              <button type="button" class="btn btn-primary" disabled aria-disabled="true" data-i18n="dialog.playPending">Google Play (Not Published Yet)</button>
+              <a class="btn btn-secondary" href="https://github.com/DDS-Solutions/Bubble-Level-Angle-Tape-Marketing/issues" rel="noopener noreferrer" data-i18n="support.betaBtn">Request Early Access via GitHub</a>
+            </div>
+          </article>
+
           <article class="card bento-span-6">
             <div class="card-icon safe" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -116,6 +148,7 @@
               <li data-i18n="support.c1b1">Ensure you are signed into Google Play with the same Google account used for purchase</li>
               <li data-i18n-html="support.c1b2">Open <strong>&#9776; &rarr; Unlock Pro Toolkit</strong> and tap <strong>Already purchased? Restore</strong></li>
               <li data-i18n="support.c1b3">Once verified online once, Pro entitlement stays cached locally for 100% offline use</li>
+              <li data-i18n-html="support.c1b4"><strong>Local backup tip:</strong> Cloud auto-backup is disabled (<code>allowBackup="false"</code>) for privacy &mdash; export important PDFs/CSVs before uninstalling or switching phones</li>
             </ul>
           </article>
 
@@ -126,10 +159,10 @@
               </svg>
             </div>
             <h2 data-i18n="support.c2Title">Report a Bug or Request a Feature</h2>
-            <p data-i18n="support.c2Desc">
-              Found an issue on a specific Android device or foldable screen? Let us know your device model, Android version, and steps to reproduce via GitHub Issues.
+            <p data-i18n-html="support.c2Desc">
+              Found an issue on a specific Android device or foldable screen? Share your device model, Android version, and steps to reproduce via GitHub Issues (direct support email <code>support@dds-solutions.example</code> placeholder activates at public launch).
             </p>
-            <div class="hero-actions" style="padding-block-start: 0.4rem;">
+            <div class="hero-actions support-card-actions">
               <a class="btn btn-primary" href="https://github.com/DDS-Solutions/Bubble-Level-Angle-Tape-Marketing/issues" rel="noopener noreferrer" data-i18n="support.c2Btn1">Open Support Issue</a>
               <a class="btn btn-secondary" href="../guide/#troubleshooting" data-i18n="support.c2Btn2">Calibration &amp; TTS Tips</a>
             </div>
@@ -158,7 +191,7 @@
             </div>
             <h2 data-i18n="support.c4Title">Accuracy &amp; Intended Use Notice</h2>
             <p data-i18n="support.c4Desc">
-              Accuracy depends on device sensor hardware, calibration, protective case or camera-bump geometry, and camera parallax in optical modes. DDS Level: Angle &amp; Tape is a field-reference utility and is not a certified surveying, engineering, safety, or legal-for-trade instrument. Always verify critical structural or safety-sensitive measurements with calibrated physical instruments.
+              Accuracy depends on device sensor hardware, calibration, protective case or camera-bump geometry, and camera parallax in optical modes. DDS Level: Angle &amp; Tape is a field-reference utility built independently by DDS Solutions and is not a certified surveying, engineering, safety, or legal-for-trade instrument. Always verify critical structural or safety-sensitive measurements with calibrated physical instruments.
             </p>
           </article>
         </div>
@@ -168,9 +201,9 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="padding-block-start: 0;">
-        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../guide/" data-i18n="nav.guide">User Guide</a> &middot; <a href="../privacy/" data-i18n="nav.privacy">Privacy Policy</a></p>
-        <div class="theme-switcher" role="group" aria-label="Site color theme">
+      <div class="footer-bottom footer-bottom-flush">
+        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a> &middot; <a href="../#use-cases" data-i18n="nav.useCases">Use Cases</a> &middot; <a href="../guide/" data-i18n="nav.guide">User Guide</a> &middot; <a href="../privacy/" data-i18n="footer.linkPrivacy">Privacy Policy</a></p>
+        <div class="theme-switcher" role="group" aria-label="Site color theme" data-i18n-aria="a11y.themeSwitcher">
           <button type="button" data-scheme="system" aria-pressed="true" data-i18n="theme.system">System</button>
           <button type="button" data-scheme="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
           <button type="button" data-scheme="light" aria-pressed="false" data-i18n="theme.light">Light</button>
@@ -179,7 +212,35 @@
     </div>
   </footer>
 
-  <script type="module" src="../assets/js/site.js"></script>
+  <!-- Native Modal Dialog for Pre-Launch / Closed Testing Status (Google Play not yet published) -->
+  <dialog id="play-dialog" class="app-dialog" closedby="any" aria-labelledby="play-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <span class="pill pill-warning dialog-pill-gap" data-i18n="dialog.badge">Pre-Launch &middot; Android 12+</span>
+          <h2 id="play-dialog-title" class="dialog-title-sm" data-i18n="dialog.title">Coming Soon to Google Play</h2>
+        </div>
+        <form method="dialog" class="dialog-close-form">
+          <button class="dialog-close" value="close" aria-label="Close dialog" data-i18n-aria="a11y.closeDialog" autofocus>&times;</button>
+        </form>
+      </div>
+      <p class="text-secondary-copy" data-i18n-html="dialog.desc">
+        DDS Level: Angle &amp; Tape (<code>com.ddssolutions.ddslevel</code>) is in pre-launch closed testing and is <strong>not yet publicly published on Google Play</strong>. At release, the core app will be free with zero ads, plus an optional one-time <strong>US$3.99</strong> Pro Job-Site Toolkit unlock.
+      </p>
+      <div class="callout safe" data-i18n-html="dialog.noteSupport">
+        <strong>You are on the Support &amp; Early Access page:</strong> Jump directly to the Closed Testing section below for placeholder launch links and how to request updates on GitHub.
+      </div>
+      <div class="dialog-actions">
+        <a class="btn btn-primary" href="#beta-testing" data-i18n="dialog.jumpBeta">Jump to Early Access</a>
+        <button type="button" class="btn btn-secondary" disabled aria-disabled="true" data-i18n="dialog.playPending">Google Play (Not Published Yet)</button>
+        <form method="dialog">
+          <button class="btn btn-ghost" value="close" data-i18n="dialog.close">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
   <script type="module" src="../assets/js/i18n.js"></script>
+  <script type="module" src="../assets/js/site.js"></script>
 </body>
 </html>

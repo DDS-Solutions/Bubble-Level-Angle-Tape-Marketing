@@ -1,7 +1,8 @@
 /**
  * DDS Level: Angle & Tape — Real-World Use Case Gallery Controller
- * Dual filtering (Feature + Regular/Pro Tier), progressive View Transitions
- * with reduced-motion safety, and live-localized Screen Inspector <dialog>.
+ * Dual filtering (Feature + Tier) with URL deep-linking, progressive View Transitions
+ * with reduced-motion and sync try/catch safety, template-based i18n counts (no regex
+ * digit scraping), and focus-safe live-localized Screen Inspector <dialog>.
  */
 
 function initUseCaseGallery() {
@@ -15,10 +16,16 @@ function initUseCaseGallery() {
   const emptyEl = document.getElementById("gallery-empty");
   const resetBtn = document.getElementById("gallery-reset-btn");
 
+  const validFeatures = new Set(featureBtns.map((b) => b.dataset.filterFeature).filter(Boolean));
+  const validTiers = new Set(tierBtns.map((b) => b.dataset.filterTier).filter(Boolean));
+
   // Modal elements
   const dialog = document.getElementById("usecase-dialog");
   const dlgFeature = document.getElementById("uc-dialog-feature");
   const dlgTier = document.getElementById("uc-dialog-tier");
+  const dlgCounter = document.getElementById("uc-dialog-counter");
+  const dlgZoomBtn = document.getElementById("uc-dialog-zoom-btn");
+  const dlgZoomControls = dialog ? Array.from(dialog.querySelectorAll("[data-toggle-uc-zoom]")) : [];
   const dlgPhoto = document.getElementById("uc-dialog-photo");
   const dlgContext = document.getElementById("uc-dialog-context");
   const dlgScreen = document.getElementById("uc-dialog-screen");
@@ -35,30 +42,64 @@ function initUseCaseGallery() {
   let activeFeature = "all";
   let activeTier = "all";
   let activeModalId = null;
+  let activeTransition = null;
+  let lastInvoker = null;
+
+  // Expose invoker lookup so chained dialogs (#usecase-dialog -> #play-dialog) preserve focus return
+  const prevGetter = window.__ddsGetDialogInvoker;
+  window.__ddsGetDialogInvoker = (dlg) => {
+    if (dlg === dialog && lastInvoker) return lastInvoker;
+    return prevGetter?.(dlg) || null;
+  };
+
+  // Read optional initial filter state from URL query params
+  try {
+    const params = new URLSearchParams(location.search);
+    const f = params.get("feature");
+    const t = params.get("tier");
+    if (f && validFeatures.has(f)) activeFeature = f;
+    if (t && validTiers.has(t)) activeTier = t;
+  } catch {
+    // Ignore URL parse errors
+  }
+
+  const syncFilterUrl = () => {
+    try {
+      const url = new URL(location.href);
+      if (activeFeature === "all") url.searchParams.delete("feature");
+      else url.searchParams.set("feature", activeFeature);
+      if (activeTier === "all") url.searchParams.delete("tier");
+      else url.searchParams.set("tier", activeTier);
+      history.replaceState(null, "", url.toString());
+    } catch {
+      // Ignore history restrictions
+    }
+  };
 
   const prefersReducedMotion = () =>
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const getVisibleCards = () => cards.filter((c) => !c.hidden);
 
+  const setZoom = (zoomed) => {
+    if (!dialog) return;
+    if (zoomed) {
+      dialog.dataset.zoomed = "true";
+    } else {
+      delete dialog.dataset.zoomed;
+    }
+    dlgZoomControls.forEach((ctrl) => {
+      ctrl.setAttribute("aria-pressed", String(zoomed));
+    });
+  };
+
   const updateCountLabel = (visibleCount) => {
     if (!countEl) return;
     const total = cards.length;
-    // Preserve localized template if present, replacing any numbers cleanly
-    const template = countEl.dataset.countTemplate || countEl.textContent || `Showing ${visibleCount} of ${total} real-world workflows`;
-    if (!countEl.dataset.countTemplate) {
-      countEl.dataset.countTemplate = template.replace(/\d+/g, (m, offset, str) => {
-        // First number = {n}, second number = {total}
-        const before = str.slice(0, offset);
-        return /\d+/.test(before) ? "{total}" : "{n}";
-      });
-    }
-    const tpl = countEl.dataset.countTemplate;
-    if (tpl.includes("{n}") && tpl.includes("{total}")) {
-      countEl.textContent = tpl.replace("{n}", String(visibleCount)).replace("{total}", String(total));
-    } else {
-      countEl.textContent = `${visibleCount} / ${total}`;
-    }
+    const tpl = countEl.dataset.statusTemplate || "Showing {n} of {total} workflows";
+    countEl.textContent = tpl
+      .replace("{n}", () => String(visibleCount))
+      .replace("{total}", () => String(total));
   };
 
   const applyFiltersDOM = () => {
@@ -80,7 +121,7 @@ function initUseCaseGallery() {
     updateCountLabel(visibleCount);
   };
 
-  const applyFilters = (animate = true) => {
+  const applyFilters = (animate = true, updateUrl = false) => {
     featureBtns.forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.filterFeature === activeFeature));
     });
@@ -88,13 +129,26 @@ function initUseCaseGallery() {
       btn.setAttribute("aria-pressed", String(btn.dataset.filterTier === activeTier));
     });
 
+    if (updateUrl) syncFilterUrl();
+
     if (animate && typeof document.startViewTransition === "function" && !prefersReducedMotion()) {
-      const transition = document.startViewTransition(() => {
+      try {
+        activeTransition?.skipTransition();
+        const transition = document.startViewTransition(() => {
+          applyFiltersDOM();
+        });
+        activeTransition = transition;
+        transition.ready.catch(() => {});
+        transition.updateCallbackDone.catch(() => {});
+        transition.finished
+          .catch(() => {})
+          .finally(() => {
+            if (activeTransition === transition) activeTransition = null;
+          });
+      } catch {
+        activeTransition = null;
         applyFiltersDOM();
-      });
-      transition.ready.catch(() => {});
-      transition.finished.catch(() => {});
-      transition.updateCallbackDone.catch(() => {});
+      }
     } else {
       applyFiltersDOM();
     }
@@ -105,7 +159,7 @@ function initUseCaseGallery() {
       const next = btn.dataset.filterFeature || "all";
       if (next === activeFeature) return;
       activeFeature = next;
-      applyFilters(true);
+      applyFilters(true, true);
     });
   });
 
@@ -114,20 +168,25 @@ function initUseCaseGallery() {
       const next = btn.dataset.filterTier || "all";
       if (next === activeTier) return;
       activeTier = next;
-      applyFilters(true);
+      applyFilters(true, true);
     });
   });
 
   resetBtn?.addEventListener("click", () => {
     activeFeature = "all";
     activeTier = "all";
-    applyFilters(true);
+    applyFilters(true, true);
   });
 
-  // Populate & open Inspector Modal directly from live localized card DOM
-  const populateModal = (card) => {
+  const populateModal = (card, { resetZoom = true } = {}) => {
     if (!dialog || !card) return;
     activeModalId = card.dataset.ucId || null;
+    dialog.dataset.tier = card.dataset.tier === "pro" ? "pro" : "free";
+    if (card.dataset.tierBadge === "freemium") {
+      dialog.dataset.tierBadge = "freemium";
+    } else {
+      delete dialog.dataset.tierBadge;
+    }
 
     const featureBadge = card.querySelector(".usecase-feature-badge");
     const tierBadge = card.querySelector(".usecase-tier-badge");
@@ -143,15 +202,33 @@ function initUseCaseGallery() {
     if (dlgFeature && featureBadge) dlgFeature.textContent = featureBadge.textContent;
     if (dlgTier && tierBadge) {
       dlgTier.textContent = tierBadge.textContent;
-      dlgTier.className = card.dataset.tier === "pro" ? "pill pill-accent" : "pill pill-safe";
+      if (card.dataset.tierBadge === "freemium") {
+        dlgTier.className = "pill pill-target";
+      } else {
+        dlgTier.className = card.dataset.tier === "pro" ? "pill pill-accent" : "pill pill-safe";
+      }
     }
     if (dlgPhoto && photoImg) {
-      dlgPhoto.src = card.dataset.photo || photoImg.getAttribute("src") || "";
+      const nextPhoto = card.dataset.photo || photoImg.getAttribute("src") || "";
+      if (dlgPhoto.getAttribute("src") !== nextPhoto) {
+        dlgPhoto.removeAttribute("src");
+        dlgPhoto.src = nextPhoto;
+      }
       dlgPhoto.alt = photoImg.getAttribute("alt") || "";
+      const posClass = card.dataset.photoClass || "";
+      dlgPhoto.className = posClass;
     }
     if (dlgScreen && screenImg) {
-      dlgScreen.src = card.dataset.screen || screenImg.getAttribute("src") || "";
+      const nextScreen = card.dataset.screen || screenImg.getAttribute("src") || "";
+      if (dlgScreen.getAttribute("src") !== nextScreen) {
+        dlgScreen.removeAttribute("src");
+        dlgScreen.src = nextScreen;
+      }
       dlgScreen.alt = screenImg.getAttribute("alt") || "";
+    }
+    if (dlgZoomBtn && featureBadge) {
+      const baseVerb = dlgZoomBtn.dataset.statusTemplate || "Toggle 1:1 screen zoom: {feature}";
+      dlgZoomBtn.setAttribute("aria-label", baseVerb.replace("{feature}", () => featureBadge.textContent || ""));
     }
     if (dlgContext && contextEl) dlgContext.textContent = contextEl.textContent;
     if (dlgTitle && titleEl) dlgTitle.textContent = titleEl.textContent;
@@ -169,29 +246,41 @@ function initUseCaseGallery() {
     if (dlgFree && tierSpans[0]) dlgFree.textContent = tierSpans[0].textContent;
     if (dlgPro && tierSpans[1]) dlgPro.textContent = tierSpans[1].textContent;
     if (dlgGuide && card.dataset.guideHref) {
-      dlgGuide.setAttribute("href", card.dataset.guideHref);
+      const rawHref = card.dataset.guideHref;
+      dlgGuide.dataset.baseHref = rawHref;
+      dlgGuide.setAttribute("href", window.__ddsWithLang ? window.__ddsWithLang(rawHref) : rawHref);
     }
 
     const visible = getVisibleCards();
+    const currentIdx = visible.findIndex((c) => c.dataset.ucId === activeModalId);
+    if (dlgCounter) {
+      const pos = currentIdx >= 0 ? currentIdx + 1 : 1;
+      dlgCounter.textContent = `${pos} / ${Math.max(visible.length, 1)}`;
+    }
+
     const canCycle = visible.length > 1;
     if (dlgPrev) dlgPrev.disabled = !canCycle;
     if (dlgNext) dlgNext.disabled = !canCycle;
+
+    if (resetZoom) {
+      setZoom(false);
+    }
   };
 
-  const openModalForCard = (card) => {
+  const openModalForCard = (card, invoker = null) => {
     if (!dialog || !card) return;
-    populateModal(card);
+    lastInvoker = invoker || card.querySelector(".usecase-phone-trigger") || document.activeElement;
+    populateModal(card, { resetZoom: true });
     if (!dialog.open && typeof dialog.showModal === "function") {
       dialog.showModal();
+      dialog.scrollTop = 0;
     }
   };
 
   cards.forEach((card) => {
-    const inspectBtn = card.querySelector("[data-inspect-uc]");
-    inspectBtn?.addEventListener("click", () => openModalForCard(card));
-
-    const pip = card.querySelector(".usecase-phone-pip");
-    pip?.addEventListener("click", () => openModalForCard(card));
+    card.querySelectorAll("[data-inspect-uc]").forEach((trigger) => {
+      trigger.addEventListener("click", () => openModalForCard(card, trigger));
+    });
   });
 
   const stepModal = (delta) => {
@@ -199,26 +288,66 @@ function initUseCaseGallery() {
     if (visible.length < 2) return;
     const idx = visible.findIndex((c) => c.dataset.ucId === activeModalId);
     const nextIdx = idx === -1 ? 0 : (idx + delta + visible.length) % visible.length;
-    populateModal(visible[nextIdx]);
+    populateModal(visible[nextIdx], { resetZoom: true });
+    if (dialog) dialog.scrollTop = 0;
   };
 
   dlgPrev?.addEventListener("click", () => stepModal(-1));
   dlgNext?.addEventListener("click", () => stepModal(1));
 
-  // Refresh dynamic count template & open modal copy whenever site language changes
-  window.addEventListener("dds:langchange", () => {
-    if (countEl) {
-      delete countEl.dataset.countTemplate;
-      updateCountLabel(getVisibleCards().length);
-    }
-    if (dialog && dialog.open && activeModalId) {
-      const currentCard = cards.find((c) => c.dataset.ucId === activeModalId);
-      if (currentCard) populateModal(currentCard);
+  dlgZoomControls.forEach((ctrl) => {
+    ctrl.addEventListener("click", () => {
+      const nextZoom = dialog?.dataset.zoomed !== "true";
+      setZoom(nextZoom);
+      if (dialog && nextZoom) {
+        dialog.scrollTop = 0;
+      }
+    });
+  });
+
+  dialog?.addEventListener("keydown", (event) => {
+    if (!dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const tag = event.target?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stepModal(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stepModal(1);
     }
   });
 
-  // Initial sync
-  applyFilters(false);
+  dialog?.addEventListener("close", () => {
+    const returnTarget = lastInvoker;
+    const handingOff = dialog.dataset.handingOff === "true";
+    dialog.returnValue = "";
+    activeModalId = null;
+    lastInvoker = null;
+    setZoom(false);
+    if (handingOff) return;
+    if (
+      returnTarget &&
+      returnTarget.isConnected &&
+      typeof returnTarget.focus === "function" &&
+      (document.activeElement === document.body ||
+        document.activeElement === null ||
+        dialog.contains(document.activeElement))
+    ) {
+      returnTarget.focus({ preventScroll: true });
+    }
+  });
+
+  window.addEventListener("dds:langchange", () => {
+    updateCountLabel(getVisibleCards().length);
+    if (dialog && dialog.open && activeModalId) {
+      const currentCard = cards.find((c) => c.dataset.ucId === activeModalId);
+      if (currentCard) populateModal(currentCard, { resetZoom: false });
+    }
+  });
+
+  // Initial filter application without mutating URL or triggering transitions
+  applyFilters(false, false);
 }
 
 initUseCaseGallery();

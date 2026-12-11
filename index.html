@@ -4,34 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      const s = localStorage.getItem("color-scheme");
-      if (s === "dark" || s === "light") {
-        document.querySelector('meta[name="color-scheme"]').content = s;
-      }
-      const supported = ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"];
-      const qp = new URLSearchParams(location.search).get("lang");
-      const saved = localStorage.getItem("dds-lang");
-      const navs = Array.isArray(navigator.languages) && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
-      const pick = (v) => {
-        if (!v) return null;
-        const base = String(v).toLowerCase().split("-")[0];
-        return supported.includes(base) ? base : null;
-      };
-      let lang = pick(qp) || pick(saved);
-      if (!lang) {
-        for (const n of navs) { lang = pick(n); if (lang) break; }
-      }
-      lang = lang || "en";
-      document.documentElement.lang = lang;
-      document.documentElement.dataset.lang = lang;
-    } catch {}
-  </script>
-  <title>DDS Level: Angle &amp; Tape — Precision Spirit Level, Photo Protractor &amp; Optical Tape for Android</title>
-  <meta name="description" content="Ad-free Android spirit level, 360° protractor, 2-line photo protractor with 2.5× loupe, reference-scale optical tape measure, 10-language hands-free voice, and A4 PDF job-site reports. 100% offline. No subscriptions.">
-  <meta name="theme-color" content="#101216">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1014">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f9">
+  <script src="assets/js/boot.js"></script>
+  <title>DDS Level — Offline Bubble Level, Protractor &amp; Optical Tape</title>
+  <meta name="description" content="Offline Android bubble level, 360° protractor, photo angle &amp; optical tape tool with 2.5× loupe, 10-language voice &amp; PDF reports. Zero ads. US$3.99 Pro.">
   <link rel="canonical" href="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/">
+  <link rel="preload" as="image" href="assets/img/screens/01-spirit-level-2d.webp" type="image/webp" fetchpriority="high">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="192x192" href="assets/img/icon-192.png">
@@ -39,21 +20,21 @@
   <!-- Open Graph & Social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DDS Solutions">
-  <meta property="og:title" content="DDS Level: Angle &amp; Tape — Precision Level. Zero Ads.">
-  <meta property="og:description" content="Precision Android spirit level, 360° protractor, 2-line photo protractor with 2.5× magnifier loupe, optical tape measure, 10-language hands-free voice &amp; multi-page PDF job reports. 100% offline.">
+  <meta property="og:title" content="DDS Level — Offline Bubble Level, Protractor &amp; Optical Tape">
+  <meta property="og:description" content="Bubble level, 360° protractor, photo miter angle &amp; optical tape measure for Android. 100% offline, zero ads, no subscriptions.">
   <meta property="og:url" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/">
   <meta property="og:image" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DDS Level: Angle &amp; Tape offline Android bubble level, photo protractor, and optical tape measure">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DDS Level: Angle &amp; Tape — Precision Level. Zero Ads.">
-  <meta name="twitter:description" content="100% offline Android spirit level, photo protractor, optical tape, 10-language hands-free voice &amp; PDF reports. No ads. No subscriptions.">
+  <meta name="twitter:title" content="DDS Level — Offline Bubble Level, Protractor &amp; Optical Tape">
+  <meta name="twitter:description" content="100% offline Android bubble level, photo protractor, optical tape, 10-language voice &amp; PDF reports. No ads. No subscriptions.">
   <meta name="twitter:image" content="https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png">
+  <meta name="twitter:image:alt" content="DDS Level: Angle &amp; Tape offline Android bubble level, photo protractor, and optical tape measure">
 
-  <!-- Web Fonts with crisp system fallbacks -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Self-hosted variable web fonts (zero external font CDN requests) -->
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
 
@@ -62,52 +43,144 @@
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "DDS Level: Angle & Tape",
+      "identifier": "com.ddssolutions.ddslevel",
+      "softwareVersion": "1.0",
+      "url": "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/",
+      "image": "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/og-banner.png",
+      "screenshot": [
+        "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/screens/01-spirit-level-2d.webp",
+        "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/screens/02-dual-tubular-vials.webp",
+        "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/screens/03-protractor-360-target.webp",
+        "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/screens/05-optical-protractor.webp",
+        "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/screens/06-optical-tape-measure.webp",
+        "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/screens/07-calibration-wizard.webp",
+        "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/screens/08-history-pdf-reports.webp"
+      ],
       "operatingSystem": "Android 12+",
       "applicationCategory": "UtilitiesApplication",
       "inLanguage": ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"],
+      "permissions": "android.permission.VIBRATE, android.permission.CAMERA (optional), com.android.vending.BILLING (merged for optional Pro unlock)",
+      "featureList": [
+        "2D bull's-eye bubble level and dual orthogonal tubular vials",
+        "360-degree protractor dial with custom target angle snapping",
+        "2-step 180-degree reversal calibration wizard to cancel phone camera bumps",
+        "AR camera inclinometer with reticle, plumb line, and framing grid overlays",
+        "2-line photo protractor with 2.5x magnifier loupe and instant half-miter cut readout",
+        "Reference-scale optical tape measure in 1/16 inch fractions and metric",
+        "Auto-Hold motion freeze and 10-language offline spoken voice readouts",
+        "Offline multi-page A4 PDF job-site inspection reports and CSV export"
+      ],
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/guide/"
+      },
       "offers": [
         {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
+          "availability": "https://schema.org/PreOrder",
           "name": "Free Forever Core (Zero Ads)"
         },
         {
           "@type": "Offer",
           "price": "3.99",
           "priceCurrency": "USD",
+          "availability": "https://schema.org/PreOrder",
           "name": "Pro Job-Site Toolkit (One-Time Unlock)"
         }
       ],
       "publisher": {
         "@type": "Organization",
-        "name": "DDS Solutions"
+        "name": "DDS Solutions",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing/assets/img/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
       },
-      "description": "Precision Android spirit level, 360-degree protractor, AR camera inclinometer, 2-line optical/photo protractor with 2.5x magnifier loupe, reference-scale optical tape measure, 10-language hands-free voice readouts, and multi-page A4 PDF job-site reports."
+      "description": "Offline Android bubble level, 360-degree protractor, AR camera inclinometer, 2-line photo protractor with 2.5x magnifier loupe, reference-scale optical tape measure, 10-language hands-free voice readouts, and multi-page A4 PDF job-site reports."
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does 2-Step 180° Reversal Calibration fix uneven phone camera bumps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a phone sits flat on a table, its rear camera bump introduces a constant physical tilt offset. By sampling gravity once, rotating the phone 180° on the exact same spot, and sampling again, DDS Level averages both opposite readings so the surface slope cancels out completely, isolating your phone's exact camera-bump offset even if the table isn't level."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does DDS Level really work 100% offline—including the Pro unlock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All sensor math, 2-line optical geometry, 10-language Android Text-to-Speech voice guidance, and on-device A4 PDF report generation execute strictly on your phone. Once you unlock the one-time Pro Job-Site Toolkit via Google Play Billing, your entitlement is cached locally so you keep full Pro access in basements, metal buildings, and off-grid campsites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I measure angles or distances on photos I already took?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Open the 2-Line Optical Protractor or Optical Tape Measure and tap Import Photo. The app uses Android's native system Photo Picker (requiring zero broad storage permissions) so you can zoom up to 6×, align handles with the 2.5× Magnifier Loupe, and save a stamped proof JPEG. You can also tap Measure Angle on Photo on any saved photo in History."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there any subscriptions, trials that auto-renew, or banner ads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. DDS Level: Angle & Tape is 100% ad-free in both the Free and Pro tiers, with no subscriptions and no auto-renewing trials. You get 3 free starter stamped photo saves to try optical and AR documentation, and if you want unlimited saves, PDF reports, 10-language hands-free voice, and Auto-Hold, it is a single one-time US$3.99 unlock via Google Play."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Android version and spoken voice languages are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DDS Level: Angle & Tape is built natively for Android 12 (API 31) and higher using Material 3 design. Hands-free Spoken Voice Readouts ship native phrasing in 10 languages (English, Spanish, German, French, Portuguese, Italian, Dutch, Polish, Japanese, and Korean) with regional English accent matching."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do refunds, multi-device restores, and uninstall backups work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The one-time Pro unlock is tied to your Google Play account, follows Google Play's standard refund policy, and restores free on reinstall or other Android devices signed into that account (and supports Google Play Family Library where enabled at launch). Note that for strict local privacy, cloud auto-backup is disabled (allowBackup=false), so uninstalling the app deletes unexported History entries and photos—export important PDFs or CSVs before resetting or changing phones."
+          }
+        }
+      ]
     }
   </script>
 </head>
-<body data-i18n-base="assets/i18n" data-page="home">
+<body data-i18n-base="assets/i18n" data-page="home" data-sw-path="sw.js">
   <a href="#main-content" class="skip-link visually-hidden" data-i18n="common.skip">Skip to main content</a>
   <p id="i18n-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-logo" href="./" aria-current="page">
-        <img src="assets/img/app-icon.webp" alt="" width="34" height="34" fetchpriority="high">
+        <img src="assets/img/app-icon-sm.webp" alt="" width="34" height="34" decoding="async">
         <span>DDS Level<span class="site-logo-accent">: Angle &amp; Tape</span></span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="a11y.primaryNav">
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="#features" data-i18n="nav.features">Features</a></li>
-          <li><a href="#use-cases" data-i18n="nav.useCases">Use Cases</a></li>
           <li><a href="#optical-lab" data-i18n="nav.optical">Optical Lab</a></li>
+          <li><a href="#use-cases" data-i18n="nav.useCases">Use Cases</a></li>
           <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
           <li><a href="guide/" data-i18n="nav.guide">User Guide</a></li>
           <li><a href="privacy/" data-i18n="nav.privacy">Privacy</a></li>
           <li><a href="support/" data-i18n="nav.support">Support</a></li>
-          <li class="menu-mobile-cta"><a class="nav-cta" href="#download" data-open-dialog="play-dialog" data-i18n="nav.cta">Get on Android</a></li>
+          <li class="menu-mobile-cta"><button type="button" class="nav-cta" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button></li>
         </ul>
       </nav>
 
@@ -119,7 +192,7 @@
             <path d="M2 12h20"/>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
           </svg>
-          <select id="lang-select" class="lang-select" name="lang" aria-label="Language">
+          <select id="lang-select" class="lang-select" name="lang">
             <button>
               <selectedcontent></selectedcontent>
             </button>
@@ -136,7 +209,7 @@
           </select>
         </div>
 
-        <button type="button" class="nav-cta header-cta-desktop" data-open-dialog="play-dialog" data-i18n="nav.cta">Get on Android</button>
+        <button type="button" class="nav-cta header-cta-desktop" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button>
 
         <button
           class="menu-button"
@@ -167,12 +240,12 @@
           </div>
 
           <h1 class="hero-title">
-            <span data-i18n="home.hero.titleLine1">Precision Level.</span><br>
-            <span class="accent-word" data-i18n="home.hero.titleLine2">Zero Ads.</span>
+            <span data-i18n="home.hero.titleLine1">Bubble Level, Angle &amp; Tape.</span><br>
+            <span class="accent-word" data-i18n="home.hero.titleLine2">Built Offline.</span>
           </h1>
 
           <p class="hero-lead" data-i18n="home.hero.lead">
-            Turn your Android phone into a fast, offline-first job-site instrument: 2D bull&rsquo;s-eye spirit level, 360&deg; protractor, 2-line photo protractor with 2.5&times; magnifier loupe, reference-scale optical tape measure, 10-language hands-free voice readouts, and print-ready A4 PDF reports.
+            An ad-free Android bubble level, 360&deg; protractor, photo miter &amp; optical tape measure with 2.5&times; magnifier loupe, 10-language voice readouts, and offline A4 PDF reports.
           </p>
 
           <div class="hero-actions" id="download">
@@ -180,12 +253,12 @@
               <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M3.609 1.814 13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.997.609-1.335Zm11.31 11.31 2.755 2.756-10.42 5.936 7.665-8.692Zm3.924-2.237 2.415 1.376a1.25 1.25 0 0 1 0 2.174l-2.415 1.376-2.99-2.463 2.99-2.463ZM7.254 2.184l10.42 5.936-2.755 2.756-7.665-8.692Z"/>
               </svg>
-              <span data-i18n="home.hero.ctaPrimary">Get on Google Play</span>
+              <span data-i18n="home.hero.ctaPrimary">Get Early Access</span>
             </button>
-            <a class="btn btn-secondary" href="guide/" data-i18n="home.hero.ctaSecondary">Read User Guide</a>
+            <a class="btn btn-secondary" href="#optical-lab" data-i18n="home.hero.ctaSecondary">Explore the Tools</a>
           </div>
 
-          <ul class="hero-proof" aria-label="Core trust highlights">
+          <ul class="hero-proof" aria-label="Core trust highlights" data-i18n-aria="a11y.heroProof">
             <li>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               <span data-i18n="home.hero.proof1">No subscriptions &mdash; pay once, own forever</span>
@@ -202,7 +275,7 @@
         </div>
 
         <!-- 1:1 Android App Screenshot Carousel -->
-        <section class="screen-carousel" aria-roledescription="carousel" aria-label="DDS Level Android app screens">
+        <section class="screen-carousel" aria-roledescription="carousel" data-i18n-roledesc="a11y.roleCarousel" aria-label="DDS Level Android app screens" data-i18n-aria="a11y.carousel">
           <div class="carousel-stage">
             <div class="carousel-controls">
               <button type="button" class="carousel-nav-btn" data-direction="previous" aria-label="Previous screen" data-i18n-aria="home.carousel.prev">
@@ -218,95 +291,95 @@
             </div>
 
             <div class="phone-bezel">
-              <div class="carousel-track" tabindex="0" role="group" aria-label="App screenshots">
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 10"
+              <div class="carousel-track" tabindex="0" role="group" aria-label="App screenshots" data-i18n-aria="a11y.carouselTrack">
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="1 of 10"
                   data-i18n-slide="0"
                   data-marker-name="Show 2D Bull's-Eye Spirit Level"
                   data-screen-title="2D Bull's-Eye Spirit Level"
                   data-screen-desc="Simultaneous Pitch &amp; Roll leveling locked Spring Green at 0.0° with 1-tap unit cycling and glass controls.">
                   <img src="assets/img/screens/01-spirit-level-2d.webp" width="540" height="1200" fetchpriority="high"
-                    alt="DDS Level 2D Bull's-Eye Spirit Level screen locked green at 0.0 degrees Pitch and Roll with DEG unit switcher and calibration controls.">
+                    data-i18n-alt="alts.screen1" alt="DDS Level 2D Bull's-Eye Spirit Level screen locked green at 0.0 degrees Pitch and Roll with DEG unit switcher and calibration controls.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="2 of 10"
                   data-i18n-slide="1"
                   data-marker-name="Show Dual Tubular Vials"
                   data-screen-title="Dual Orthogonal Tubular Vials"
                   data-screen-desc="1-tap switch to horizontal Orange Roll and vertical Yellow Pitch vials matched directly to digital readouts.">
-                  <img src="assets/img/screens/02-dual-tubular-vials.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level Dual Orthogonal Tubular Vials screen showing 1.5 degrees Yellow Pitch and 2.6 degrees Orange Roll.">
+                  <img src="assets/img/screens/02-dual-tubular-vials.webp" width="540" height="1200" decoding="async" fetchpriority="low"
+                    data-i18n-alt="alts.screen2" alt="DDS Level Dual Orthogonal Tubular Vials screen showing 1.5 degrees Yellow Pitch and 2.6 degrees Orange Roll.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="3 of 10"
                   data-i18n-slide="2"
                   data-marker-name="Show 360° Protractor Dial &amp; Target Snap"
                   data-screen-title="360° Protractor &amp; Target Snap"
                   data-screen-desc="Full circular dial with Orange Angle and Yellow Tilt needles, lockable Center Hub, and custom 45.0° target marker.">
                   <img src="assets/img/screens/03-protractor-360-target.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level 360-degree Protractor Dial screen displaying active 45.0 degree target angle badge, cyan target needle, and center hub readout.">
+                    data-i18n-alt="alts.screen3" alt="DDS Level 360-degree Protractor Dial screen displaying active 45.0 degree target angle badge, cyan target needle, and center hub readout.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="4 of 10"
                   data-i18n-slide="3"
                   data-marker-name="Show Camera &amp; Optical Tools Launcher"
                   data-screen-title="Camera &amp; Optical Tools"
                   data-screen-desc="1-tap rail launcher for AR Camera Inclinometer, 2-Line Optical Protractor, and Reference-Scale Optical Tape.">
                   <img src="assets/img/screens/04-camera-optical-tools.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level Camera and Optical Tools sheet showing AR Camera Inclinometer, 2-Line Optical Protractor, and Optical Tape Measure.">
+                    data-i18n-alt="alts.screen4" alt="DDS Level Camera and Optical Tools sheet showing AR Camera Inclinometer, 2-Line Optical Protractor, and Optical Tape Measure.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="5 of 10"
                   data-i18n-slide="4"
                   data-marker-name="Show 2-Line Photo Protractor"
                   data-screen-title="2-Line Optical / Photo Protractor"
                   data-screen-desc="Measure interior &amp; reflex angles over live camera or gallery photos with 2.5× loupe and instant ½ Miter readout.">
                   <img src="assets/img/screens/05-optical-protractor.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level 2-Line Optical Protractor measuring a 90.0 degree angle with 45.0 degree Miter and 90.0 degree Supplementary readouts.">
+                    data-i18n-alt="alts.screen5" alt="DDS Level 2-Line Optical Protractor measuring a 90.0 degree angle with 45.0 degree Miter and 90.0 degree Supplementary readouts.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="6 of 10"
                   data-i18n-slide="5"
                   data-marker-name="Show Reference-Scale Optical Tape Measure"
                   data-screen-title="Reference-Scale Optical Tape"
                   data-screen-desc="Calibrate against a credit card or custom object and measure spans in 1/16&Prime; fractional inches or metric.">
                   <img src="assets/img/screens/06-optical-tape-measure.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level Reference-Scale Optical Tape Measure showing 5 3/16 inches and 13.2 cm with yellow dashed reference scale bar.">
+                    data-i18n-alt="alts.screen6" alt="DDS Level Reference-Scale Optical Tape Measure showing 5 3/16 inches and 13.2 cm with yellow dashed reference scale bar.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="7 of 10"
                   data-i18n-slide="6"
                   data-marker-name="Show 2-Step 180° Reversal Calibration Wizard"
                   data-screen-title="2-Step Camera-Bump Calibration"
                   data-screen-desc="Rotate 180° on any flat surface to cancel out uneven rear camera bumps without needing a level reference.">
                   <img src="assets/img/screens/07-calibration-wizard.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level 2-Step Calibration Wizard dialog displaying Step 1 of 2 with live raw pitch and roll telemetry.">
+                    data-i18n-alt="alts.screen7" alt="DDS Level 2-Step Calibration Wizard dialog displaying Step 1 of 2 with live raw pitch and roll telemetry.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="8 of 10"
                   data-i18n-slide="7"
                   data-marker-name="Show Measurement History &amp; PDF Reports"
                   data-screen-title="History &amp; A4 PDF Reports"
                   data-screen-desc="Review saved gravity and optical measurements and export multi-page A4 PDF job-site reports, CSV, or text.">
                   <img src="assets/img/screens/08-history-pdf-reports.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level Measurement History sheet showing saved measurements with PDF report, CSV download, and Share buttons.">
+                    data-i18n-alt="alts.screen8" alt="DDS Level Measurement History sheet showing saved measurements with PDF report, CSV download, and Share buttons.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="9 of 10"
                   data-i18n-slide="8"
                   data-marker-name="Show App Settings &amp; 4 Display Themes"
                   data-screen-title="Settings &amp; 4 Display Themes"
                   data-screen-desc="Orientation lock plus Workshop Dark, High-Contrast Outdoor, Direct Sunlight Light, and Colorblind-Safe palettes.">
                   <img src="assets/img/screens/09-settings-themes.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level App Settings screen showing Portrait and Landscape orientation lock and four appearance theme cards.">
+                    data-i18n-alt="alts.screen9" alt="DDS Level App Settings screen showing Portrait and Landscape orientation lock and four appearance theme cards.">
                 </figure>
 
-                <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 of 10"
+                <figure class="carousel-slide" role="group" aria-roledescription="slide" data-i18n-roledesc="a11y.roleSlide" aria-label="10 of 10"
                   data-i18n-slide="9"
                   data-marker-name="Show Navigation Drawer"
                   data-screen-title="Organized Instrument Drawer"
                   data-screen-desc="Direct access to Optical tools, Auto-Hold Freeze, Spoken Voice Readouts, Calibration Wizard, and Settings.">
-                  <img src="assets/img/screens/10-navigation-drawer.webp" width="540" height="1200" loading="lazy"
-                    alt="DDS Level navigation drawer organized into Optical and Camera Tools, Hands-Free and Calibration, and Workspace sections.">
+                  <img src="assets/img/screens/10-navigation-drawer.webp" width="540" height="1200" decoding="async" fetchpriority="low"
+                    data-i18n-alt="alts.screen10" alt="DDS Level navigation drawer organized into Optical and Camera Tools, Hands-Free and Calibration, and Workspace sections.">
                 </figure>
               </div>
             </div>
@@ -321,13 +394,13 @@
           </div>
 
           <p class="visually-hidden" role="status" aria-live="polite"></p>
-          <nav class="carousel-markers" aria-label="Choose an app screen"></nav>
+          <nav class="carousel-markers" aria-label="Choose an app screen" data-i18n-aria="a11y.carouselMarkers"></nav>
         </section>
       </div>
     </section>
 
     <!-- ==================== METRICS BAND ==================== -->
-    <section class="metrics-band" aria-label="Key technical specifications">
+    <section class="metrics-band" aria-label="Key technical specifications" data-i18n-aria="a11y.metricsBand">
       <div class="container metrics-grid">
         <div class="metric-item">
           <span class="metric-value" data-i18n="home.metrics.m1v">0 Ads &amp; Trackers</span>
@@ -342,7 +415,7 @@
           <span class="metric-label" data-i18n="home.metrics.m3l">Localized TTS, final-settle &amp; Volume-key readouts</span>
         </div>
         <div class="metric-item">
-          <span class="metric-value" data-i18n="home.metrics.m4v">$3.99 Once</span>
+          <span class="metric-value" data-i18n="home.metrics.m4v">US$3.99 Once</span>
           <span class="metric-label" data-i18n="home.metrics.m4l">Generous free core; optional lifetime Pro toolkit</span>
         </div>
       </div>
@@ -368,7 +441,7 @@
             </div>
             <h3 data-i18n="home.features.c1Title">2D Bull&rsquo;s-Eye Level &amp; Dual Orthogonal Vials</h3>
             <p data-i18n="home.features.c1Desc">
-              Switch with one tap between simultaneous 2-axis flat surface leveling and traditional horizontal/vertical tubular vials. Pitch indicators (Yellow) and Roll indicators (Orange) lock cleanly to Spring Green within &plusmn;0.5&deg; with anti-flicker hysteresis.
+              Switch with one tap between simultaneous 2-axis flat surface leveling and traditional horizontal/vertical tubular vials. Pitch indicators (Yellow) and Roll indicators (Orange) lock smoothly to Spring Green within &plusmn;0.5&deg; without flicker.
             </p>
             <ul class="spec-list">
               <li data-i18n-html="home.features.c1b1">1-tap unit cycling between <code>&deg;</code>, <code>%</code>, <code>Rise:12</code>, and <code>mm/m</code></li>
@@ -402,9 +475,9 @@
             </div>
             <h3 data-i18n="home.features.c3Title">2-Step 180&deg; Reversal Calibration Wizard</h3>
             <p data-i18n-html="home.features.c3Desc">
-              Modern phone camera bumps ruin naive bubble levels. Our 2-Step Reversal Wizard reconstructs 3D unit gravity vectors (<code>g1 + g2</code>) to mathematically cancel out camera-bump tilt on <strong>any</strong> flat surface&mdash;even a sloped table or floor.
+              Modern phone camera bumps throw off ordinary bubble levels. Our 2-Step Reversal Wizard samples flat, rotates 180&deg;, and averages both opposite gravity readings to cancel camera-bump tilt on <strong>any</strong> flat surface&mdash;even a sloped table or floor.
             </p>
-            <div class="calibration-diagram" aria-label="2-step reversal calibration process">
+            <div class="calibration-diagram" role="group" aria-label="2-step reversal calibration process" data-i18n-aria="a11y.calDiagram">
               <div class="cal-step">
                 <strong data-i18n="home.features.cal1Title">STEP 1</strong>
                 <span data-i18n="home.features.cal1Desc">Lay phone flat &amp; sample 1.0s</span>
@@ -428,7 +501,7 @@
             </div>
             <h3 data-i18n="home.features.c4Title">AR Camera Inclinometer &amp; Stamped Proof</h3>
             <p data-i18n="home.features.c4Desc">
-              Project live spirit levels and 360&deg; protractor dials straight over a CameraX viewfinder to sight distant rooflines, driveways, or wall frames&mdash;then capture telemetry-stamped JPEGs directly to Measurement History.
+              Overlay live spirit levels and 360&deg; protractor dials straight onto your live camera viewfinder to sight distant rooflines, driveways, or wall frames&mdash;then save angle-stamped JPEG proof photos straight to History.
             </p>
             <ul class="spec-list">
               <li data-i18n="home.features.c4b1">Cycleable optical guides: Theodolite Reticle, Vertical Plumb Line &amp; Framing/Tile Grid</li>
@@ -452,16 +525,16 @@
         </div>
 
         <div class="tabs-shell" data-tabs>
-          <div class="tablist-scroller" role="tablist" aria-label="Advanced instrument workflows">
-            <button type="button" role="tab" id="tab-optical" aria-selected="true" tabindex="0" data-i18n="home.lab.t1">2-Line Photo Protractor</button>
-            <button type="button" role="tab" id="tab-tape" aria-selected="false" tabindex="-1" data-i18n="home.lab.t2">Optical Tape Measure</button>
-            <button type="button" role="tab" id="tab-handsfree" aria-selected="false" tabindex="-1" data-i18n="home.lab.t3">Hands-Free Voice &amp; Auto-Hold</button>
-            <button type="button" role="tab" id="tab-pdf" aria-selected="false" tabindex="-1" data-i18n="home.lab.t4">PDF Job-Site Reports</button>
+          <div class="tablist-scroller" role="tablist" aria-label="Advanced instrument workflows" data-i18n-aria="a11y.labTabs">
+            <button type="button" role="tab" id="tab-optical" aria-controls="panel-optical" aria-selected="true" tabindex="0" data-i18n="home.lab.t1">2-Line Photo Protractor</button>
+            <button type="button" role="tab" id="tab-tape" aria-controls="panel-tape" aria-selected="false" tabindex="-1" data-i18n="home.lab.t2">Optical Tape Measure</button>
+            <button type="button" role="tab" id="tab-handsfree" aria-controls="panel-handsfree" aria-selected="false" tabindex="-1" data-i18n="home.lab.t3">Hands-Free Voice &amp; Auto-Hold</button>
+            <button type="button" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1" data-i18n="home.lab.t4">PDF Job-Site Reports</button>
           </div>
 
           <div class="tab-panels-stack">
             <!-- Panel 1: 2-Line Optical Protractor -->
-            <div role="tabpanel" aria-labelledby="tab-optical" tabindex="0">
+            <div role="tabpanel" id="panel-optical" aria-labelledby="tab-optical" tabindex="0">
               <div class="tab-panel-inner">
                 <div class="tab-panel-copy">
                   <span class="pill pill-target" data-i18n="home.lab.p1Badge">Non-Gravity Angles</span>
@@ -476,25 +549,25 @@
                     <li data-i18n="home.lab.p1b4">Burns rays, shaded arc, miter badge, and timestamp straight onto saved JPEGs</li>
                   </ul>
                 </div>
-                <div class="tab-visual" aria-label="2-Line Optical Protractor telemetry preview">
+                <div class="tab-visual">
                   <div class="tab-visual-header">
-                    <span>OPTICAL PROTRACTOR &middot; FROZEN FRAME</span>
-                    <span style="color: #00e676;">ZOOM 2.4&times;</span>
+                    <span data-i18n="home.lab.v1Head">OPTICAL PROTRACTOR &middot; FROZEN FRAME</span>
+                    <span class="tv-tone-safe" data-i18n="home.lab.v1Zoom">ZOOM 2.4&times;</span>
                   </div>
-                  <div style="display: grid; gap: 0.65rem;">
-                    <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3);">
-                      <span>INTERIOR ANGLE (&theta;)</span>
-                      <strong style="color: #00e5ff; font-size: 1.05rem;">91.4&deg;</strong>
+                  <div class="tab-visual-rows">
+                    <div class="tv-row tv-row-target">
+                      <span data-i18n="home.lab.v1Row1">INTERIOR ANGLE (&theta;)</span>
+                      <strong class="tv-tone-target tv-val-lg">91.4&deg;</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(255,214,0,0.1); border: 1px solid rgba(255,214,0,0.3);">
-                      <span>&frac12; MITER SAW CUT (&theta;/2)</span>
-                      <strong style="color: #ffd600; font-size: 1.05rem;">45.7&deg;</strong>
+                    <div class="tv-row tv-row-warning">
+                      <span data-i18n="home.lab.v1Row2">&frac12; MITER SAW CUT (&theta;/2)</span>
+                      <strong class="tv-tone-warning tv-val-lg">45.7&deg;</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);">
-                      <span>SUPPLEMENTARY (180&deg; &minus; &theta;)</span>
+                    <div class="tv-row">
+                      <span data-i18n="home.lab.v1Row3">SUPPLEMENTARY (180&deg; &minus; &theta;)</span>
                       <strong>88.6&deg;</strong>
                     </div>
-                    <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.2rem;" data-i18n="home.lab.p1Foot">
+                    <p class="tv-foot" data-i18n="home.lab.p1Foot">
                       Aspect-ratio-safe pixel-space math &middot; Works on Live Camera, Frozen Frame, Gallery, or History Photos
                     </p>
                   </div>
@@ -503,7 +576,7 @@
             </div>
 
             <!-- Panel 2: Reference-Scale Optical Tape Measure -->
-            <div role="tabpanel" aria-labelledby="tab-tape" hidden="until-found">
+            <div role="tabpanel" id="panel-tape" aria-labelledby="tab-tape" hidden="until-found">
               <div class="tab-panel-inner">
                 <div class="tab-panel-copy">
                   <span class="pill pill-safe" data-i18n="home.lab.p2Badge">Reference-Scale Distance</span>
@@ -514,29 +587,29 @@
                   <ul class="spec-list">
                     <li data-i18n-html="home.lab.p2b1">Built-in presets: <strong>Credit Card (85.6 mm)</strong>, US Dollar Bill, Light Switch Plate, US Letter, A4 Sheet, US Quarter, or Custom length</li>
                     <li data-i18n-html="home.lab.p2b2"><strong>1-tap Fractional Inches (<code>1/16&Prime;</code>) &harr; Metric (<code>mm / cm / m</code>)</strong> toggle</li>
-                    <li data-i18n="home.lab.p2b3">Floating Green midpoint callout pill burned cleanly onto stamped proof JPEGs</li>
+                    <li data-i18n="home.lab.p2b3">High-contrast Cyan unit pill flips Imperial/Metric; final span is burned cleanly onto stamped proof JPEGs</li>
                     <li data-i18n="home.lab.p2b4">Zero cloud upload&mdash;all image scaling runs locally on-device</li>
                   </ul>
                 </div>
-                <div class="tab-visual" aria-label="Optical Tape Measure workflow preview">
+                <div class="tab-visual">
                   <div class="tab-visual-header">
-                    <span>OPTICAL TAPE &middot; REF LOCKED</span>
-                    <span style="color: #ffd600;">SCALE: CREDIT CARD</span>
+                    <span data-i18n="home.lab.v2Head">OPTICAL TAPE &middot; REF LOCKED</span>
+                    <span class="tv-tone-warning" data-i18n="home.lab.v2Scale">SCALE: CREDIT CARD</span>
                   </div>
-                  <div style="display: grid; gap: 0.65rem;">
-                    <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(255,214,0,0.1); border: 1px solid rgba(255,214,0,0.3);">
-                      <span>REFERENCE BAR (LOCKED)</span>
-                      <strong style="color: #ffd600;">85.6 mm (3 3/8&Prime;)</strong>
+                  <div class="tab-visual-rows">
+                    <div class="tv-row tv-row-warning">
+                      <span data-i18n="home.lab.v2Row1">REFERENCE BAR (LOCKED)</span>
+                      <strong class="tv-tone-warning">85.6 mm (3 3/8&Prime;)</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(0,230,118,0.12); border: 1px solid rgba(0,230,118,0.35);">
-                      <span>MEASURED SPAN (IMPERIAL)</span>
-                      <strong style="color: #00e676; font-size: 1.05rem;">14 5/16&Prime;</strong>
+                    <div class="tv-row tv-row-safe">
+                      <span data-i18n="home.lab.v2Row2">MEASURED SPAN (IMPERIAL)</span>
+                      <strong class="tv-tone-safe tv-val-lg">14 5/16&Prime;</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);">
-                      <span>MEASURED SPAN (METRIC)</span>
+                    <div class="tv-row">
+                      <span data-i18n="home.lab.v2Row3">MEASURED SPAN (METRIC)</span>
                       <strong>363.5 mm (36.4 cm)</strong>
                     </div>
-                    <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 0.2rem;" data-i18n="home.lab.p2Foot">
+                    <p class="tv-foot" data-i18n="home.lab.p2Foot">
                       Save stamped optical distance proofs straight into your job-site History &amp; PDF reports
                     </p>
                   </div>
@@ -545,38 +618,38 @@
             </div>
 
             <!-- Panel 3: Hands-Free Voice & Auto-Hold (Updated with Dec 8 Android features!) -->
-            <div role="tabpanel" aria-labelledby="tab-handsfree" hidden="until-found">
+            <div role="tabpanel" id="panel-handsfree" aria-labelledby="tab-handsfree" hidden="until-found">
               <div class="tab-panel-inner">
                 <div class="tab-panel-copy">
                   <span class="pill pill-warning" data-i18n="home.lab.p3Badge">10-Language Eyes-Free Operation</span>
                   <h3 data-i18n="home.lab.p3Title">Level an RV solo or check overhead joists without looking.</h3>
                   <p data-i18n="home.lab.p3Desc">
-                    Pair our 5-state Auto-Hold Motion Freeze detector with localized 10-language Spoken Angle Readouts (Android TTS) featuring automatic final-settle announcements and instant on-demand hardware Volume-key triggers.
+                    Pair automatic 5-state Auto-Hold freeze detection with 10-language Spoken Angle Readouts featuring final-settle announcements and instant hardware Volume-key triggers.
                   </p>
                   <ul class="spec-list">
                     <li data-i18n-html="home.lab.p3b1"><strong>10 Native Voice Languages &amp; Accents:</strong> English (US/UK/AU/CA/IN), Spanish, German, French, Portuguese, Italian, Dutch, Polish, Japanese &amp; Korean</li>
                     <li data-i18n-html="home.lab.p3b2"><strong>Automatic Final-Settle &amp; On-Demand Readout:</strong> Always speaks the final settled reading once (<code>~0.9s</code> dwell); tap the readout / <code>VOICE</code> badge or <strong>short-press Volume Up/Down</strong> to speak immediately (hold Volume to adjust volume)</li>
                     <li data-i18n-html="home.lab.p3b3"><strong>Auto-Hold Motion Freeze:</strong> Long-press Lock to arm; latches after <code>0.8s / 1.2s / 1.8s</code> steady dwell with double-pulse vibration &amp; <code>&ge;3&deg;</code> re-arm hysteresis</li>
-                    <li data-i18n-html="home.lab.p3b4"><strong>1-Tap Audio Cycle &amp; 4 Sonar Profiles:</strong> Tap Audio FAB to cycle Muted &rarr; Sound &rarr; Voice &rarr; Muted (long-press for Sound + Voice with automatic tone ducking)</li>
+                    <li data-i18n-html="home.lab.p3b4"><strong>1-Tap Audio Cycle &amp; 4 Sonar Profiles:</strong> Tap the Audio button to cycle Muted &rarr; Sound &rarr; Voice &rarr; Muted (long-press for Sound + Voice with automatic tone ducking)</li>
                   </ul>
                 </div>
-                <div class="tab-visual" aria-label="Hands-free voice and Auto-Hold telemetry preview">
+                <div class="tab-visual">
                   <div class="tab-visual-header">
-                    <span>HANDS-FREE TTS &middot; 10 LANGUAGES</span>
-                    <span style="color: #00e5ff;">VOICE + AUTO-HOLD</span>
+                    <span data-i18n="home.lab.v3Head">HANDS-FREE VOICE &middot; 10 LANGUAGES</span>
+                    <span class="tv-tone-target" data-i18n="home.lab.v3Badge">VOICE + AUTO-HOLD</span>
                   </div>
-                  <div style="display: grid; gap: 0.65rem;">
-                    <div style="padding: 0.7rem 0.85rem; border-radius: 10px; background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3);">
-                      <div style="font-size: 0.72rem; color: #00e5ff; margin-bottom: 0.25rem;">FINAL-SETTLE &amp; ON-DEMAND TTS</div>
-                      <div>&ldquo;Left 1.8 degrees &hellip; Level. Locked at 0.0 degrees.&rdquo;</div>
+                  <div class="tab-visual-rows">
+                    <div class="tv-row tv-row-stack tv-row-target">
+                      <div class="tv-kicker tv-tone-target" data-i18n="home.lab.v3Kicker">FINAL-SETTLE &amp; ON-DEMAND SPEECH</div>
+                      <div data-i18n="home.lab.v3Quote">&ldquo;Left 1.8 degrees &hellip; Level. Locked at 0.0 degrees.&rdquo;</div>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(0,230,118,0.12); border: 1px solid rgba(0,230,118,0.35);">
-                      <span>VOLUME KEY SHORT-PRESS</span>
-                      <strong style="color: #00e676;">SPEAK NOW (ZERO MIC)</strong>
+                    <div class="tv-row tv-row-safe">
+                      <span data-i18n="home.lab.v3Row1">VOLUME KEY SHORT-PRESS</span>
+                      <strong class="tv-tone-safe" data-i18n="home.lab.v3Row1Val">SPEAK NOW (ZERO MIC)</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between; padding: 0.65rem 0.85rem; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);">
-                      <span>AUTO-HOLD DWELL</span>
-                      <strong>0.8s / 1.2s / 1.8s</strong>
+                    <div class="tv-row">
+                      <span data-i18n="home.lab.v3Row2">AUTO-HOLD DWELL</span>
+                      <strong>0.8 s / 1.2 s / 1.8 s</strong>
                     </div>
                   </div>
                 </div>
@@ -584,49 +657,61 @@
             </div>
 
             <!-- Panel 4: Multi-Page A4 PDF Job-Site Reports -->
-            <div role="tabpanel" aria-labelledby="tab-pdf" hidden="until-found">
+            <div role="tabpanel" id="panel-pdf" aria-labelledby="tab-pdf" hidden="until-found">
               <div class="tab-panel-inner">
                 <div class="tab-panel-copy">
                   <span class="pill pill-accent" data-i18n="home.lab.p4Badge">Client-Ready Documentation</span>
                   <h3 data-i18n="home.lab.p4Title">Generate print-ready multi-page A4 PDF inspection reports offline.</h3>
-                  <p data-i18n-html="home.lab.p4Desc">
-                    Select any gravity, optical angle, or optical tape entries from your 100-entry Measurement History, add a Job Title and inspector notes, and share a crisp multi-page A4 PDF built with native Android <code>PdfDocument</code>&mdash;zero external SDKs, zero cloud servers.
+                  <p data-i18n="home.lab.p4Desc">
+                    Select any gravity, optical angle, or optical tape entries from your 100-entry Measurement History, add a Job Title and inspector notes, and share a crisp multi-page A4 PDF built right on your phone&mdash;zero external PDF services, zero cloud servers.
                   </p>
                   <ul class="spec-list">
                     <li data-i18n-html="home.lab.p4b1">Dark slate banner header, job metadata, summary counts, and <code>Page X of Y</code> footers</li>
                     <li data-i18n="home.lab.p4b2">Embeds stamped job-site photo thumbnails right beside timestamps and notes</li>
-                    <li data-i18n-html="home.lab.p4b3">Also exports formula-injection-safe <strong>CSV</strong> spreadsheets and clean plain-text logs via Android <code>FileProvider</code></li>
-                    <li data-i18n="home.lab.p4b4">Undo deletion in History with automatic orphaned-photo cleanup</li>
+                    <li data-i18n-html="home.lab.p4b3">Also exports formula-safe <strong>CSV</strong> spreadsheets and clean plain-text logs via Android&rsquo;s private share sheet</li>
+                    <li data-i18n="home.lab.p4b4">Undo accidental deletions in History while automatically clearing leftover photos</li>
                   </ul>
                 </div>
-                <div class="tab-visual" aria-label="Sample PDF job-site report preview">
+                <div class="tab-visual">
                   <div class="tab-visual-header">
-                    <span>A4 PDF EXPORT &middot; PAGE 1 OF 2</span>
-                    <span style="color: #ff7043;">NATIVE PDFDOCUMENT</span>
+                    <span data-i18n="home.lab.v4Head">A4 PDF MOCKUP &middot; PAGE 1 OF 2</span>
+                    <span class="tv-tone-accent" data-i18n="home.lab.v4Engine">ON-DEVICE PDF ENGINE</span>
                   </div>
-                  <div style="background: #f8fafc; color: #0f172a; border-radius: 10px; padding: 0.9rem; display: grid; gap: 0.55rem; font-family: var(--font-sans);">
-                    <div style="background: #0f172a; color: #ffffff; padding: 0.55rem 0.75rem; border-radius: 6px; display: flex; justify-content: space-between; align-items: center;">
-                      <strong style="font-size: 0.85rem;">Unit 4B Framing Inspection</strong>
-                      <span style="font-size: 0.7rem; color: #00e676; font-family: var(--font-mono);">DDS LEVEL</span>
+                  <div class="pdf-preview">
+                    <div class="pdf-preview-bar">
+                      <strong data-i18n="home.lab.v4Title">Unit 4B Framing Inspection</strong>
+                      <span class="pdf-preview-brand">DDS LEVEL</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; font-size: 0.72rem; text-align: center;">
-                      <div style="background: #e2e8f0; padding: 0.35rem; border-radius: 5px;"><strong>12</strong> Entries</div>
-                      <div style="background: #e2e8f0; padding: 0.35rem; border-radius: 5px;"><strong>5</strong> Photos</div>
-                      <div style="background: #dcfce7; color: #166534; padding: 0.35rem; border-radius: 5px;"><strong>100%</strong> Offline</div>
+                    <div class="pdf-preview-stats">
+                      <div class="pdf-stat"><strong>12</strong> <span data-i18n="home.lab.v4Stat1">Entries</span></div>
+                      <div class="pdf-stat"><strong>5</strong> <span data-i18n="home.lab.v4Stat2">Photos</span></div>
+                      <div class="pdf-stat pdf-stat-safe"><strong>100%</strong> <span data-i18n="home.lab.v4Stat3">Offline</span></div>
                     </div>
-                    <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.55rem; font-size: 0.76rem; display: flex; justify-content: space-between;">
-                      <div>
-                        <strong>Crown Molding Corner</strong><br>
-                        <span style="color: #475569;">OPTICAL &middot; Angle: 91.4&deg; &middot; Miter: 45.7&deg;</span>
+                    <div class="pdf-entry">
+                      <div class="pdf-entry-main">
+                        <img class="pdf-entry-thumb" src="assets/img/use-cases/06-photo-protractor-crown-480w.webp" alt="" width="48" height="36" loading="lazy" decoding="async">
+                        <div>
+                          <strong data-i18n="home.lab.v4e1Title">Crown Molding Corner</strong><br>
+                          <span class="pdf-entry-meta" data-i18n="home.lab.v4e1Meta">OPTICAL &middot; 91.4&deg; (Miter 45.7&deg;) &middot; 09:42</span>
+                          <span class="pdf-entry-note" data-i18n="home.lab.v4e1Note">Note: NE living room wall slightly open; shim outer edge.</span>
+                        </div>
                       </div>
-                      <span style="font-family: var(--font-mono); color: #00793b; font-weight: 700;">STAMPED</span>
+                      <span class="pdf-badge-safe" data-i18n="home.lab.v4Badge1">STAMPED</span>
                     </div>
-                    <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.55rem; font-size: 0.76rem; display: flex; justify-content: space-between;">
-                      <div>
-                        <strong>South Roof Rafter</strong><br>
-                        <span style="color: #475569;">GRAVITY &middot; Pitch: 6.0:12 (26.6&deg;)</span>
+                    <div class="pdf-entry">
+                      <div class="pdf-entry-main">
+                        <img class="pdf-entry-thumb" src="assets/img/use-cases/03-protractor-roof-rafter-480w.webp" alt="" width="48" height="36" loading="lazy" decoding="async">
+                        <div>
+                          <strong data-i18n="home.lab.v4e2Title">South Roof Rafter</strong><br>
+                          <span class="pdf-entry-meta" data-i18n="home.lab.v4e2Meta">GRAVITY &middot; 6.0:12 (26.6&deg;) &middot; 09:58</span>
+                          <span class="pdf-entry-note" data-i18n="home.lab.v4e2Note">Note: Matches framing plan; inspected at bay #3.</span>
+                        </div>
                       </div>
-                      <span style="font-family: var(--font-mono); color: #bf360c; font-weight: 700;">VERIFIED</span>
+                      <span class="pdf-badge-accent" data-i18n="home.lab.v4Badge2">VERIFIED</span>
+                    </div>
+                    <div class="pdf-preview-footer">
+                      <span data-i18n="home.lab.v4FootLeft">Generated offline &middot; 2026-12-09</span>
+                      <span data-i18n="home.lab.v4FootRight">Page 1 of 2</span>
                     </div>
                   </div>
                 </div>
@@ -638,17 +723,17 @@
     </section>
 
     <!-- ==================== REAL-WORLD USE CASE GALLERY ==================== -->
-    <section id="use-cases" class="section section-alt">
+    <section id="use-cases" class="section">
       <div class="container">
-        <header class="section-header">
+        <header class="section-head">
           <span class="pill pill-accent" data-i18n="home.gallery.eyebrow">Real-World Field Gallery</span>
-          <h2 class="section-title" data-i18n="home.gallery.title">Every feature in action &mdash; on real jobs.</h2>
+          <h2 class="section-title" data-i18n="home.gallery.title">Every tool in action &mdash; built for real job-site tasks.</h2>
           <p class="section-desc" data-i18n="home.gallery.desc">
             Explore how tradespeople and DIYers use DDS Level: Angle &amp; Tape across 10 real job-site scenarios. Every card pairs real-world scene context with the actual 1:1 Android app screen, quick how-to steps, and an exact Regular (Free) vs. Pro breakdown.
           </p>
         </header>
 
-        <div class="gallery-toolbar" aria-label="Filter use cases">
+        <div class="gallery-toolbar">
           <div class="gallery-filter-group" role="group" aria-label="Filter by feature" data-i18n-aria="home.gallery.filterFeatureAria">
             <button type="button" class="filter-chip" data-filter-feature="all" aria-pressed="true" data-i18n="home.gallery.fAll">All Features</button>
             <button type="button" class="filter-chip" data-filter-feature="leveling" aria-pressed="false" data-i18n="home.gallery.fLeveling">Leveling</button>
@@ -662,41 +747,54 @@
           <div class="gallery-tier-group" role="group" aria-label="Filter by plan tier" data-i18n-aria="home.gallery.filterTierAria">
             <button type="button" class="tier-chip" data-filter-tier="all" aria-pressed="true" data-i18n="home.gallery.tAll">All Tiers</button>
             <button type="button" class="tier-chip tier-chip-free" data-filter-tier="free" aria-pressed="false" data-i18n="home.gallery.tFree">Regular (Free)</button>
-            <button type="button" class="tier-chip tier-chip-pro" data-filter-tier="pro" aria-pressed="false" data-i18n="home.gallery.tPro">Pro ($3.99)</button>
+            <button type="button" class="tier-chip tier-chip-pro" data-filter-tier="pro" aria-pressed="false" data-i18n="home.gallery.tPro">Pro (US$3.99)</button>
           </div>
         </div>
 
         <div class="gallery-status-bar">
-          <p id="gallery-count" class="gallery-count" role="status" aria-live="polite" data-i18n="home.gallery.showingAll">
-            Showing 10 of 10 real-world workflows
+          <p id="gallery-count" class="gallery-count" role="status" aria-live="polite" data-status-template="Showing {n} of {total} job-site workflows" data-i18n-template="home.gallery.countTemplate">
+            Showing 10 of 10 job-site workflows
           </p>
           <p class="gallery-legend">
             <span class="legend-dot legend-dot-free" aria-hidden="true"></span><span data-i18n="home.gallery.legendFree">Regular (Free)</span>
             <span class="legend-sep" aria-hidden="true">&middot;</span>
-            <span class="legend-dot legend-dot-pro" aria-hidden="true"></span><span data-i18n="home.gallery.legendPro">Pro ($3.99 One-Time)</span>
+            <span class="legend-dot legend-dot-freemium" aria-hidden="true"></span><span data-i18n="home.gallery.legendFreemium">Free &middot; 3 Saves</span>
+            <span class="legend-sep" aria-hidden="true">&middot;</span>
+            <span class="legend-dot legend-dot-pro" aria-hidden="true"></span><span data-i18n="home.gallery.legendPro">Pro (US$3.99 One-Time)</span>
           </p>
         </div>
 
         <div id="usecase-grid" class="usecase-grid">
           <!-- 01: 2D Bull's-Eye Spirit Level -->
-          <article class="usecase-card" style="view-transition-name: uc-1" data-uc-id="uc-1" data-features="leveling" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/01-bulls-eye-workbench.webp" data-screen="assets/img/screens/01-spirit-level-2d.webp">
+          <article class="usecase-card uc-card-1" data-uc-id="uc-1" data-features="leveling" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/01-bulls-eye-workbench.webp" data-photo-class="uc-photo-1" data-screen="assets/img/screens/01-spirit-level-2d.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/01-bulls-eye-workbench.webp" alt="Craftsman leveling a butcher-block kitchen island countertop in a sunlit workshop" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-1" src="assets/img/use-cases/01-bulls-eye-workbench.webp" srcset="assets/img/use-cases/01-bulls-eye-workbench-480w.webp 480w, assets/img/use-cases/01-bulls-eye-workbench-640w.webp 640w, assets/img/use-cases/01-bulls-eye-workbench.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto1" alt="Cabinetmaker leveling a butcher-block kitchen island countertop with an Android phone in a sunlit kitchen remodel" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u1Tag">2D Spirit Level</span>
               <span class="usecase-tier-badge tier-free" data-i18n="home.gallery.badgeFree">Regular &middot; Free</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: 2D Bull's-Eye Spirit Level">
-                <img class="usecase-app-screen" src="assets/img/screens/01-spirit-level-2d.webp" alt="Actual DDS Level Android screen showing 2D bull's-eye spirit level locked green at 0.0 degrees" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u1Ctx">Woodworking &amp; Appliances</p>
-              <h3 data-i18n="home.gallery.u1Title">Leveling Countertops, Appliances &amp; Pool Tables</h3>
+              <h3 id="uc-1-title" data-i18n="home.gallery.u1Title">Leveling Countertops, Appliances &amp; Pool Tables</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-1">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/01-spirit-level-2d.webp" data-i18n-alt="alts.ucScreen1" alt="Actual DDS Level Android screen showing 2D bull's-eye spirit level locked green at 0.0 degrees" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u1Desc">
-                Check both X (roll) and Y (pitch) axes at the same time while adjusting leveling feet—no rotating a single-tube level four times.
+                Check both X (roll) and Y (pitch) axes at the same time while adjusting leveling feet&mdash;no rotating a single-tube level four times.
               </p>
               <div class="usecase-howto">
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
@@ -710,30 +808,42 @@
                 <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u1Free">Full 2D bull&rsquo;s-eye, 4 trade units (&deg;, %, :12, mm/m), Tare (REL) &amp; 3 damping profiles.</span></div>
                 <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u1Pro">Hands-free 10-language voice readout while crouching under feet + Auto-Hold freeze.</span></div>
               </div>
-              <p class="usecase-tip" hidden data-i18n="home.gallery.u1Tip">Tap any numeric readout once to cycle Degrees (&deg;), Percent (%), Roof Pitch (:12), and mm/m; long-press to Tare (REL) against an existing counter.</p>
+              <p class="usecase-tip" hidden data-i18n="home.gallery.u1Tip">Tap the Unit Pill to cycle Degrees (&deg;), Percent (%), Roof Pitch (:12), and mm/m; tap the Crosshair (Tare) icon at top left to set a temporary 0.0&deg; relative baseline (REL).</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-1" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#core-modes" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-1" aria-labelledby="uc-1-inspect-lbl uc-1-title"><span id="uc-1-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-1-guide-lbl uc-1-title"><span id="uc-1-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 02: Dual Tubular Vials -->
-          <article class="usecase-card" style="view-transition-name: uc-2" data-uc-id="uc-2" data-features="leveling" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/02-tubular-shelf-mount.webp" data-screen="assets/img/screens/02-dual-tubular-vials.webp">
+          <article class="usecase-card uc-card-2" data-uc-id="uc-2" data-features="leveling" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/02-tubular-shelf-mount.webp" data-photo-class="uc-photo-2" data-screen="assets/img/screens/02-dual-tubular-vials.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/02-tubular-shelf-mount.webp" alt="Carpenter installing a walnut floating shelf and TV bracket on a matte plaster wall" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-2" src="assets/img/use-cases/02-tubular-shelf-mount.webp" srcset="assets/img/use-cases/02-tubular-shelf-mount-480w.webp 480w, assets/img/use-cases/02-tubular-shelf-mount-640w.webp 640w, assets/img/use-cases/02-tubular-shelf-mount.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto2" alt="DIYer aligning a walnut floating shelf bracket on a matte plaster wall with an Android phone and carpenter's pencil" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u2Tag">Dual Tubular Vials</span>
               <span class="usecase-tier-badge tier-free" data-i18n="home.gallery.badgeFree">Regular &middot; Free</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: Dual Tubular Vials">
-                <img class="usecase-app-screen" src="assets/img/screens/02-dual-tubular-vials.webp" alt="Actual DDS Level Android screen showing dual horizontal orange and vertical yellow tubular vials" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u2Ctx">Home DIY &amp; Mounting</p>
-              <h3 data-i18n="home.gallery.u2Title">Hanging Floating Shelves, TV Mounts &amp; Frames</h3>
+              <h3 id="uc-2-title" data-i18n="home.gallery.u2Title">Hanging Floating Shelves, TV Mounts &amp; Frames</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-2">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/02-dual-tubular-vials.webp" data-i18n-alt="alts.ucScreen2" alt="Actual DDS Level Android screen showing dual horizontal orange and vertical yellow tubular vials" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u2Desc">
                 Prefer classic carpenter vials? Switch in 1 tap to high-contrast orange horizontal and yellow vertical glass vials while marking anchor holes.
@@ -741,7 +851,7 @@
               <div class="usecase-howto">
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
                 <ol class="usecase-steps">
-                  <li data-i18n="home.gallery.u2s1">Tap the Bull&rsquo;s-Eye / Vials toggle in the top bar to open Dual Vials.</li>
+                  <li data-i18n="home.gallery.u2s1">Tap the Bull&rsquo;s-Eye / Vials toggle on the left rail below Tare to open Dual Vials.</li>
                   <li data-i18n="home.gallery.u2s2">Rest the phone edge directly on your floating shelf bracket or TV rail.</li>
                   <li data-i18n="home.gallery.u2s3">Tap Lock to freeze the reading before stepping back with your drill.</li>
                 </ol>
@@ -750,33 +860,45 @@
                 <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u2Free">Dual vials, proximity level beep, tactile haptic click &amp; manual Hold lock.</span></div>
                 <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u2Pro">4 precision sonar audio profiles + Auto-Hold freeze so you never let go of the shelf.</span></div>
               </div>
-              <p class="usecase-tip" hidden data-i18n="home.gallery.u2Tip">Use Portrait/Landscape lock in Settings when holding the phone flat against a wall so screen auto-rotation never interrupts your alignment.</p>
+              <p class="usecase-tip" hidden data-i18n="home.gallery.u2Tip">Tap the bottom-right Rotation icon for 1-tap Portrait/Landscape lock (or set a default in Settings) so auto-rotation never interrupts your alignment.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-2" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#core-modes" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-2" aria-labelledby="uc-2-inspect-lbl uc-2-title"><span id="uc-2-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-2-guide-lbl uc-2-title"><span id="uc-2-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 03: 360° Protractor & Custom Target -->
-          <article class="usecase-card" style="view-transition-name: uc-3" data-uc-id="uc-3" data-features="angles" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/03-protractor-roof-rafter.webp" data-screen="assets/img/screens/03-protractor-360-target.webp">
+          <article class="usecase-card uc-card-3" data-uc-id="uc-3" data-features="angles" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/03-protractor-roof-rafter.webp" data-photo-class="uc-photo-3" data-screen="assets/img/screens/03-protractor-360-target.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/03-protractor-roof-rafter.webp" alt="Framing carpenter aligning an angled Douglas fir roof rafter in golden-hour sunlight" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-3" src="assets/img/use-cases/03-protractor-roof-rafter.webp" srcset="assets/img/use-cases/03-protractor-roof-rafter-480w.webp 480w, assets/img/use-cases/03-protractor-roof-rafter-640w.webp 640w, assets/img/use-cases/03-protractor-roof-rafter.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto3" alt="Framing carpenter resting an Android phone along an angled Douglas fir roof rafter in golden-hour sunlight" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u3Tag">360&deg; Protractor</span>
               <span class="usecase-tier-badge tier-free" data-i18n="home.gallery.badgeFree">Regular &middot; Free</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: 360-Degree Protractor and Target">
-                <img class="usecase-app-screen" src="assets/img/screens/03-protractor-360-target.webp" alt="Actual DDS Level Android screen showing 360 degree protractor with 45.0 degree cyan target marker" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u3Ctx">Framing, Plumbing &amp; Roofing</p>
-              <h3 data-i18n="home.gallery.u3Title">Matching Roof Pitches, Stair Stringers &amp; Pipe Fall</h3>
+              <h3 id="uc-3-title" data-i18n="home.gallery.u3Title">Matching Roof Pitches, Stair Stringers &amp; Pipe Fall</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-3">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/03-protractor-360-target.webp" data-i18n-alt="alts.ucScreen3" alt="Actual DDS Level Android screen showing 360 degree protractor with 45.0 degree cyan target marker" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u3Desc">
-                Dial in any custom angle from 0&deg; to 360&deg;—like a 6:12 roof pitch, 45&deg; knee brace, or 2% drainage fall—with audible cyan target snap.
+                Dial in any custom angle from 0&deg; to 360&deg;&mdash;like a 6:12 roof pitch, 45&deg; knee brace, or 2% drainage fall&mdash;with audible cyan target snap.
               </p>
               <div class="usecase-howto">
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
@@ -788,32 +910,44 @@
               </div>
               <div class="usecase-tier-compare">
                 <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u3Free">Full 360&deg; Angle/Tilt dial, custom Target Snap, Rise:12 pitch &amp; Tare (REL).</span></div>
-                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u3Pro">Spoken target guidance, unlimited history logs &amp; inspection PDF export.</span></div>
+                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u3Pro">Spoken target guidance, 100-entry History log &amp; inspection PDF export.</span></div>
               </div>
               <p class="usecase-tip" hidden data-i18n="home.gallery.u3Tip">Long-press the center dial to toggle between Angle (0&deg;&ndash;360&deg;) and Tilt, or tap once to lock the reading cleanly.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-3" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#core-modes" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-3" aria-labelledby="uc-3-inspect-lbl uc-3-title"><span id="uc-3-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-3-guide-lbl uc-3-title"><span id="uc-3-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 04: 2-Step Camera-Bump Calibration -->
-          <article class="usecase-card" style="view-transition-name: uc-4" data-uc-id="uc-4" data-features="calibration" data-tier="free" data-guide-href="guide/#calibration" data-photo="assets/img/use-cases/04-calibration-lumber-bump.webp" data-screen="assets/img/screens/07-calibration-wizard.webp">
+          <article class="usecase-card uc-card-4" data-uc-id="uc-4" data-features="calibration" data-tier="free" data-guide-href="guide/#calibration" data-photo="assets/img/use-cases/04-calibration-lumber-bump.webp" data-photo-class="uc-photo-4" data-screen="assets/img/screens/07-calibration-wizard.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/04-calibration-lumber-bump.webp" alt="Macro photo of a smartphone with a protruding rear camera module resting on raw oak lumber" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-4" src="assets/img/use-cases/04-calibration-lumber-bump.webp" srcset="assets/img/use-cases/04-calibration-lumber-bump-480w.webp 480w, assets/img/use-cases/04-calibration-lumber-bump-640w.webp 640w, assets/img/use-cases/04-calibration-lumber-bump.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto4" alt="Macro photo of an Android smartphone with a protruding rear camera bar resting on raw oak lumber" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u4Tag">2-Step Calibration</span>
               <span class="usecase-tier-badge tier-free" data-i18n="home.gallery.badgeFree">Regular &middot; Free</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: 2-Step Reversal Calibration Wizard">
-                <img class="usecase-app-screen" src="assets/img/screens/07-calibration-wizard.webp" alt="Actual DDS Level Android screen showing 2-step 180-degree reversal calibration wizard" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u4Ctx">Accuracy &amp; Setup</p>
-              <h3 data-i18n="home.gallery.u4Title">Canceling Thick Phone Camera Bumps on Any Surface</h3>
+              <h3 id="uc-4-title" data-i18n="home.gallery.u4Title">Canceling Thick Phone Camera Bumps on Any Surface</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-4">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/07-calibration-wizard.webp" data-i18n-alt="alts.ucScreen4" alt="Actual DDS Level Android screen showing 2-step 180-degree reversal calibration wizard" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u4Desc">
                 Protruding camera lenses introduce 1&deg;&ndash;2.5&deg; error on ordinary apps. Our 180&deg; reversal wizard mathematically cancels it without needing a known level surface.
@@ -821,42 +955,54 @@
               <div class="usecase-howto">
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
                 <ol class="usecase-steps">
-                  <li data-i18n="home.gallery.u4s1">Open Calibrate and place the phone flat on any sturdy table or board.</li>
-                  <li data-i18n="home.gallery.u4s2">Tap Measure Step 1 (1.0s), then rotate the phone 180&deg; on the same spot.</li>
-                  <li data-i18n="home.gallery.u4s3">Tap Measure Step 2—3D vector math (g1 + g2) locks true mechanical zero.</li>
+                  <li data-i18n="home.gallery.u4s1">Open &#9776; &rarr; 2-Step Calibration Wizard and place the phone flat on any sturdy table or board.</li>
+                  <li data-i18n="home.gallery.u4s2">Tap Record Step 1 (1.0s), then rotate the phone 180&deg; on the same spot.</li>
+                  <li data-i18n="home.gallery.u4s3">Tap Record Step 2 &amp; Calibrate to average both readings and lock true mechanical zero.</li>
                 </ol>
               </div>
               <div class="usecase-tier-compare">
                 <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u4Free">Full 2-step Flat + Portrait/Landscape Edge calibration &amp; factory reset included free.</span></div>
-                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u4Pro">100% free in Regular—we never paywall sensor accuracy.</span></div>
+                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u4Pro">100% free in Regular&mdash;we never paywall sensor accuracy.</span></div>
               </div>
               <p class="usecase-tip" hidden data-i18n="home.gallery.u4Tip">Re-run the 5-second calibration whenever you swap into a rugged phone case so edge and back-face offsets stay dead-zero.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-4" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#calibration" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-4" aria-labelledby="uc-4-inspect-lbl uc-4-title"><span id="uc-4-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#calibration" aria-labelledby="uc-4-guide-lbl uc-4-title"><span id="uc-4-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 05: AR Camera Inclinometer -->
-          <article class="usecase-card" style="view-transition-name: uc-5" data-uc-id="uc-5" data-features="optical angles" data-tier="free" data-guide-href="guide/#ar-camera" data-photo="assets/img/use-cases/05-ar-camera-roof-sight.webp" data-screen="assets/img/screens/04-camera-optical-tools.webp">
+          <article class="usecase-card uc-card-5" data-uc-id="uc-5" data-features="optical angles" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#ar-camera" data-photo="assets/img/use-cases/05-ar-camera-roof-sight.webp" data-photo-class="uc-photo-5" data-screen="assets/img/screens/04-camera-optical-tools.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/05-ar-camera-roof-sight.webp" alt="Builder sighting up toward a pitched house roof gable from a cedar deck using a smartphone" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-5" src="assets/img/use-cases/05-ar-camera-roof-sight.webp" srcset="assets/img/use-cases/05-ar-camera-roof-sight-480w.webp 480w, assets/img/use-cases/05-ar-camera-roof-sight-640w.webp 640w, assets/img/use-cases/05-ar-camera-roof-sight.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto5" alt="Contractor sighting up toward a pitched house roof gable from a cedar deck using an Android smartphone" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u5Tag">AR Camera Sight</span>
-              <span class="usecase-tier-badge tier-free" data-i18n="home.gallery.badgeFree">Regular &middot; Free</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: Camera and Optical Tools Launcher">
-                <img class="usecase-app-screen" src="assets/img/screens/04-camera-optical-tools.webp" alt="Actual DDS Level Android screen showing Camera and Optical Tools launcher with AR Camera, Optical Protractor, and Optical Tape" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
+              <span class="usecase-tier-badge tier-freemium" data-i18n="home.gallery.badgeFreemium">Free &middot; 3 Saves</span>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u5Ctx">Roofing, Decks &amp; Tile</p>
-              <h3 data-i18n="home.gallery.u5Title">Sighting Distant Roof Gables, Decks &amp; Tile Lines</h3>
+              <h3 id="uc-5-title" data-i18n="home.gallery.u5Title">Sighting Distant Roof Gables, Decks &amp; Tile Lines</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-5">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/04-camera-optical-tools.webp" data-i18n-alt="alts.ucScreen5" alt="Actual DDS Level Android screen showing Camera and Optical Tools launcher with AR Camera, Optical Protractor, and Optical Tape" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u5Desc">
-                Estimate a roof pitch from the ground or check distant wall plumb lines without climbing a ladder—then save a telemetry-stamped JPEG.
+                Estimate a roof pitch from the ground or check distant wall plumb lines without climbing a ladder&mdash;then save a telemetry-stamped JPEG.
               </p>
               <div class="usecase-howto">
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
@@ -867,33 +1013,45 @@
                 </ol>
               </div>
               <div class="usecase-tier-compare">
-                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u5Free">Full AR Inclinometer, 3 reticle overlays, torch, SIGHT freeze &amp; stamped JPEGs.</span></div>
-                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u5Pro">Unlocks 2-Line Photo Protractor &amp; Optical Tape directly inside this same launcher.</span></div>
+                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u5Free">Live AR Inclinometer, 3 sighting overlays, torch, SIGHT freeze + 3 free stamped saves.</span></div>
+                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u5Pro">Unlimited stamped proof JPEGs across AR Camera, Photo Protractor &amp; Optical Tape.</span></div>
               </div>
               <p class="usecase-tip" hidden data-i18n="home.gallery.u5Tip">Stand square to the gable end for the cleanest AR sight reading, and toggle the built-in work torch for dim attics or crawlspaces.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-5" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#ar-camera" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-5" aria-labelledby="uc-5-inspect-lbl uc-5-title"><span id="uc-5-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#ar-camera" aria-labelledby="uc-5-guide-lbl uc-5-title"><span id="uc-5-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 06: 2-Line Photo Protractor + 1/2 Miter -->
-          <article class="usecase-card" style="view-transition-name: uc-6" data-uc-id="uc-6" data-features="optical angles" data-tier="pro" data-guide-href="guide/#optical" data-photo="assets/img/use-cases/06-photo-protractor-crown.webp" data-screen="assets/img/screens/05-optical-protractor.webp">
+          <article class="usecase-card uc-card-6" data-uc-id="uc-6" data-features="optical angles" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#optical" data-photo="assets/img/use-cases/06-photo-protractor-crown.webp" data-photo-class="uc-photo-6" data-screen="assets/img/screens/05-optical-protractor.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/06-photo-protractor-crown.webp" alt="Trim carpenter fitting white crown molding into an irregular ceiling wall corner" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-6" src="assets/img/use-cases/06-photo-protractor-crown.webp" srcset="assets/img/use-cases/06-photo-protractor-crown-480w.webp 480w, assets/img/use-cases/06-photo-protractor-crown-640w.webp 640w, assets/img/use-cases/06-photo-protractor-crown.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto6" alt="Finish carpenter photographing a white ceiling crown molding corner with an Android phone" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u6Tag">2-Line Photo Protractor</span>
-              <span class="usecase-tier-badge tier-pro" data-i18n="home.gallery.badgePro">Pro &middot; $3.99</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: 2-Line Optical Photo Protractor">
-                <img class="usecase-app-screen" src="assets/img/screens/05-optical-protractor.webp" alt="Actual DDS Level Android screen showing 2-line optical protractor with 2.5x magnifier loupe and half-miter calculation" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
+              <span class="usecase-tier-badge tier-freemium" data-i18n="home.gallery.badgeFreemium">Free &middot; 3 Saves</span>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u6Ctx">Finish Carpentry &amp; Welding</p>
-              <h3 data-i18n="home.gallery.u6Title">Crown Molding, Baseboard Miters &amp; Out-of-Square Corners</h3>
+              <h3 id="uc-6-title" data-i18n="home.gallery.u6Title">Crown Molding, Baseboard Miters &amp; Out-of-Square Corners</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-6">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/05-optical-protractor.webp" data-i18n-alt="alts.ucScreen6" alt="Actual DDS Level Android screen showing 2-line optical protractor with 90.0 degree angle and 45.0 degree half-miter calculation" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u6Desc">
                 Old walls are rarely 90&deg;. Snap a photo of any corner, trace both walls with the 2.5&times; Magnifier Loupe, and read your exact miter saw setting instantly.
@@ -907,33 +1065,45 @@
                 </ol>
               </div>
               <div class="usecase-tier-compare">
-                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u6Free">Gravity 360&deg; Protractor &amp; Live AR Camera Sight included free.</span></div>
-                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro ($3.99):</strong> <span data-i18n="home.gallery.u6Pro">Unlocks 2-Line Photo Protractor, 2.5&times; Loupe, Reflex (&gt;180&deg;) &amp; &frac12; Miter helper.</span></div>
+                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u6Free">Full live/photo 2-Line Protractor, 2.5&times; Loupe, Reflex &amp; &frac12; Miter + 3 free stamped saves.</span></div>
+                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u6Pro">Unlimited stamped photo saves, re-measures from History &amp; A4 PDF job reports.</span></div>
               </div>
               <p class="usecase-tip" hidden data-i18n="home.gallery.u6Tip">Hold the camera parallel to the ceiling plane when photographing crown corners so lens perspective never skews your miter angle.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-6" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#optical" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-6" aria-labelledby="uc-6-inspect-lbl uc-6-title"><span id="uc-6-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#optical" aria-labelledby="uc-6-guide-lbl uc-6-title"><span id="uc-6-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 07: Reference-Scale Optical Tape Measure -->
-          <article class="usecase-card" style="view-transition-name: uc-7" data-uc-id="uc-7" data-features="optical" data-tier="pro" data-guide-href="guide/#optical" data-photo="assets/img/use-cases/07-optical-tape-cabinet.webp" data-screen="assets/img/screens/06-optical-tape-measure.webp">
+          <article class="usecase-card uc-card-7" data-uc-id="uc-7" data-features="optical" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#optical" data-photo="assets/img/use-cases/07-optical-tape-cabinet.webp" data-photo-class="uc-photo-7" data-screen="assets/img/screens/06-optical-tape-measure.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/07-optical-tape-cabinet.webp" alt="Bright kitchen renovation with oak upper cabinets, subway tile backsplash, and a blank metallic reference card taped on the wall" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-7" src="assets/img/use-cases/07-optical-tape-cabinet.webp" srcset="assets/img/use-cases/07-optical-tape-cabinet-480w.webp 480w, assets/img/use-cases/07-optical-tape-cabinet-640w.webp 640w, assets/img/use-cases/07-optical-tape-cabinet.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto7" alt="Bright kitchen renovation with oak upper cabinets, subway tile backsplash, and a blank slate-blue reference card taped on the wall" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u7Tag">Optical Tape Measure</span>
-              <span class="usecase-tier-badge tier-pro" data-i18n="home.gallery.badgePro">Pro &middot; $3.99</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: Optical Tape Measure">
-                <img class="usecase-app-screen" src="assets/img/screens/06-optical-tape-measure.webp" alt="Actual DDS Level Android screen showing reference-scale optical tape measure with yellow reference bar and green span" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
+              <span class="usecase-tier-badge tier-freemium" data-i18n="home.gallery.badgeFreemium">Free &middot; 3 Saves</span>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u7Ctx">Cabinetry &amp; Estimating</p>
-              <h3 data-i18n="home.gallery.u7Title">Measuring Openings, Cabinets &amp; Tile Spans Off a Photo</h3>
+              <h3 id="uc-7-title" data-i18n="home.gallery.u7Title">Measuring Openings, Cabinets &amp; Tile Spans Off a Photo</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-7">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/06-optical-tape-measure.webp" data-i18n-alt="alts.ucScreen7" alt="Actual DDS Level Android screen showing reference-scale optical tape measure with yellow reference bar and green span reading 5 3/16 inches" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u7Desc">
                 Left your tape measure in the truck or need dimensions off a site photo later? Scale any flat surface with a credit card, switch plate, or A4 sheet.
@@ -947,33 +1117,45 @@
                 </ol>
               </div>
               <div class="usecase-tier-compare">
-                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u7Free">Live AR Camera sighting &amp; gravity tools included free.</span></div>
-                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro ($3.99):</strong> <span data-i18n="home.gallery.u7Pro">Unlocks Reference-Scale Optical Tape, 6 built-in presets, custom scale &amp; stamped proof JPEGs.</span></div>
+                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u7Free">Full live/photo Optical Tape with 6 presets &amp; custom scale + 3 free stamped saves.</span></div>
+                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u7Pro">Unlimited stamped proof JPEGs, re-measures from History &amp; A4 PDF job reports.</span></div>
               </div>
-              <p class="usecase-tip" hidden data-i18n="home.gallery.u7Tip">Tap the Green pill badge to flip instantly between Fractional Inches (1/16&Prime;) and Metric (mm/cm/m) without re-dragging endpoints.</p>
+              <p class="usecase-tip" hidden data-i18n="home.gallery.u7Tip">Tap the Cyan unit pill (e.g. in (1/16&Prime;)) to flip instantly between Fractional Inches and Metric (mm/cm/m) without re-dragging endpoints.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-7" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#optical" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-7" aria-labelledby="uc-7-inspect-lbl uc-7-title"><span id="uc-7-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#optical" aria-labelledby="uc-7-guide-lbl uc-7-title"><span id="uc-7-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 08: 10-Language Hands-Free Voice & Auto-Hold -->
-          <article class="usecase-card" style="view-transition-name: uc-8" data-uc-id="uc-8" data-features="handsfree leveling" data-tier="pro" data-guide-href="guide/#voice-audio" data-photo="assets/img/use-cases/08-handsfree-ladder-voice.webp" data-screen="assets/img/screens/10-navigation-drawer.webp">
+          <article class="usecase-card uc-card-8" data-uc-id="uc-8" data-features="handsfree leveling" data-tier="pro" data-guide-href="guide/#voice-audio" data-photo="assets/img/use-cases/08-handsfree-ladder-voice.webp" data-photo-class="uc-photo-8" data-screen="assets/img/screens/10-navigation-drawer.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/08-handsfree-ladder-voice.webp" alt="Electrician standing on a stepladder aligning an overhead conduit and pendant canopy with both hands occupied" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-8" src="assets/img/use-cases/08-handsfree-ladder-voice.webp" srcset="assets/img/use-cases/08-handsfree-ladder-voice-480w.webp 480w, assets/img/use-cases/08-handsfree-ladder-voice-640w.webp 640w, assets/img/use-cases/08-handsfree-ladder-voice.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto8" alt="Electrician standing on a stepladder aligning overhead steel EMT conduit with both hands while an Android phone rests on the ceiling bracket" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u8Tag">10-Language Voice + Hold</span>
-              <span class="usecase-tier-badge tier-pro" data-i18n="home.gallery.badgePro">Pro &middot; $3.99</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: Instrument Menu with Voice and Auto-Hold">
-                <img class="usecase-app-screen" src="assets/img/screens/10-navigation-drawer.webp" alt="Actual DDS Level Android screen showing navigation drawer with Hands-Free Voice, Auto-Hold, and Optical Tools" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
+              <span class="usecase-tier-badge tier-pro" data-i18n="home.gallery.badgePro">Pro &middot; US$3.99</span>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u8Ctx">Ladders, RVs &amp; Tight Spaces</p>
-              <h3 data-i18n="home.gallery.u8Title">Eyes-Free Overhead, Attic &amp; Solo RV Leveling</h3>
+              <h3 id="uc-8-title" data-i18n="home.gallery.u8Title">Eyes-Free Overhead, Attic &amp; Solo RV Leveling</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-8">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/10-navigation-drawer.webp" data-i18n-alt="alts.ucScreen8" alt="Actual DDS Level Android screen showing navigation drawer with Hands-Free Voice, Auto-Hold, and Optical Tools" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u8Desc">
                 Can&rsquo;t see your screen on a ladder or under a sink? Hear settled readings spoken aloud in 10 languages, or short-press Volume Up/Down to speak on demand.
@@ -981,42 +1163,54 @@
               <div class="usecase-howto">
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
                 <ol class="usecase-steps">
-                  <li data-i18n="home.gallery.u8s1">Tap Audio FAB to cycle Muted &rarr; Sound &rarr; Voice (or long-press for Sound + Voice).</li>
+                  <li data-i18n="home.gallery.u8s1">Tap the Audio button to cycle Muted &rarr; Sound &rarr; Voice (or long-press for Sound + Voice).</li>
                   <li data-i18n="home.gallery.u8s2">Long-press Lock to arm Auto-Hold (latches after 0.8s / 1.2s / 1.8s steady dwell).</li>
                   <li data-i18n="home.gallery.u8s3">Listen to the automatic final-settle readout (~0.9s) or short-press Volume Up/Down anytime.</li>
                 </ol>
               </div>
               <div class="usecase-tier-compare">
                 <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u8Free">Proximity audio beep &amp; tactile vibration feedback included free.</span></div>
-                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro ($3.99):</strong> <span data-i18n="home.gallery.u8Pro">Unlocks 10-language TTS voice, Volume-key instant readout (zero mic), Auto-Hold &amp; 4 sonar tones.</span></div>
+                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u8Pro">Unlocks 10-language TTS voice, Volume-key instant readout (zero mic), Auto-Hold &amp; 4 sonar tones.</span></div>
               </div>
               <p class="usecase-tip" hidden data-i18n="home.gallery.u8Tip">Short-pressing Volume Up/Down triggers instant speech without changing media volume; hold Volume to adjust volume normally.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-8" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#voice-audio" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-8" aria-labelledby="uc-8-inspect-lbl uc-8-title"><span id="uc-8-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#voice-audio" aria-labelledby="uc-8-guide-lbl uc-8-title"><span id="uc-8-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 09: Measurement History & Multi-Page A4 PDF Reports -->
-          <article class="usecase-card" style="view-transition-name: uc-9" data-uc-id="uc-9" data-features="reports" data-tier="pro" data-guide-href="guide/#reports" data-photo="assets/img/use-cases/09-pdf-inspection-ramp.webp" data-screen="assets/img/screens/08-history-pdf-reports.webp">
+          <article class="usecase-card uc-card-9" data-uc-id="uc-9" data-features="reports" data-tier="pro" data-guide-href="guide/#reports" data-photo="assets/img/use-cases/09-pdf-inspection-ramp.webp" data-photo-class="uc-photo-9" data-screen="assets/img/screens/08-history-pdf-reports.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/09-pdf-inspection-ramp.webp" alt="Building inspector evaluating a newly poured concrete ADA ramp with stainless handrails" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-9" src="assets/img/use-cases/09-pdf-inspection-ramp.webp" srcset="assets/img/use-cases/09-pdf-inspection-ramp-480w.webp 480w, assets/img/use-cases/09-pdf-inspection-ramp-640w.webp 640w, assets/img/use-cases/09-pdf-inspection-ramp.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto9" alt="Building inspector checking a freshly poured concrete ADA ramp with stainless handrails using an Android phone" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u9Tag">A4 PDF Job Reports</span>
-              <span class="usecase-tier-badge tier-pro" data-i18n="home.gallery.badgePro">Pro &middot; $3.99</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: History and A4 PDF Reports">
-                <img class="usecase-app-screen" src="assets/img/screens/08-history-pdf-reports.webp" alt="Actual DDS Level Android screen showing Measurement History with PDF, CSV, and Text export" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
+              <span class="usecase-tier-badge tier-pro" data-i18n="home.gallery.badgePro">Pro &middot; US$3.99</span>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u9Ctx">Inspections &amp; Punch Lists</p>
-              <h3 data-i18n="home.gallery.u9Title">Client Sign-Offs, ADA Ramp Audits &amp; Job-Site PDFs</h3>
+              <h3 id="uc-9-title" data-i18n="home.gallery.u9Title">Client Sign-Offs, ADA Ramp Audits &amp; Job-Site PDFs</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-9">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/08-history-pdf-reports.webp" data-i18n-alt="alts.ucScreen9" alt="Actual DDS Level Android screen showing Measurement History with PDF, CSV, and Text export" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u9Desc">
-                Log every gravity slope, optical miter, and stamped photo into local History, then share a polished multi-page A4 PDF report right from the job site—100% offline.
+                Log every gravity slope, optical miter, and stamped photo into local History, then share a polished multi-page A4 PDF report right from the job site&mdash;100% offline.
               </p>
               <div class="usecase-howto">
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
@@ -1027,55 +1221,68 @@
                 </ol>
               </div>
               <div class="usecase-tier-compare">
-                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u9Free">Stores your last 5 local measurements for quick job-site reference.</span></div>
-                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro ($3.99):</strong> <span data-i18n="home.gallery.u9Pro">Unlocks 100-entry History, job notes, multi-page A4 PDF reports &amp; CSV/Text export.</span></div>
+                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u9Free">Stores your last 10 local measurements with plain-text sharing included free.</span></div>
+                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u9Pro">Unlocks 100-entry History, job notes, multi-page A4 PDF reports &amp; CSV export.</span></div>
               </div>
-              <p class="usecase-tip" hidden data-i18n="home.gallery.u9Tip">PDFs are built natively on-device with Android PdfDocument—zero cloud servers, zero watermarks, works deep inside concrete basements.</p>
+              <p class="usecase-tip" hidden data-i18n="home.gallery.u9Tip">PDFs are generated right on your phone&mdash;zero cloud servers, zero watermarks, even deep inside concrete basements.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-9" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#reports" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-9" aria-labelledby="uc-9-inspect-lbl uc-9-title"><span id="uc-9-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#reports" aria-labelledby="uc-9-guide-lbl uc-9-title"><span id="uc-9-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
 
           <!-- 10: 4 Built-in Outdoor & Colorblind-Safe Themes -->
-          <article class="usecase-card" style="view-transition-name: uc-10" data-uc-id="uc-10" data-features="calibration" data-tier="free" data-guide-href="guide/#settings" data-photo="assets/img/use-cases/10-outdoor-sunlight-deck.webp" data-screen="assets/img/screens/09-settings-themes.webp">
+          <article class="usecase-card uc-card-10" data-uc-id="uc-10" data-features="calibration" data-tier="free" data-guide-href="guide/#settings" data-photo="assets/img/use-cases/10-outdoor-sunlight-deck.webp" data-photo-class="uc-photo-10" data-screen="assets/img/screens/09-settings-themes.webp">
+            <div class="usecase-card-inner">
             <div class="usecase-media">
-              <img class="usecase-photo" src="assets/img/use-cases/10-outdoor-sunlight-deck.webp" alt="Carpenter framing a cedar pergola and steel beams in blazing midday outdoor sunlight" width="960" height="600" loading="lazy" decoding="async">
+              <img class="usecase-photo uc-photo-10" src="assets/img/use-cases/10-outdoor-sunlight-deck.webp" srcset="assets/img/use-cases/10-outdoor-sunlight-deck-480w.webp 480w, assets/img/use-cases/10-outdoor-sunlight-deck-640w.webp 640w, assets/img/use-cases/10-outdoor-sunlight-deck.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto10" alt="Deck builder checking a cedar pergola and railing with an Android phone in bright midday outdoor sunlight" width="960" height="600" loading="lazy" decoding="async">
               <div class="usecase-media-scrim" aria-hidden="true"></div>
               <span class="usecase-feature-badge" data-i18n="home.gallery.u10Tag">4 Field Themes</span>
               <span class="usecase-tier-badge tier-free" data-i18n="home.gallery.badgeFree">Regular &middot; Free</span>
-              <figure class="usecase-phone-pip" aria-label="Actual Android app screen: Settings and 4 Visual Themes">
-                <img class="usecase-app-screen" src="assets/img/screens/09-settings-themes.webp" alt="Actual DDS Level Android screen showing Settings with Workshop Dark, High-Contrast, Direct Sunlight Light, and Colorblind-Safe themes" width="240" height="533" loading="lazy" decoding="async">
-                <figcaption data-i18n="home.gallery.actualUi">Actual App</figcaption>
-              </figure>
             </div>
             <header class="usecase-header">
               <p class="usecase-context" data-i18n="home.gallery.u10Ctx">Outdoor &amp; Accessibility</p>
-              <h3 data-i18n="home.gallery.u10Title">Blazing Midday Sunlight &amp; Colorblind-Safe Readability</h3>
+              <h3 id="uc-10-title" data-i18n="home.gallery.u10Title">Blazing Midday Sunlight &amp; Colorblind-Safe Readability</h3>
             </header>
+            <figure class="usecase-device-stage">
+              <figcaption class="usecase-device-caption">
+                <span class="usecase-device-label"><span class="usecase-stage-dot" aria-hidden="true"></span><span data-i18n="home.gallery.actualUi">Actual App</span></span>
+                <span class="usecase-caption-zoom" aria-hidden="true"><svg class="usecase-zoom-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+              </figcaption>
+              <button type="button" class="usecase-phone-trigger" data-inspect-uc="uc-10">
+                <span class="usecase-phone-bezel">
+                  <span class="usecase-phone-speaker" aria-hidden="true"></span>
+                  <span class="usecase-phone-viewport">
+                    <img class="usecase-app-screen" src="assets/img/screens/09-settings-themes.webp" data-i18n-alt="alts.ucScreen10" alt="Actual DDS Level Android screen showing Settings with Workshop Dark, High-Contrast, Direct Sunlight Light, and Colorblind-Safe themes" width="540" height="1200" loading="lazy" decoding="async">
+                  </span>
+                </span>
+              </button>
+            </figure>
             <div class="usecase-body">
               <p class="usecase-summary" data-i18n="home.gallery.u10Desc">
-                Glare shouldn&rsquo;t wash out your level. Switch in one tap to WCAG AA/AAA Direct Sunlight Light, High-Contrast Outdoor, or Okabe-Ito Colorblind-Safe palettes.
+                Glare shouldn&rsquo;t wash out your level. Switch in one tap to Direct Sunlight Light, High-Contrast Outdoor, or Colorblind-Safe palettes.
               </p>
               <div class="usecase-howto">
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
                 <ol class="usecase-steps">
-                  <li data-i18n="home.gallery.u10s1">Open Settings from the top bar or drawer on any job site.</li>
-                  <li data-i18n="home.gallery.u10s2">Pick Direct Sunlight Light for bright roofs or Colorblind-Safe (Okabe-Ito) for blue/amber contrast.</li>
+                  <li data-i18n="home.gallery.u10s1">Open &#9776; &rarr; App Settings from the navigation drawer on any job site.</li>
+                  <li data-i18n="home.gallery.u10s2">Pick Direct Sunlight Light for bright roofs or Colorblind-Safe for high-contrast blue, amber, yellow &amp; magenta cues.</li>
                   <li data-i18n="home.gallery.u10s3">Optionally lock Portrait or Landscape orientation so the screen never flips mid-cut.</li>
                 </ol>
               </div>
               <div class="usecase-tier-compare">
-                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u10Free">All 4 display themes, orientation locks &amp; Keep-Screen-On included free forever.</span></div>
-                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u10Pro">100% free in Regular—accessibility &amp; visibility are never paywalled.</span></div>
+                <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span data-i18n="home.gallery.u10Free">Workshop Dark &amp; Colorblind-Safe themes plus orientation locks included free.</span></div>
+                <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span data-i18n="home.gallery.u10Pro">Direct Sunlight Light &amp; High-Contrast Outdoor themes for harsh midday glare.</span></div>
               </div>
               <p class="usecase-tip" hidden data-i18n="home.gallery.u10Tip">Even in Direct Sunlight Light mode, camera &amp; optical overlays stay dark-backed automatically so numbers stay sharp against bright sky.</p>
             </div>
             <footer class="usecase-footer">
-              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-10" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</button>
-              <a class="usecase-guide-link" href="guide/#settings" data-i18n="home.gallery.manualLink">Manual &rarr;</a>
+              <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-10" aria-labelledby="uc-10-inspect-lbl uc-10-title"><span id="uc-10-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
+              <a class="usecase-guide-link" href="guide/#settings" aria-labelledby="uc-10-guide-lbl uc-10-title"><span id="uc-10-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
             </footer>
+            </div>
           </article>
         </div>
 
@@ -1087,7 +1294,7 @@
     </section>
 
     <!-- ==================== 4 BUILT-IN THEMES ==================== -->
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="pill" data-i18n="home.themes.eyebrow">Job-Site Visibility &amp; Accessibility</span>
@@ -1100,46 +1307,49 @@
         <div class="themes-grid">
           <article class="theme-card reveal">
             <div class="theme-swatch-bar" aria-hidden="true">
-              <span style="background: #141414;"></span>
-              <span style="background: #ff5722;"></span>
-              <span style="background: #ffd600;"></span>
-              <span style="background: #00e676;"></span>
+              <span class="swatch-dark-bg"></span>
+              <span class="swatch-brand-orange"></span>
+              <span class="swatch-brand-yellow"></span>
+              <span class="swatch-brand-green"></span>
+              <span class="swatch-brand-cyan"></span>
             </div>
             <div class="theme-card-body">
               <div class="theme-card-head">
                 <h3 data-i18n="home.themes.t1Title">Workshop Dark</h3>
                 <span class="pill pill-safe" data-i18n="common.free">Free</span>
               </div>
-              <p data-i18n="home.themes.t1Desc">Low-glare dark charcoal glass with Safety Orange Roll/Angle, Vivid Yellow Pitch/Tilt, and Spring Green level confirmation.</p>
+              <p data-i18n="home.themes.t1Desc">Low-glare charcoal glass with Safety Orange Roll/Angle, Vivid Yellow Pitch/Tilt, Spring Green level lock, and Target Cyan markers.</p>
             </div>
           </article>
 
           <article class="theme-card reveal">
             <div class="theme-swatch-bar" aria-hidden="true">
-              <span style="background: #11161d;"></span>
-              <span style="background: #e69f00;"></span>
-              <span style="background: #f0e442;"></span>
-              <span style="background: #56b4e9;"></span>
+              <span class="swatch-cb-bg"></span>
+              <span class="swatch-cb-accent"></span>
+              <span class="swatch-cb-warning"></span>
+              <span class="swatch-cb-safe"></span>
+              <span class="swatch-cb-target"></span>
             </div>
             <div class="theme-card-body">
               <div class="theme-card-head">
                 <h3 data-i18n="home.themes.t2Title">Colorblind-Safe</h3>
                 <span class="pill pill-safe" data-i18n="common.free">Free</span>
               </div>
-              <p data-i18n="home.themes.t2Desc">Universal Okabe-Ito palette replacing red/green cues with high-contrast Sky Blue, Amber-Orange, and Magenta-Rose.</p>
+              <p data-i18n="home.themes.t2Desc">Universal Okabe-Ito palette replacing red/green cues with high-contrast Sky Blue, Amber-Orange, Yellow, and Magenta-Rose.</p>
             </div>
           </article>
 
           <article class="theme-card reveal">
             <div class="theme-swatch-bar" aria-hidden="true">
-              <span style="background: #f4f6f9;"></span>
-              <span style="background: #bf360c;"></span>
-              <span style="background: #7d4800;"></span>
-              <span style="background: #00793b;"></span>
+              <span class="swatch-light-bg"></span>
+              <span class="swatch-light-accent"></span>
+              <span class="swatch-light-warning"></span>
+              <span class="swatch-light-safe"></span>
+              <span class="swatch-light-target"></span>
             </div>
             <div class="theme-card-body">
               <div class="theme-card-head">
-                <h3 data-i18n="home.themes.t3Title">Direct Sunlight</h3>
+                <h3 data-i18n="home.themes.t3Title">Direct Sunlight Light</h3>
                 <span class="pill pill-accent" data-i18n="common.pro">Pro</span>
               </div>
               <p data-i18n="home.themes.t3Desc">High-luminance matte light surface with WCAG AA deep orange, deep amber, and emerald accents for harsh midday sun.</p>
@@ -1148,14 +1358,15 @@
 
           <article class="theme-card reveal">
             <div class="theme-swatch-bar" aria-hidden="true">
-              <span style="background: #000000;"></span>
-              <span style="background: #ffd600;"></span>
-              <span style="background: #00f0ff;"></span>
-              <span style="background: #00ff7f;"></span>
+              <span class="swatch-hc-bg"></span>
+              <span class="swatch-hc-fg"></span>
+              <span class="swatch-hc-accent"></span>
+              <span class="swatch-hc-target"></span>
+              <span class="swatch-hc-safe"></span>
             </div>
             <div class="theme-card-body">
               <div class="theme-card-head">
-                <h3 data-i18n="home.themes.t4Title">High-Contrast</h3>
+                <h3 data-i18n="home.themes.t4Title">High-Contrast Outdoor</h3>
                 <span class="pill pill-accent" data-i18n="common.pro">Pro</span>
               </div>
               <p data-i18n="home.themes.t4Desc">Pure OLED pitch-black background with bold white borders, Safety Yellow primary arcs, Cyan pitch, and Neon Green lock.</p>
@@ -1166,10 +1377,10 @@
     </section>
 
     <!-- ==================== BUILT FOR EVERY TRADE ==================== -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
         <div class="section-head">
-          <span class="pill" data-i18n="home.trades.eyebrow">Field-Tested Use Cases</span>
+          <span class="pill" data-i18n="home.trades.eyebrow">Workflows by Trade</span>
           <h2 class="section-title" data-i18n="home.trades.title">Built for tradespeople, inspectors, RV owners &amp; serious DIYers.</h2>
         </div>
 
@@ -1195,7 +1406,7 @@
     </section>
 
     <!-- ==================== HONEST PRICING & COMPARISON ==================== -->
-    <section class="section" id="pricing">
+    <section class="section section-alt" id="pricing">
       <div class="container">
         <div class="section-head centered">
           <span class="pill pill-safe" data-i18n="home.pricing.eyebrow">No Subscriptions &middot; Zero Ads</span>
@@ -1209,33 +1420,37 @@
           <article class="price-card reveal">
             <div>
               <span class="pill pill-safe" data-i18n="home.pricing.freeBadge">Free Forever</span>
-              <h3 style="margin-top: 0.75rem; font-size: 1.45rem;" data-i18n="home.pricing.freeTitle">Precision Core</h3>
+              <h3 class="price-card-title" data-i18n="home.pricing.freeTitle">Precision Core</h3>
             </div>
             <div class="price-amount">
-              <span class="price-figure">$0</span>
+              <span class="price-figure" data-i18n="home.pricing.freePrice">US$0</span>
               <span class="price-cadence" data-i18n="home.pricing.freeCadence">Zero ads &middot; No account required</span>
             </div>
-            <p style="color: var(--text-secondary);" data-i18n="home.pricing.freeDesc">Everything you need for daily leveling, calibration, and trying out optical photo measurement on the job.</p>
+            <p class="text-secondary-copy" data-i18n="home.pricing.freeDesc">Everything you need for daily leveling, calibration, and trying out optical photo measurement on the job.</p>
             <ul class="spec-list">
               <li data-i18n="home.pricing.fb1">2D Bull&rsquo;s-Eye, Dual Tubular Vials &amp; 360&deg; Protractor Dial</li>
               <li data-i18n-html="home.pricing.fb2">All 4 Trade Units (<code>&deg;</code>, <code>%</code>, <code>Rise:12</code>, <code>mm/m</code>) &amp; Tare (<code>REL</code>)</li>
               <li data-i18n="home.pricing.fb3">1-Tap &amp; 2-Step 180&deg; Reversal Calibration Wizard</li>
               <li data-i18n-html="home.pricing.fb4">Live AR Camera, 2-Line Optical Protractor &amp; Tape + <strong>3 free stamped photo saves</strong></li>
-              <li data-i18n="home.pricing.fb5">Workshop Dark + Colorblind-Safe (Okabe-Ito) themes &amp; Classic Sonar</li>
+              <li data-i18n="home.pricing.fb5">Workshop Dark + Colorblind-Safe themes &amp; Classic Sonar</li>
               <li data-i18n="home.pricing.fb6">Last 10 History entries + plain-text sharing</li>
             </ul>
+            <div class="price-card-cta">
+              <button type="button" class="btn btn-secondary" data-open-dialog="play-dialog" data-i18n="home.pricing.freeCta">Join Free Early Access</button>
+              <span class="price-card-subnote" data-i18n="home.pricing.pendingNote">Android 12+ &middot; Google Play listing pending</span>
+            </div>
           </article>
 
           <article class="price-card featured reveal">
             <div>
               <span class="pill pill-accent" data-i18n="home.pricing.proBadge">One-Time Purchase &middot; Own Forever</span>
-              <h3 style="margin-top: 0.75rem; font-size: 1.45rem;" data-i18n="home.pricing.proTitle">Pro Job-Site Toolkit</h3>
+              <h3 class="price-card-title" data-i18n="home.pricing.proTitle">Pro Job-Site Toolkit</h3>
             </div>
             <div class="price-amount">
-              <span class="price-figure">$3.99</span>
+              <span class="price-figure" data-i18n="home.pricing.proPrice">US$3.99</span>
               <span class="price-cadence" data-i18n="home.pricing.proCadence">One-time via Google Play &middot; No subscription</span>
             </div>
-            <p style="color: var(--text-secondary);" data-i18n="home.pricing.proDesc">Unlocks unlimited professional documentation, 10-language hands-free voice/Auto-Hold automation, and direct-sunlight themes across all your Android devices.</p>
+            <p class="text-secondary-copy" data-i18n="home.pricing.proDesc">Unlocks unlimited professional documentation, 10-language hands-free voice/Auto-Hold automation, and direct-sunlight themes across all your Android devices.</p>
             <ul class="spec-list">
               <li data-i18n-html="home.pricing.pb1"><strong>Unlimited Multi-Page A4 PDF Job-Site Reports</strong> &amp; CSV exports</li>
               <li data-i18n-html="home.pricing.pb2"><strong>Unlimited</strong> AR Camera, 2-Line Optical &amp; Optical Tape stamped photo saves</li>
@@ -1244,74 +1459,135 @@
               <li data-i18n="home.pricing.pb5">Direct Sunlight Light &amp; High-Contrast Outdoor themes + 4 sonar profiles</li>
               <li data-i18n-html="home.pricing.pb6">Full <strong>100-entry</strong> Measurement History with instant offline license caching</li>
             </ul>
+            <div class="price-card-cta">
+              <button type="button" class="btn btn-primary" data-open-dialog="play-dialog" data-i18n="home.pricing.proCta">Get Early Access &mdash; Pro Toolkit</button>
+              <span class="price-card-subnote" data-i18n="home.pricing.proSubnote">Optional in-app unlock once published &middot; No subscription</span>
+            </div>
           </article>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="tier-table-caption" class="table-wrapper">
-          <table class="comparison-table" id="tier-comparison-table">
+          <table class="comparison-table" id="tier-comparison-table" role="table">
             <caption id="tier-table-caption" data-i18n="home.table.caption">Complete Free vs. Pro Job-Site Toolkit Feature Matrix</caption>
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="home.table.col1">Capability</th>
-                <th scope="col" data-i18n="home.table.col2">Free Forever (Zero Ads)</th>
-                <th scope="col" data-i18n="home.table.col3">Pro Toolkit ($3.99 One-Time)</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader" data-i18n="home.table.col1">Capability</th>
+                <th scope="col" role="columnheader" data-i18n="home.table.col2">Free Forever (Zero Ads)</th>
+                <th scope="col" role="columnheader" data-i18n="home.table.col3">Pro Toolkit (US$3.99 One-Time)</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <th scope="row" data-i18n="home.table.r1">2D Bull&rsquo;s-Eye &amp; Dual Tubular Vials</th>
-                <td class="cell-yes" data-i18n="home.table.full">Full</td>
-                <td class="cell-yes" data-i18n="home.table.full">Full</td>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r1">2D Bull&rsquo;s-Eye &amp; Dual Tubular Vials</th>
+                <td role="cell" class="cell-yes" data-i18n="home.table.full">Full</td>
+                <td role="cell" class="cell-yes" data-i18n="home.table.full">Full</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r2">360&deg; Protractor, Hub Lock &amp; Target Snap (0&deg;&ndash;360&deg;)</th>
-                <td class="cell-yes" data-i18n="home.table.full">Full</td>
-                <td class="cell-yes" data-i18n="home.table.full">Full</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r2">360&deg; Protractor, Hub Lock &amp; Target Snap (0&deg;&ndash;360&deg;)</th>
+                <td role="cell" class="cell-yes" data-i18n="home.table.full">Full</td>
+                <td role="cell" class="cell-yes" data-i18n="home.table.full">Full</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r3">4 Trade Units (&deg;, %, Rise:12, mm/m) &amp; Tare (REL)</th>
-                <td class="cell-yes" data-i18n="home.table.full">Full</td>
-                <td class="cell-yes" data-i18n="home.table.full">Full</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r3">4 Trade Units (&deg;, %, Rise:12, mm/m) &amp; Tare (REL)</th>
+                <td role="cell" class="cell-yes" data-i18n="home.table.full">Full</td>
+                <td role="cell" class="cell-yes" data-i18n="home.table.full">Full</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r4">1-Tap &amp; 2-Step 180&deg; Reversal Calibration Wizard</th>
-                <td class="cell-yes" data-i18n="home.table.r4f">Full (fixes camera bumps free)</td>
-                <td class="cell-yes" data-i18n="home.table.full">Full</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r4">1-Tap &amp; 2-Step 180&deg; Reversal Calibration Wizard</th>
+                <td role="cell" class="cell-yes" data-i18n="home.table.r4f">Full (fixes camera bumps free)</td>
+                <td role="cell" class="cell-yes" data-i18n="home.table.full">Full</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r5">AR Camera Inclinometer &amp; Sighting Guides</th>
-                <td data-i18n="home.table.r5f">Live View + 3 free stamped saves</td>
-                <td class="cell-pro" data-i18n="home.table.r5p">Unlimited stamped photos</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r5">AR Camera Inclinometer &amp; Sighting Guides</th>
+                <td role="cell" data-i18n="home.table.r5f">Live View + 3 free stamped saves</td>
+                <td role="cell" class="cell-pro" data-i18n="home.table.r5p">Unlimited stamped photos</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r6">2-Line Optical Protractor &amp; Optical Tape + 2.5&times; Loupe</th>
-                <td data-i18n="home.table.r6f">Full live/photo measure + 3 free saves</td>
-                <td class="cell-pro" data-i18n="home.table.r6p">Unlimited saves &amp; re-measures</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r6">2-Line Optical Protractor &amp; Optical Tape + 2.5&times; Loupe</th>
+                <td role="cell" data-i18n="home.table.r6f">Full live/photo measure + 3 free saves</td>
+                <td role="cell" class="cell-pro" data-i18n="home.table.r6p">Unlimited saves &amp; re-measures</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r7">Auto-Hold (Motion-Sensitive Freeze)</th>
-                <td class="cell-muted" data-i18n="home.table.proOnly">Pro Toolkit</td>
-                <td class="cell-pro" data-i18n="home.table.r7p">All dwell &amp; release modes</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r7">Auto-Hold (Motion-Sensitive Freeze)</th>
+                <td role="cell" class="cell-muted" data-i18n="home.table.proOnly">Pro Toolkit</td>
+                <td role="cell" class="cell-pro" data-i18n="home.table.r7p">All dwell &amp; release modes</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r8">Spoken Angle Readouts (10-Language Voice TTS)</th>
-                <td class="cell-muted" data-i18n="home.table.proOnly">Pro Toolkit</td>
-                <td class="cell-pro" data-i18n="home.table.r8p">Unlimited (2s/3s/5s, final-settle, Volume key)</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r8">Spoken Angle Readouts (10-Language Voice TTS)</th>
+                <td role="cell" class="cell-muted" data-i18n="home.table.proOnly">Pro Toolkit</td>
+                <td role="cell" class="cell-pro" data-i18n="home.table.r8p">Unlimited (2s/3s/5s, final-settle, Volume key)</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r9">Display Themes</th>
-                <td data-i18n="home.table.r9f">Workshop Dark + Colorblind-Safe</td>
-                <td class="cell-pro" data-i18n="home.table.r9p">+ Direct Sunlight &amp; High-Contrast</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r9">Display Themes</th>
+                <td role="cell" data-i18n="home.table.r9f">Workshop Dark + Colorblind-Safe</td>
+                <td role="cell" class="cell-pro" data-i18n="home.table.r9p">+ Direct Sunlight Light &amp; High-Contrast Outdoor</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r10">Acoustic Proximity Profiles</th>
-                <td data-i18n="home.table.r10f">Classic Sonar + Haptics</td>
-                <td class="cell-pro" data-i18n="home.table.r10p">All 4 profiles + Dynamic Pitch</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r10">Acoustic Proximity Profiles</th>
+                <td role="cell" data-i18n="home.table.r10f">Classic Sonar + Haptics</td>
+                <td role="cell" class="cell-pro" data-i18n="home.table.r10p">All 4 profiles + Dynamic Pitch</td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="home.table.r11">Measurement History &amp; Exports</th>
-                <td data-i18n="home.table.r11f">Last 10 entries + Text share</td>
-                <td class="cell-pro" data-i18n="home.table.r11p">100 entries + A4 PDF Reports + CSV</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.table.r11">Measurement History &amp; Exports</th>
+                <td role="cell" data-i18n="home.table.r11f">Last 10 entries + Text share</td>
+                <td role="cell" class="cell-pro" data-i18n="home.table.r11p">100 entries + A4 PDF Reports + CSV</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="competitor-table-caption" class="table-wrapper competitor-table-wrap">
+          <table class="comparison-table" id="competitor-table" role="table">
+            <caption id="competitor-table-caption" data-i18n="home.compare.caption">How DDS Level Compares</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader" data-i18n="home.compare.col1">Capability</th>
+                <th scope="col" role="columnheader" data-i18n="home.compare.col2">DDS Level</th>
+                <th scope="col" role="columnheader" data-i18n="home.compare.col3">Built-In Phone Level</th>
+                <th scope="col" role="columnheader" data-i18n="home.compare.col4">Typical Ad-Supported App</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.compare.r1">2-Step Camera-Bump Calibration</th>
+                <td role="cell" class="cell-yes" data-i18n="home.compare.r1a">Included free (any flat surface)</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.none">Not included</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.r1c">Rare / basic zero only</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.compare.r2">Photo Angle Protractor &amp; 2.5&times; Loupe</th>
+                <td role="cell" class="cell-yes" data-i18n="home.compare.r2a">Built-in + &frac12; Miter readout</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.none">Not included</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.none">Not included</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.compare.r3">Reference-Scale Optical Tape</th>
+                <td role="cell" class="cell-yes" data-i18n="home.compare.r3a">1/16&Prime; fractions &amp; metric</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.none">Not included</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.r3c">Separate app / paywalled</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.compare.r4">10-Language Offline Voice &amp; Auto-Hold</th>
+                <td role="cell" class="cell-pro" data-i18n="home.compare.r4a">Pro one-time (zero mic)</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.none">Not included</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.none">Not included</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.compare.r5">Multi-Page A4 PDF Job Reports</th>
+                <td role="cell" class="cell-pro" data-i18n="home.compare.r5a">Pro one-time (100% offline)</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.none">Not included</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.r5c">Watermarked or absent</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.compare.r6">Ads, Trackers &amp; Location Requests</th>
+                <td role="cell" class="cell-yes" data-i18n="home.compare.r6a">Zero ads &middot; zero trackers</td>
+                <td role="cell" class="cell-yes" data-i18n="home.compare.r6b">None</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.r6c">Banner/full-screen ads &amp; SDKs</td>
+              </tr>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="home.compare.r7">Pricing Model</th>
+                <td role="cell" class="cell-yes" data-i18n="home.compare.r7a">Free core / US$3.99 once</td>
+                <td role="cell" class="cell-yes" data-i18n="home.compare.r7b">Pre-installed</td>
+                <td role="cell" class="cell-muted" data-i18n="home.compare.r7c">Weekly/yearly subscriptions</td>
               </tr>
             </tbody>
           </table>
@@ -1320,7 +1596,7 @@
     </section>
 
     <!-- ==================== PRIVACY & PERMISSIONS AUDIT ==================== -->
-    <section class="section section-alt" id="privacy">
+    <section class="section" id="privacy">
       <div class="container privacy-grid">
         <div class="hero-copy">
           <span class="pill pill-safe" data-i18n="home.privacy.eyebrow">Verifiable Privacy-First Architecture</span>
@@ -1328,6 +1604,20 @@
           <p class="section-desc" data-i18n-html="home.privacy.desc">
             Most free bubble levels demand GPS location, full storage access, and advertising IDs just to show you a vial. Inspect our actual Android manifest: only <code>VIBRATE</code> and optional <code>CAMERA</code> are declared, and gallery imports use Android&rsquo;s zero-permission Photo Picker.
           </p>
+          <div class="data-safety-grid">
+            <div class="data-safety-item">
+              <strong data-i18n="home.privacy.ds1Title">No Data Shared</strong>
+              <span data-i18n="home.privacy.ds1Desc">Zero third-party ad or analytics SDKs</span>
+            </div>
+            <div class="data-safety-item">
+              <strong data-i18n="home.privacy.ds2Title">No Data Collected</strong>
+              <span data-i18n="home.privacy.ds2Desc">No accounts, GPS, or mic recording</span>
+            </div>
+            <div class="data-safety-item">
+              <strong data-i18n="home.privacy.ds3Title">Private On-Device</strong>
+              <span data-i18n="home.privacy.ds3Desc">Files shared only when you export</span>
+            </div>
+          </div>
           <div class="hero-actions">
             <a class="btn btn-secondary" href="privacy/" data-i18n="home.privacy.cta1">Read Full Privacy Policy</a>
             <a class="btn btn-ghost" href="support/" data-i18n="home.privacy.cta2">Accuracy &amp; Support Info</a>
@@ -1337,32 +1627,33 @@
         <div class="manifest-card">
           <div class="manifest-head">
             <span>AndroidManifest.xml</span>
-            <span style="color: #00e676;">com.ddssolutions.ddslevel</span>
+            <span class="tv-tone-safe">com.ddssolutions.ddslevel</span>
           </div>
-          <pre role="region" aria-label="AndroidManifest.xml minimal permissions excerpt" tabindex="0"><code><span class="tok-cmt">&lt;!-- Only 2 permissions declared. Zero INTERNET or LOCATION. --&gt;</span>
+          <pre role="region" aria-label="AndroidManifest.xml minimal permissions excerpt" data-i18n-aria="a11y.manifestCode" tabindex="0"><code><span class="tok-cmt" data-i18n="home.privacy.xmlCmt1">&lt;!-- 2 hardware permissions; zero INTERNET or LOCATION. --&gt;</span>
 <span class="tok-tag">&lt;uses-permission</span> <span class="tok-attr">android:name</span>=<span class="tok-val">"android.permission.VIBRATE"</span> <span class="tok-tag">/&gt;</span>
 <span class="tok-tag">&lt;uses-permission</span> <span class="tok-attr">android:name</span>=<span class="tok-val">"android.permission.CAMERA"</span> <span class="tok-tag">/&gt;</span>
 
-<span class="tok-cmt">&lt;!-- Camera is completely optional for core leveling --&gt;</span>
+<span class="tok-cmt" data-i18n="home.privacy.xmlCmt2">&lt;!-- Camera is completely optional for core leveling --&gt;</span>
 <span class="tok-tag">&lt;uses-feature</span>
     <span class="tok-attr">android:name</span>=<span class="tok-val">"android.hardware.camera"</span>
     <span class="tok-attr">android:required</span>=<span class="tok-val">"false"</span> <span class="tok-tag">/&gt;</span>
 
-<span class="tok-cmt">&lt;!-- Private local storage only; cloud backup disabled --&gt;</span>
+<span class="tok-cmt" data-i18n="home.privacy.xmlCmt3">&lt;!-- Private local storage only; cloud backup disabled --&gt;</span>
 <span class="tok-tag">&lt;application</span> <span class="tok-attr">android:allowBackup</span>=<span class="tok-val">"false"</span> ... <span class="tok-tag">&gt;</span></code></pre>
+          <p class="manifest-footnote" data-i18n-html="home.privacy.billingNote">Build note: the official Google Play Billing library merges <code>com.android.vending.BILLING</code> solely for the optional Pro unlock. No ad SDKs or <code>AD_ID</code> tracking are included.</p>
         </div>
       </div>
     </section>
 
     <!-- ==================== FAQ ACCORDION ==================== -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container">
         <div class="section-head centered">
           <span class="pill" data-i18n="home.faq.eyebrow">Common Questions</span>
           <h2 class="section-title" data-i18n="home.faq.title">Frequently Asked Questions</h2>
         </div>
 
-        <section class="accordion" aria-label="Frequently asked questions">
+        <div class="accordion">
           <details open>
             <summary data-i18n="home.faq.q1">How does 2-Step 180&deg; Reversal Calibration fix uneven phone camera bumps?</summary>
             <div class="accordion-body">
@@ -1394,7 +1685,7 @@
             <summary data-i18n="home.faq.q4">Are there any subscriptions, trials that auto-renew, or banner ads?</summary>
             <div class="accordion-body">
               <p data-i18n-html="home.faq.a4">
-                Never. DDS Level: Angle &amp; Tape is 100% ad-free in both the Free and Pro tiers, with no subscriptions and no auto-renewing trials. You get 3 free stamped photo saves to test optical and AR documentation on the job, and if you want unlimited saves, PDF reports, 10-language hands-free voice, and Auto-Hold, it is a single one-time <strong>$3.99</strong> unlock via Google Play.
+                Never. DDS Level: Angle &amp; Tape is 100% ad-free in both the Free and Pro tiers, with no subscriptions and no auto-renewing trials. You get 3 free starter stamped photo saves to try optical and AR documentation, and if you want unlimited saves, PDF reports, 10-language hands-free voice, and Auto-Hold, it is a single one-time <strong>US$3.99</strong> unlock via Google Play.
               </p>
             </div>
           </details>
@@ -1407,7 +1698,16 @@
               </p>
             </div>
           </details>
-        </section>
+
+          <details>
+            <summary data-i18n="home.faq.q6">How do refunds, multi-device restores, and uninstall backups work?</summary>
+            <div class="accordion-body">
+              <p data-i18n-html="home.faq.a6">
+                The one-time Pro unlock is tied to your Google Play account, follows Google Play&rsquo;s standard refund policy, and restores free on reinstall or other Android devices signed into the same account (with Google Play Family Library eligibility configurable at release). Because cloud auto-backup is disabled (<code>allowBackup="false"</code>) for strict local privacy, uninstalling the app or wiping your phone deletes unexported History entries and photos&mdash;export important PDFs or CSVs first.
+              </p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -1418,12 +1718,12 @@
           <div>
             <h2 data-i18n="home.cta.title">Ready for a level that respects your craft?</h2>
             <p data-i18n="home.cta.desc">
-              Install DDS Level: Angle &amp; Tape free on Android&mdash;zero ads, zero tracking, instant startup, and built for real job-site work.
+              Follow Android closed-testing updates for DDS Level: Angle &amp; Tape&mdash;free core, zero ads, zero tracking, instant startup, built for real job-site work.
             </p>
           </div>
           <div class="cta-banner-actions">
-            <button type="button" class="btn btn-primary" data-open-dialog="play-dialog" data-i18n="home.hero.ctaPrimary">Get on Google Play</button>
-            <a class="btn btn-secondary" href="guide/" style="background: rgba(255,255,255,0.08); color: #ffffff; border-color: rgba(255,255,255,0.25);" data-i18n="home.cta.secondary">Explore User Guide</a>
+            <button type="button" class="btn btn-primary" data-open-dialog="play-dialog" data-i18n="home.hero.ctaPrimary">Get Early Access</button>
+            <a class="btn btn-secondary btn-cta-ghost" href="guide/" data-i18n="home.cta.secondary">Explore User Guide</a>
           </div>
         </div>
       </div>
@@ -1435,13 +1735,13 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="site-logo" href="./">
-            <img src="assets/img/app-icon.webp" alt="" width="30" height="30" loading="lazy">
+            <img src="assets/img/app-icon-sm.webp" alt="" width="30" height="30" loading="lazy" decoding="async">
             <span>DDS Level<span class="site-logo-accent">: Angle &amp; Tape</span></span>
           </a>
           <p data-i18n="footer.about">
             Precision spirit level, 360&deg; protractor, 2-line photo protractor, optical tape measure &amp; PDF job-site reporting for Android. Built by DDS Solutions.
           </p>
-          <p style="font-size: 0.82rem;" data-i18n="footer.disclaimer">
+          <p class="footer-disclaimer" data-i18n="footer.disclaimer">
             Field-reference instrument only; not a certified surveying or legal-for-trade device. Always verify critical structural measurements with calibrated physical instruments.
           </p>
         </div>
@@ -1449,10 +1749,10 @@
         <div class="footer-col">
           <h2 data-i18n="footer.colProduct">Product</h2>
           <ul class="footer-links">
-            <li><a href="#features" data-i18n="nav.features">Core Features</a></li>
-            <li><a href="#use-cases" data-i18n="nav.useCases">Use Cases</a></li>
-            <li><a href="#optical-lab" data-i18n="nav.optical">Optical &amp; Tape Lab</a></li>
-            <li><a href="#pricing" data-i18n="nav.pricing">Free vs. Pro Pricing</a></li>
+            <li><a href="#features" data-i18n="footer.linkFeatures">Core Features</a></li>
+            <li><a href="#optical-lab" data-i18n="footer.linkOptical">Optical &amp; Tape Lab</a></li>
+            <li><a href="#use-cases" data-i18n="footer.linkUseCases">Use Cases</a></li>
+            <li><a href="#pricing" data-i18n="footer.linkPricing">Free vs. Pro Pricing</a></li>
             <li><a href="#faq" data-i18n="footer.faq">FAQ</a></li>
           </ul>
         </div>
@@ -1460,7 +1760,7 @@
         <div class="footer-col">
           <h2 data-i18n="footer.colDocs">Documentation</h2>
           <ul class="footer-links">
-            <li><a href="guide/" data-i18n="nav.guide">Complete User Guide</a></li>
+            <li><a href="guide/" data-i18n="footer.linkGuide">Complete User Guide</a></li>
             <li><a href="guide/#calibration" data-i18n="footer.calLink">Camera-Bump Calibration</a></li>
             <li><a href="guide/#optical" data-i18n="footer.optLink">Optical Protractor &amp; Tape</a></li>
             <li><a href="guide/#reports" data-i18n="footer.pdfLink">PDF Job-Site Reports</a></li>
@@ -1470,8 +1770,8 @@
         <div class="footer-col">
           <h2 data-i18n="footer.colTrust">Trust &amp; Support</h2>
           <ul class="footer-links">
-            <li><a href="privacy/" data-i18n="nav.privacy">Privacy Policy</a></li>
-            <li><a href="support/" data-i18n="nav.support">Support &amp; Troubleshooting</a></li>
+            <li><a href="privacy/" data-i18n="footer.linkPrivacy">Privacy Policy</a></li>
+            <li><a href="support/" data-i18n="footer.linkSupport">Support &amp; Early Access</a></li>
             <li><a href="https://github.com/DDS-Solutions/Bubble-Level-Angle-Tape-Marketing" rel="noopener noreferrer" data-i18n="footer.repo">GitHub Pages Repo</a></li>
           </ul>
         </div>
@@ -1479,7 +1779,7 @@
 
       <div class="footer-bottom">
         <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> <span data-i18n="footer.pkg">Package ID:</span> <code>com.ddssolutions.ddslevel</code></p>
-        <div class="theme-switcher" role="group" aria-label="Site color theme">
+        <div class="theme-switcher" role="group" aria-label="Site color theme" data-i18n-aria="a11y.themeSwitcher">
           <button type="button" data-scheme="system" aria-pressed="true" data-i18n="theme.system">System</button>
           <button type="button" data-scheme="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>
           <button type="button" data-scheme="light" aria-pressed="false" data-i18n="theme.light">Light</button>
@@ -1488,25 +1788,27 @@
     </div>
   </footer>
 
-  <!-- Native Modal Dialog for Google Play Download / Pre-Launch Access -->
+  <!-- Native Modal Dialog for Pre-Launch / Closed Testing Status (Google Play not yet published) -->
   <dialog id="play-dialog" class="app-dialog" closedby="any" aria-labelledby="play-dialog-title">
     <div class="dialog-inner">
       <div class="dialog-header">
         <div>
-          <span class="pill pill-safe" style="margin-bottom: 0.5rem;" data-i18n="dialog.badge">Android 12+ &middot; Free Core</span>
-          <h2 id="play-dialog-title" style="font-size: 1.4rem;" data-i18n="dialog.title">Get DDS Level: Angle &amp; Tape</h2>
+          <span class="pill pill-warning dialog-pill-gap" data-i18n="dialog.badge">Pre-Launch &middot; Android 12+</span>
+          <h2 id="play-dialog-title" class="dialog-title-sm" data-i18n="dialog.title">Coming Soon to Google Play</h2>
         </div>
-        <button type="button" class="dialog-close" aria-label="Close dialog" data-close-dialog>&times;</button>
+        <form method="dialog" class="dialog-close-form">
+          <button class="dialog-close" value="close" aria-label="Close dialog" data-i18n-aria="a11y.closeDialog" autofocus>&times;</button>
+        </form>
       </div>
-      <p style="color: var(--text-secondary);" data-i18n-html="dialog.desc">
-        DDS Level: Angle &amp; Tape (<code>com.ddssolutions.ddslevel</code>) is distributed on Google Play with zero ads, zero trackers, and an optional one-time <strong>$3.99</strong> Pro Job-Site Toolkit unlock.
+      <p class="text-secondary-copy" data-i18n-html="dialog.desc">
+        DDS Level: Angle &amp; Tape (<code>com.ddssolutions.ddslevel</code>) is in pre-launch closed testing and is <strong>not yet publicly published on Google Play</strong>. At release, the core app will be free with zero ads, plus an optional one-time <strong>US$3.99</strong> Pro Job-Site Toolkit unlock.
       </p>
       <div class="callout safe" data-i18n-html="dialog.note">
-        <strong>Closed Testing / Early Access:</strong> Joining our Android beta or checking Play Store availability? Open the Google Play listing below or visit our Support page for tester enrollment details.
+        <strong>Closed Testing / Early Access:</strong> Check our Support &amp; Early Access page for tester enrollment updates, placeholder launch details, or to follow release progress on GitHub.
       </div>
       <div class="dialog-actions">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ddssolutions.ddslevel" rel="noopener noreferrer" data-i18n="dialog.openPlay">Open Google Play</a>
-        <a class="btn btn-secondary" href="support/" data-i18n="dialog.support">Closed Testing &amp; Support</a>
+        <a class="btn btn-primary" href="support/#beta-testing" data-i18n="dialog.support">Early Access &amp; Testing</a>
+        <button type="button" class="btn btn-secondary" disabled aria-disabled="true" data-i18n="dialog.playPending">Google Play (Not Published Yet)</button>
         <form method="dialog">
           <button class="btn btn-ghost" value="close" data-i18n="dialog.close">Close</button>
         </form>
@@ -1517,31 +1819,46 @@
   <!-- Interactive Use Case Screen Inspector & Educational Helper Dialog -->
   <dialog id="usecase-dialog" class="app-dialog usecase-dialog" closedby="any" aria-labelledby="uc-dialog-title">
     <div class="uc-dialog-inner">
-      <div class="dialog-header">
+      <div class="dialog-header uc-dialog-header">
         <div class="uc-dialog-badges">
           <span id="uc-dialog-feature" class="pill">2D Spirit Level</span>
           <span id="uc-dialog-tier" class="pill pill-safe">Regular &middot; Free</span>
+          <span id="uc-dialog-counter" class="uc-dialog-counter" aria-live="polite">1 / 10</span>
         </div>
-        <button type="button" class="dialog-close" aria-label="Close dialog" data-close-dialog>&times;</button>
+        <div class="uc-dialog-head-controls">
+          <button type="button" id="uc-dialog-header-zoom" class="uc-dialog-zoom-pill uc-dialog-header-zoom" data-toggle-uc-zoom aria-pressed="false" aria-label="Toggle 1:1 Android app screen zoom" data-i18n-aria="a11y.toggleZoom">1:1</button>
+          <form method="dialog" class="dialog-close-form">
+            <button class="dialog-close" value="close" aria-label="Close dialog" data-i18n-aria="a11y.closeDialog" autofocus>&times;</button>
+          </form>
+        </div>
       </div>
 
-      <div class="uc-dialog-grid">
-        <div class="uc-dialog-visuals">
-          <figure class="uc-dialog-scene-wrap">
-            <img id="uc-dialog-photo" src="" alt="" width="960" height="600">
-            <figcaption id="uc-dialog-context" class="uc-dialog-scene-cap"></figcaption>
-          </figure>
-          <figure class="uc-dialog-phone-wrap">
-            <div class="uc-dialog-phone-bezel">
-              <img id="uc-dialog-screen" src="" alt="" width="360" height="800">
-            </div>
-            <figcaption data-i18n="home.gallery.actualUiFull">Actual 1:1 Android App Screen</figcaption>
-          </figure>
-        </div>
+      <div id="uc-dialog-grid" class="uc-dialog-grid">
+        <figure id="uc-dialog-stage" class="uc-dialog-visuals">
+          <button type="button" id="uc-dialog-zoom-btn" class="uc-dialog-phone-btn" data-toggle-uc-zoom aria-pressed="false" aria-label="Toggle 1:1 Android app screen zoom" data-i18n-aria="a11y.toggleZoom" data-status-template="Toggle 1:1 screen zoom: {feature}" data-i18n-template="a11y.zoomScreenTpl">
+            <span class="uc-dialog-phone-bezel">
+              <span class="usecase-phone-speaker" aria-hidden="true"></span>
+              <span class="uc-dialog-phone-viewport">
+                <img id="uc-dialog-screen" src="assets/img/screens/01-spirit-level-2d.webp" data-i18n-alt="alts.dlgScreen" alt="Actual DDS Level Android app screen" width="540" height="1200" loading="lazy" decoding="async">
+              </span>
+            </span>
+          </button>
+          <figcaption class="uc-dialog-phone-cap">
+            <span data-i18n="home.gallery.actualUiFull">Actual 1:1 Android App Screen</span>
+          </figcaption>
+        </figure>
 
         <div class="uc-dialog-copy">
-          <h2 id="uc-dialog-title"></h2>
-          <p id="uc-dialog-summary" class="uc-dialog-summary"></p>
+          <div class="uc-dialog-hero">
+            <figure class="uc-dialog-scene-wrap">
+              <img id="uc-dialog-photo" src="assets/img/use-cases/01-bulls-eye-workbench.webp" data-i18n-alt="alts.dlgPhoto" alt="Real-world job-site scene" width="960" height="600" loading="lazy" decoding="async">
+            </figure>
+            <div class="uc-dialog-heading">
+              <p id="uc-dialog-context" class="usecase-context"></p>
+              <h2 id="uc-dialog-title">Leveling Countertops, Appliances &amp; Pool Tables</h2>
+              <p id="uc-dialog-summary" class="uc-dialog-summary"></p>
+            </div>
+          </div>
 
           <div class="uc-dialog-box">
             <h3 data-i18n="home.gallery.howUsed">How it&rsquo;s used</h3>
@@ -1554,7 +1871,7 @@
           </div>
 
           <div class="uc-dialog-compare">
-            <h3 data-i18n="home.gallery.compareHeading">Regular (Free) vs. Pro ($3.99 One-Time)</h3>
+            <h3 data-i18n="home.gallery.compareHeading">Regular (Free) vs. Pro (US$3.99 One-Time)</h3>
             <div class="tier-row"><strong class="tier-label-free" data-i18n="home.gallery.lblFree">Regular (Free):</strong> <span id="uc-dialog-free"></span></div>
             <div class="tier-row"><strong class="tier-label-pro" data-i18n="home.gallery.lblPro">Pro adds:</strong> <span id="uc-dialog-pro"></span></div>
           </div>
@@ -1566,7 +1883,7 @@
             </div>
             <div class="uc-dialog-cta">
               <a id="uc-dialog-guide" class="btn btn-secondary" href="guide/" data-i18n="home.gallery.openManual">Open Field Manual</a>
-              <button type="button" class="btn btn-primary" data-open-dialog="play-dialog" data-close-dialog data-i18n="nav.cta">Get on Android</button>
+              <button type="button" class="btn btn-primary" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button>
             </div>
           </div>
         </div>
@@ -1574,9 +1891,9 @@
     </div>
   </dialog>
 
+  <script type="module" src="assets/js/i18n.js"></script>
   <script type="module" src="assets/js/site.js"></script>
   <script type="module" src="assets/js/carousel.js"></script>
   <script type="module" src="assets/js/gallery.js"></script>
-  <script type="module" src="assets/js/i18n.js"></script>
 </body>
 </html>

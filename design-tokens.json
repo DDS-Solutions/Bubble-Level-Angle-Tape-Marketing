@@ -1,18 +1,18 @@
 {
-  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "DDS Level: Angle & Tape design token specification (DTCG-aligned; assets/css/tokens.css is the live runtime source of truth).",
   "meta": {
     "product": "DDS Level: Angle & Tape",
     "packageId": "com.ddssolutions.ddslevel",
     "sourceOfTruth": "assets/css/tokens.css",
-    "androidPaletteSource": "app/src/main/java/com/example/bubblelevel/ui/theme/BubbleLevelColors.kt",
-    "version": "1.1.0",
-    "updated": "2026-12-08"
+    "androidPaletteSource": "app/src/main/java/com/ddssolutions/ddslevel/ui/theme/BubbleLevelColors.kt",
+    "version": "1.2.0",
+    "updated": "2026-12-09"
   },
   "brand": {
     "safetyOrange": { "$value": "#ff5722", "$type": "color", "$description": "Roll / primary CTA / brand accent (Color.kt SafetyOrange)" },
-    "vividYellow": { "$value": "#ffd600", "$type": "color", "$description": "Pitch / hold / warning highlight (Color.kt VividYellow)" },
+    "vividYellow": { "$value": "#ffd600", "$type": "color", "$description": "Pitch / hold / warning highlight / optical dashed reference scale bar (Color.kt VividYellow)" },
     "springGreen": { "$value": "#00e676", "$type": "color", "$description": "Level locked / aligned / Regular Free tier indicator (Color.kt SpringGreen)" },
-    "targetCyan": { "$value": "#00e5ff", "$type": "color", "$description": "Target snap / optical reference bar (Color.kt TargetCyan)" }
+    "targetCyan": { "$value": "#00e5ff", "$type": "color", "$description": "Target angle snap / optical protractor ray & unit indicator (Color.kt TargetCyan)" }
   },
   "themes": {
     "workshopDark": {
@@ -23,21 +23,28 @@
       "surfaceSubtle": { "$value": "rgba(255, 255, 255, 0.05)", "$type": "color" },
       "border": { "$value": "rgba(255, 255, 255, 0.11)", "$type": "color" },
       "borderStrong": { "$value": "rgba(255, 255, 255, 0.24)", "$type": "color" },
+      "controlBorder": { "$value": "rgba(255, 255, 255, 0.39)", "$type": "color", "$description": "WCAG 1.4.11 >= 3.0:1 interactive UI boundary" },
       "text": { "$value": "#f4f7fb", "$type": "color" },
       "textSecondary": { "$value": "#cbd5e1", "$type": "color" },
       "textMuted": { "$value": "#94a3b8", "$type": "color" },
       "accent": { "$value": "#ff6b3d", "$type": "color" },
       "accentHover": { "$value": "#ff8259", "$type": "color" },
       "accentSoft": { "$value": "rgba(255, 87, 34, 0.16)", "$type": "color" },
+      "pillAccentBg": { "$value": "#332525", "$type": "color" },
       "safe": { "$value": "#00e676", "$type": "color" },
       "safeSoft": { "$value": "rgba(0, 230, 118, 0.14)", "$type": "color" },
+      "pillSafeBg": { "$value": "#14312b", "$type": "color" },
       "warning": { "$value": "#ffd600", "$type": "color" },
       "warningSoft": { "$value": "rgba(255, 214, 0, 0.14)", "$type": "color" },
+      "pillWarningBg": { "$value": "#31301e", "$type": "color" },
       "target": { "$value": "#00e5ff", "$type": "color" },
       "targetSoft": { "$value": "rgba(0, 229, 255, 0.14)", "$type": "color" },
+      "pillTargetBg": { "$value": "#14313a", "$type": "color" },
       "onAccent": { "$value": "#0d0f12", "$type": "color" },
       "gridLine": { "$value": "rgba(255, 255, 255, 0.036)", "$type": "color" },
-      "headerBg": { "$value": "rgba(14, 16, 20, 0.84)", "$type": "color" }
+      "shadowColorLg": { "$value": "rgba(0, 0, 0, 0.72)", "$type": "color" },
+      "shadowColorSm": { "$value": "rgba(0, 0, 0, 0.45)", "$type": "color" },
+      "headerBg": { "$value": "rgba(14, 16, 20, 0.86)", "$type": "color" }
     },
     "daylightLight": {
       "bg": { "$value": "#f4f6f9", "$type": "color" },
@@ -47,24 +54,32 @@
       "surfaceSubtle": { "$value": "rgba(15, 23, 42, 0.045)", "$type": "color" },
       "border": { "$value": "rgba(15, 23, 42, 0.13)", "$type": "color" },
       "borderStrong": { "$value": "rgba(15, 23, 42, 0.28)", "$type": "color" },
+      "controlBorder": { "$value": "rgba(15, 23, 42, 0.5)", "$type": "color", "$description": "WCAG 1.4.11 >= 3.0:1 interactive UI boundary" },
       "text": { "$value": "#0f172a", "$type": "color" },
       "textSecondary": { "$value": "#334155", "$type": "color" },
       "textMuted": { "$value": "#475569", "$type": "color" },
       "accent": { "$value": "#bf360c", "$type": "color" },
       "accentHover": { "$value": "#9a2a08", "$type": "color" },
       "accentSoft": { "$value": "rgba(191, 54, 12, 0.1)", "$type": "color" },
+      "pillAccentBg": { "$value": "#f9ede9", "$type": "color" },
       "safe": { "$value": "#00793b", "$type": "color" },
       "safeSoft": { "$value": "rgba(0, 121, 59, 0.11)", "$type": "color" },
+      "pillSafeBg": { "$value": "#e8f3ed", "$type": "color" },
       "warning": { "$value": "#7d4800", "$type": "color" },
       "warningSoft": { "$value": "rgba(125, 72, 0, 0.11)", "$type": "color" },
+      "pillWarningBg": { "$value": "#f2ede6", "$type": "color" },
       "target": { "$value": "#006b8f", "$type": "color" },
       "targetSoft": { "$value": "rgba(0, 107, 143, 0.11)", "$type": "color" },
+      "pillTargetBg": { "$value": "#e8f2f5", "$type": "color" },
       "onAccent": { "$value": "#ffffff", "$type": "color" },
       "gridLine": { "$value": "rgba(15, 23, 42, 0.045)", "$type": "color" },
-      "headerBg": { "$value": "rgba(244, 246, 249, 0.86)", "$type": "color" }
+      "shadowColorLg": { "$value": "rgba(15, 23, 42, 0.16)", "$type": "color" },
+      "shadowColorSm": { "$value": "rgba(15, 23, 42, 0.07)", "$type": "color" },
+      "headerBg": { "$value": "rgba(244, 246, 249, 0.88)", "$type": "color" }
     },
     "highContrastAndroid": {
       "bg": { "$value": "#000000", "$type": "color" },
+      "fg": { "$value": "#ffffff", "$type": "color" },
       "accent": { "$value": "#ffd600", "$type": "color" },
       "safe": { "$value": "#00ff7f", "$type": "color" },
       "target": { "$value": "#00f0ff", "$type": "color" }
@@ -77,12 +92,28 @@
       "target": { "$value": "#cc79a7", "$type": "color" }
     }
   },
+  "shadows": {
+    "light": {
+      "$value": "0 18px 42px -18px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.07)",
+      "$type": "string",
+      "$description": "Composed from light-dark() color channel tokens so --shadow is never IACVT"
+    },
+    "dark": {
+      "$value": "0 24px 54px -20px rgba(0, 0, 0, 0.72), 0 2px 8px rgba(0, 0, 0, 0.45)",
+      "$type": "string"
+    }
+  },
+  "zIndex": {
+    "header": { "$value": 100, "$type": "number" },
+    "skipLink": { "$value": 9999, "$type": "number" }
+  },
   "typography": {
-    "fontDisplay": { "$value": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif", "$type": "fontFamily" },
-    "fontSans": { "$value": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif", "$type": "fontFamily" },
+    "fontDisplay": { "$value": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Hiragino Sans\", \"Yu Gothic UI\", \"Meiryo\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif", "$type": "fontFamily" },
+    "fontSans": { "$value": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Hiragino Sans\", \"Yu Gothic UI\", \"Meiryo\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif", "$type": "fontFamily" },
     "fontMono": { "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "$type": "fontFamily" }
   },
   "radii": {
+    "xs": { "$value": "6px", "$type": "dimension" },
     "sm": { "$value": "8px", "$type": "dimension" },
     "md": { "$value": "14px", "$type": "dimension" },
     "lg": { "$value": "20px", "$type": "dimension" },
@@ -91,26 +122,52 @@
   },
   "layout": {
     "containerMax": { "$value": "76rem", "$type": "dimension" },
-    "gutter": { "$value": "clamp(1rem, 3.2vw, 2rem)", "$type": "dimension" },
-    "sectionSpace": { "$value": "clamp(3.5rem, 7vw, 6.25rem)", "$type": "dimension" },
+    "gutterFluid": { "$value": "clamp(1rem, 3.2vw, 2rem)", "$type": "string" },
+    "sectionSpaceFluid": { "$value": "clamp(3.5rem, 7vw, 6.25rem)", "$type": "string" },
     "gridBackgroundSize": { "$value": "36px", "$type": "dimension" }
   },
   "motion": {
+    "micro": { "$value": "120ms", "$type": "duration" },
     "fast": { "$value": "150ms", "$type": "duration" },
+    "med": { "$value": "180ms", "$type": "duration" },
     "base": { "$value": "240ms", "$type": "duration" },
     "slow": { "$value": "360ms", "$type": "duration" },
+    "photo": { "$value": "450ms", "$type": "duration" },
     "easeStandard": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" }
   },
   "tierBadges": {
     "regularFree": {
-      "backgroundToken": "--safe-soft",
+      "surfaceBackgroundToken": "--pill-safe-bg",
       "foregroundToken": "--safe",
+      "borderToken": "--safe-border",
       "label": "Regular · Free"
     },
+    "freePlusPro": {
+      "surfaceBackgroundToken": "--pill-target-bg",
+      "foregroundToken": "--target",
+      "borderToken": "--target-border",
+      "label": "Free · 3 Saves"
+    },
     "pro": {
-      "backgroundToken": "--accent-soft",
+      "surfaceBackgroundToken": "--pill-accent-bg",
       "foregroundToken": "--accent",
-      "label": "Pro · $3.99"
+      "borderToken": "--accent-border",
+      "label": "Pro · US$3.99"
+    },
+    "tierOverlayFree": {
+      "backgroundToken": "--overlay-free-bg",
+      "foregroundToken": "--on-accent-light",
+      "borderToken": "--overlay-free-border"
+    },
+    "tierOverlayFreemium": {
+      "backgroundToken": "--overlay-freemium-bg",
+      "foregroundToken": "--on-accent-light",
+      "borderToken": "--overlay-freemium-border"
+    },
+    "tierOverlayPro": {
+      "backgroundToken": "--overlay-pro-bg",
+      "foregroundToken": "--on-accent-light",
+      "borderToken": "--overlay-pro-border"
     }
   }
 }
