@@ -631,6 +631,8 @@
     "sc9c": "Pulsante Cronologia (centro destra)",
     "sc9t": "Apre la <strong>Cronologia misure</strong> (PDF, CSV, testo, foto)",
     "searchStatus": "Mostrate {n} di {total} sezioni della guida per \"{q}\".",
+    "emptyMsg": "Nessuna sezione della guida corrisponde alla tua ricerca.",
+    "clearBtn": "Cancella ricerca",
     "shortcutsCaption": "Controlli su schermo e scorciatoie",
     "thControl": "Controllo",
     "thLong": "Pressione prolungata",

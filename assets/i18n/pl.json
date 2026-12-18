@@ -631,6 +631,8 @@
     "sc9c": "Przycisk Historia (prawa strona)",
     "sc9t": "Otwórz <strong>Historię pomiarów</strong> (PDF, CSV, tekst, zdjęcia)",
     "searchStatus": "Wyświetlanie {n} z {total} sekcji instrukcji dla „{q}”.",
+    "emptyMsg": "Żadna sekcja instrukcji nie pasuje do wyszukiwania.",
+    "clearBtn": "Wyczyść wyszukiwanie",
     "shortcutsCaption": "Elementy sterujące i skróty",
     "thControl": "Element",
     "thLong": "Przytrzymanie",

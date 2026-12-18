@@ -631,6 +631,8 @@
     "sc9c": "履歴ボタン（右中央）",
     "sc9t": "<strong>計測履歴</strong>を開く（PDF、CSV、テキスト、写真）",
     "searchStatus": "「{q}」に一致するガイドセクション: {total}件中 {n}件を表示中",
+    "emptyMsg": "検索条件に一致するガイドセクションはありません。",
+    "clearBtn": "検索をクリア",
     "shortcutsCaption": "画面コントロール & ショートカット",
     "thControl": "操作項目",
     "thLong": "長押し操作",

@@ -125,6 +125,10 @@
 
         <search>
           <div class="search-box">
+            <svg class="search-box-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
             <label for="guide-search" class="visually-hidden" data-i18n="guide.searchLabel">Filter guide sections</label>
             <input id="guide-search" type="search" placeholder="Filter guide (e.g. miter, calibration, voice, PDF, tare)..." data-i18n-placeholder="guide.searchPlaceholder" autocomplete="off">
           </div>
@@ -369,6 +373,11 @@
             <li data-i18n-html="guide.s11b4"><strong>Camera permission denied:</strong> Core leveling and the 2-Line Optical / Tape tools still work without camera permission by tapping <strong>Import Photo</strong> from your gallery.</li>
           </ul>
         </section>
+
+        <div id="guide-empty" class="gallery-empty" hidden>
+          <p data-i18n="guide.emptyMsg">No guide sections match your search.</p>
+          <button type="button" id="guide-clear-btn" class="btn btn-secondary" data-i18n="guide.clearBtn">Clear search</button>
+        </div>
       </div>
     </div>
   </main>

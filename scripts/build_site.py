@@ -10,15 +10,9 @@ import re
 import shutil
 from datetime import date
 
-SITE_ORIGIN = "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing"
+from site_config import I18N_ATTR_BINDINGS, LANGS, PAGES, SITE_ORIGIN
+
 OUT_DIR = "_site"
-LANGS = ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"]
-PAGES = [
-    ("home", "index.html", ""),
-    ("guide", "guide/index.html", "guide/"),
-    ("privacy", "privacy/index.html", "privacy/"),
-    ("support", "support/index.html", "support/"),
-]
 ROOT_FILES = [
     "404.html",
     "privacy-policy.html",
@@ -27,7 +21,6 @@ ROOT_FILES = [
     ".nojekyll",
     "sw.js",
 ]
-ALLOWED_TAGS = {"strong", "code", "em", "a"}
 
 
 def get_by_path(data: dict, path: str):
@@ -191,11 +184,8 @@ def localize_html(doc: str, page: str, lang: str, subpath: str, dictionary: dict
 
     doc = replace_element_inner(doc, "data-i18n", dictionary, is_html=False)
     doc = replace_element_inner(doc, "data-i18n-html", dictionary, is_html=True)
-    doc = replace_attr_binding(doc, "data-i18n-placeholder", "placeholder", dictionary)
-    doc = replace_attr_binding(doc, "data-i18n-aria", "aria-label", dictionary)
-    doc = replace_attr_binding(doc, "data-i18n-alt", "alt", dictionary)
-    doc = replace_attr_binding(doc, "data-i18n-roledesc", "aria-roledescription", dictionary)
-    doc = replace_attr_binding(doc, "data-i18n-template", "data-status-template", dictionary)
+    for data_attr, target_attr in I18N_ATTR_BINDINGS:
+        doc = replace_attr_binding(doc, data_attr, target_attr, dictionary)
 
     # Mark matching <option> selected for clean frame-0 paint
     doc = doc.replace(f'<option value="{lang}" lang="{lang}">', f'<option value="{lang}" lang="{lang}" selected>', 1)

@@ -21,6 +21,7 @@ function initUseCaseGallery() {
 
   // Modal elements
   const dialog = document.getElementById("usecase-dialog");
+  const dlgGrid = document.getElementById("uc-dialog-grid");
   const dlgFeature = document.getElementById("uc-dialog-feature");
   const dlgTier = document.getElementById("uc-dialog-tier");
   const dlgCounter = document.getElementById("uc-dialog-counter");
@@ -273,7 +274,7 @@ function initUseCaseGallery() {
     populateModal(card, { resetZoom: true });
     if (!dialog.open && typeof dialog.showModal === "function") {
       dialog.showModal();
-      dialog.scrollTop = 0;
+      (dlgGrid || dialog).scrollTop = 0;
     }
   };
 
@@ -289,7 +290,7 @@ function initUseCaseGallery() {
     const idx = visible.findIndex((c) => c.dataset.ucId === activeModalId);
     const nextIdx = idx === -1 ? 0 : (idx + delta + visible.length) % visible.length;
     populateModal(visible[nextIdx], { resetZoom: true });
-    if (dialog) dialog.scrollTop = 0;
+    if (dlgGrid || dialog) (dlgGrid || dialog).scrollTop = 0;
   };
 
   dlgPrev?.addEventListener("click", () => stepModal(-1));
@@ -299,8 +300,8 @@ function initUseCaseGallery() {
     ctrl.addEventListener("click", () => {
       const nextZoom = dialog?.dataset.zoomed !== "true";
       setZoom(nextZoom);
-      if (dialog && nextZoom) {
-        dialog.scrollTop = 0;
+      if (dlgGrid || dialog) {
+        (dlgGrid || dialog).scrollTop = 0;
       }
     });
   });

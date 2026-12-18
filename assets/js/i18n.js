@@ -29,6 +29,21 @@ const STORAGE_KEY = "dds-lang";
 const ALLOWED_TAGS = new Set(["STRONG", "CODE", "EM", "A"]);
 const SAFE_HREF_RE = /^(https:\/\/|\.\.?\/|\/|#)/;
 
+// Declarative table of attribute-based i18n bindings (keep in sync with scripts/site_config.py)
+const ATTR_BINDINGS = [
+  { key: "placeholders", dataAttr: "data-i18n-placeholder", datasetKey: "i18nPlaceholder", targetAttr: "placeholder" },
+  { key: "arias", dataAttr: "data-i18n-aria", datasetKey: "i18nAria", targetAttr: "aria-label" },
+  { key: "alts", dataAttr: "data-i18n-alt", datasetKey: "i18nAlt", targetAttr: "alt" },
+  { key: "roleDescs", dataAttr: "data-i18n-roledesc", datasetKey: "i18nRoledesc", targetAttr: "aria-roledescription" },
+  { key: "templates", dataAttr: "data-i18n-template", datasetKey: "i18nTemplate", targetAttr: "data-status-template", targetDatasetKey: "statusTemplate" }
+];
+
+const TABLE_LABEL_MAPPINGS = [
+  ["tier-comparison-table", ["home.table.col1", "home.table.col2", "home.table.col3"]],
+  ["shortcuts-table", ["guide.thControl", "guide.thTap", "guide.thLong"]],
+  ["competitor-table", ["home.compare.col1", "home.compare.col2", "home.compare.col3", "home.compare.col4"]]
+];
+
 const dictCache = new Map();
 const pendingFetches = new Map();
 let originalSnapshot = null;
@@ -195,30 +210,17 @@ function captureOriginalSnapshot() {
     htmlNodes.push([el, el.innerHTML]);
   });
 
-  const placeholders = [];
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    placeholders.push([el, el.getAttribute("placeholder") || ""]);
-  });
-
-  const arias = [];
-  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-    arias.push([el, el.getAttribute("aria-label") || ""]);
-  });
-
-  const alts = [];
-  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
-    alts.push([el, el.getAttribute("alt") || ""]);
-  });
-
-  const roleDescs = [];
-  document.querySelectorAll("[data-i18n-roledesc]").forEach((el) => {
-    roleDescs.push([el, el.getAttribute("aria-roledescription") || ""]);
-  });
-
-  const templates = [];
-  document.querySelectorAll("[data-i18n-template]").forEach((el) => {
-    templates.push([el, el.dataset.statusTemplate || ""]);
-  });
+  const attrSnapshots = {};
+  for (const binding of ATTR_BINDINGS) {
+    const entries = [];
+    document.querySelectorAll(`[${binding.dataAttr}]`).forEach((el) => {
+      const val = binding.targetDatasetKey
+        ? el.dataset[binding.targetDatasetKey] || ""
+        : el.getAttribute(binding.targetAttr) || "";
+      entries.push([el, val]);
+    });
+    attrSnapshots[binding.key] = entries;
+  }
 
   const slides = [];
   document.querySelectorAll("[data-i18n-slide]").forEach((el) => {
@@ -240,11 +242,7 @@ function captureOriginalSnapshot() {
     description: metaDesc ? metaDesc.getAttribute("content") || "" : "",
     textNodes,
     htmlNodes,
-    placeholders,
-    arias,
-    alts,
-    roleDescs,
-    templates,
+    attrSnapshots,
     slides
   };
   return originalSnapshot;
@@ -259,11 +257,15 @@ function restoreBaseSnapshot() {
   }
   for (const [el, val] of originalSnapshot.textNodes) el.textContent = val;
   for (const [el, val] of originalSnapshot.htmlNodes) setSanitizedHtml(el, val);
-  for (const [el, val] of originalSnapshot.placeholders) el.setAttribute("placeholder", val);
-  for (const [el, val] of originalSnapshot.arias) el.setAttribute("aria-label", val);
-  for (const [el, val] of originalSnapshot.alts) el.setAttribute("alt", val);
-  for (const [el, val] of originalSnapshot.roleDescs) el.setAttribute("aria-roledescription", val);
-  for (const [el, val] of originalSnapshot.templates) el.dataset.statusTemplate = val;
+  for (const binding of ATTR_BINDINGS) {
+    for (const [el, val] of originalSnapshot.attrSnapshots[binding.key]) {
+      if (binding.targetDatasetKey) {
+        el.dataset[binding.targetDatasetKey] = val;
+      } else {
+        el.setAttribute(binding.targetAttr, val);
+      }
+    }
+  }
   for (const [el, s] of originalSnapshot.slides) {
     el.dataset.screenTitle = s.title;
     el.dataset.screenDesc = s.desc;
@@ -271,7 +273,7 @@ function restoreBaseSnapshot() {
     if (s.aria) el.setAttribute("aria-label", s.aria);
   }
 
-  for (const tableId of ["tier-comparison-table", "shortcuts-table", "competitor-table"]) {
+  for (const [tableId] of TABLE_LABEL_MAPPINGS) {
     const table = document.getElementById(tableId);
     if (table) {
       table.style.removeProperty("--label-1");
@@ -327,30 +329,17 @@ function applyDictionary(dict) {
     if (typeof val === "string") setSanitizedHtml(el, val);
   });
 
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    const val = getByPath(dict, el.dataset.i18nPlaceholder);
-    if (typeof val === "string") el.setAttribute("placeholder", val);
-  });
-
-  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-    const val = getByPath(dict, el.dataset.i18nAria);
-    if (typeof val === "string") el.setAttribute("aria-label", val);
-  });
-
-  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
-    const val = getByPath(dict, el.dataset.i18nAlt);
-    if (typeof val === "string") el.setAttribute("alt", val);
-  });
-
-  document.querySelectorAll("[data-i18n-roledesc]").forEach((el) => {
-    const val = getByPath(dict, el.dataset.i18nRoledesc);
-    if (typeof val === "string") el.setAttribute("aria-roledescription", val);
-  });
-
-  document.querySelectorAll("[data-i18n-template]").forEach((el) => {
-    const val = getByPath(dict, el.dataset.i18nTemplate);
-    if (typeof val === "string") el.dataset.statusTemplate = val;
-  });
+  for (const binding of ATTR_BINDINGS) {
+    document.querySelectorAll(`[${binding.dataAttr}]`).forEach((el) => {
+      const val = getByPath(dict, el.dataset[binding.datasetKey]);
+      if (typeof val !== "string") return;
+      if (binding.targetDatasetKey) {
+        el.dataset[binding.targetDatasetKey] = val;
+      } else {
+        el.setAttribute(binding.targetAttr, val);
+      }
+    });
+  }
 
   // 1:1 Screenshot Carousel slides
   const slidesDict = getByPath(dict, "home.carousel.slides");
@@ -370,12 +359,7 @@ function applyDictionary(dict) {
   }
 
   // Mobile responsive stacked table column labels
-  const tableMappings = [
-    ["tier-comparison-table", ["home.table.col1", "home.table.col2", "home.table.col3"]],
-    ["shortcuts-table", ["guide.thControl", "guide.thTap", "guide.thLong"]],
-    ["competitor-table", ["home.compare.col1", "home.compare.col2", "home.compare.col3", "home.compare.col4"]]
-  ];
-  for (const [tableId, keys] of tableMappings) {
+  for (const [tableId, keys] of TABLE_LABEL_MAPPINGS) {
     const tbl = document.getElementById(tableId);
     if (!tbl) continue;
     keys.forEach((key, idx) => {
@@ -481,7 +465,7 @@ async function setLanguage(lang, { persist = false, announce = false } = {}) {
 }
 
 function syncTableLabelsFromDom() {
-  for (const tableId of ["tier-comparison-table", "shortcuts-table", "competitor-table"]) {
+  for (const [tableId] of TABLE_LABEL_MAPPINGS) {
     const tbl = document.getElementById(tableId);
     if (!tbl) continue;
     tbl.querySelectorAll("thead th").forEach((th, idx) => {

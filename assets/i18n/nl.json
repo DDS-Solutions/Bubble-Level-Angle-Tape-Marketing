@@ -631,6 +631,8 @@
     "sc9c": "Geschiedenis-knop (rechtsmidden)",
     "sc9t": "<strong>Meetgeschiedenis</strong> openen (PDF, CSV, tekst, foto’s)",
     "searchStatus": "{n} van {total} handleidingsecties weergegeven voor \"{q}\".",
+    "emptyMsg": "Geen handleidingsecties komen overeen met je zoekopdracht.",
+    "clearBtn": "Zoekopdracht wissen",
     "shortcutsCaption": "Schermbediening & snelkoppelingen",
     "thControl": "Bediening",
     "thLong": "Lang indrukken",

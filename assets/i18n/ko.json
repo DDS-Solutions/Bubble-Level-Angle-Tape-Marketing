@@ -631,6 +631,8 @@
     "sc9c": "기록 버튼(우측 중앙)",
     "sc9t": "<strong>측정 기록</strong> 열기 (PDF, CSV, 텍스트, 사진)",
     "searchStatus": "\"{q}\"에 일치하는 가이드 섹션: 총 {total}개 중 {n}개 표시 중",
+    "emptyMsg": "검색어와 일치하는 가이드 섹션이 없습니다.",
+    "clearBtn": "검색 지우기",
     "shortcutsCaption": "화면 컨트롤 & 단축키",
     "thControl": "컨트롤",
     "thLong": "길게 누르기 동작",

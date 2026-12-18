@@ -631,6 +631,8 @@
     "sc9c": "Botón Historial (centro derecha)",
     "sc9t": "Abrir el <strong>Historial de mediciones</strong> (PDF, CSV, texto, fotos)",
     "searchStatus": "Mostrando {n} de {total} secciones de la guía para \"{q}\".",
+    "emptyMsg": "Ninguna sección de la guía coincide con tu búsqueda.",
+    "clearBtn": "Borrar búsqueda",
     "shortcutsCaption": "Controles en pantalla y atajos",
     "thControl": "Control",
     "thLong": "Pulsación larga",

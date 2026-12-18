@@ -150,8 +150,16 @@ function initThemeSwitcher() {
     }
   };
 
-  const applyScheme = (scheme) => {
+  let themeSwitchRaf1 = null;
+  let themeSwitchRaf2 = null;
+
+  const applyScheme = (scheme, { disableTransitions = false } = {}) => {
     const normalized = scheme === "dark" || scheme === "light" ? scheme : "system";
+    if (disableTransitions) {
+      root.classList.add("is-theme-switching");
+      if (themeSwitchRaf1 !== null) cancelAnimationFrame(themeSwitchRaf1);
+      if (themeSwitchRaf2 !== null) cancelAnimationFrame(themeSwitchRaf2);
+    }
     csMeta.content = normalized === "system" ? "light dark" : normalized;
     if (normalized === "system") {
       delete root.dataset.colorScheme;
@@ -162,6 +170,17 @@ function initThemeSwitcher() {
 
     for (const btn of buttons) {
       btn.setAttribute("aria-pressed", String(btn.dataset.scheme === normalized));
+    }
+
+    if (disableTransitions) {
+      // Clear after two frames so off-screen content-visibility sections never hold stale colors
+      themeSwitchRaf1 = requestAnimationFrame(() => {
+        themeSwitchRaf1 = null;
+        themeSwitchRaf2 = requestAnimationFrame(() => {
+          themeSwitchRaf2 = null;
+          root.classList.remove("is-theme-switching");
+        });
+      });
     }
   };
 
@@ -179,13 +198,13 @@ function initThemeSwitcher() {
       } catch {
         // Persist skipped if storage is blocked; still apply live
       }
-      applyScheme(target);
+      applyScheme(target, { disableTransitions: true });
     });
   }
 
   window.addEventListener("storage", (event) => {
     if (event.key === "color-scheme") {
-      applyScheme(event.newValue || "system");
+      applyScheme(event.newValue || "system", { disableTransitions: true });
     }
   });
 }
@@ -384,6 +403,8 @@ function foldSearchText(value) {
 function initGuideSearch() {
   const input = document.getElementById("guide-search");
   const status = document.getElementById("guide-search-status");
+  const emptyEl = document.getElementById("guide-empty");
+  const clearBtn = document.getElementById("guide-clear-btn");
   const cards = Array.from(document.querySelectorAll(".doc-article > .doc-card"));
   if (!input || cards.length === 0) return;
 
@@ -396,6 +417,10 @@ function initGuideSearch() {
       const matches = !query || foldSearchText(card.textContent).includes(query);
       card.hidden = !matches;
       if (matches) visibleCount += 1;
+    }
+
+    if (emptyEl) {
+      emptyEl.hidden = !query || visibleCount > 0;
     }
 
     if (status) {
@@ -411,11 +436,133 @@ function initGuideSearch() {
     }
   };
 
+  clearBtn?.addEventListener("click", () => {
+    input.value = "";
+    input.dispatchEvent(new Event("input"));
+    input.focus();
+  });
+
   input.addEventListener("input", applyFilter);
   window.addEventListener("dds:langchange", applyFilter);
 }
 
-// 7. Offline Field Manual Service Worker Registration
+// 7. State-Aware Sticky Header Shadow
+function initStickyHeaderState() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const sync = () => {
+    header.classList.toggle("is-stuck", window.scrollY > 4);
+  };
+  window.addEventListener("scroll", sync, { passive: true });
+  sync();
+}
+
+// 8. Documentation Table of Contents Scrollspy (native scroll-target-group + IO fallback)
+function initTocScrollspy() {
+  const toc = document.querySelector(".doc-toc");
+  const links = toc ? Array.from(toc.querySelectorAll('a[href^="#"]')) : [];
+  const sections = Array.from(document.querySelectorAll(".doc-article > .doc-card[id]"));
+  if (!toc || links.length === 0 || sections.length === 0) return;
+
+  const searchInput = document.getElementById("guide-search");
+
+  const setActiveLink = (activeLink) => {
+    for (const link of links) {
+      const isActive = link === activeLink;
+      link.classList.toggle("target-current", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  };
+
+  if (typeof CSS !== "undefined" && CSS.supports("scroll-target-group: auto")) {
+    let syncTimer = null;
+    let syncRaf1 = null;
+    let syncRaf2 = null;
+
+    const readAndSyncAria = () => {
+      let current = null;
+      try {
+        current = toc.querySelector("a:target-current");
+      } catch {
+        current = null;
+      }
+      for (const link of links) {
+        if (link === current) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+
+    const scheduleSyncAria = () => {
+      if (syncTimer !== null) {
+        clearTimeout(syncTimer);
+        syncTimer = null;
+      }
+      if (syncRaf1 !== null) cancelAnimationFrame(syncRaf1);
+      if (syncRaf2 !== null) cancelAnimationFrame(syncRaf2);
+      // Wait two frames so Chromium commits updated :target-current matching after scroll/filter/locale changes
+      syncRaf1 = requestAnimationFrame(() => {
+        syncRaf1 = null;
+        syncRaf2 = requestAnimationFrame(() => {
+          syncRaf2 = null;
+          readAndSyncAria();
+        });
+      });
+    };
+
+    const onScrollFallback = () => {
+      if (syncTimer !== null) clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        syncTimer = null;
+        scheduleSyncAria();
+      }, 160);
+    };
+
+    scheduleSyncAria();
+    document.addEventListener("scrollend", scheduleSyncAria, { passive: true });
+    window.addEventListener("scroll", onScrollFallback, { passive: true });
+    window.addEventListener("hashchange", scheduleSyncAria, { passive: true });
+    window.addEventListener("dds:langchange", scheduleSyncAria);
+    searchInput?.addEventListener("input", scheduleSyncAria);
+    return;
+  }
+
+  if (!("IntersectionObserver" in window)) return;
+
+  const visibleIds = new Set();
+  const pickCurrent = () => {
+    const activeSection = sections.find((sec) => !sec.hidden && visibleIds.has(sec.id));
+    if (!activeSection) {
+      setActiveLink(null);
+      return;
+    }
+    const match = links.find((a) => a.getAttribute("href") === `#${activeSection.id}`);
+    setActiveLink(match || null);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleIds.add(entry.target.id);
+        else visibleIds.delete(entry.target.id);
+      }
+      pickCurrent();
+    },
+    { rootMargin: "-18% 0px -65% 0px", threshold: 0 }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+  window.addEventListener("dds:langchange", () => requestAnimationFrame(pickCurrent));
+  searchInput?.addEventListener("input", () => requestAnimationFrame(pickCurrent));
+}
+
+// 9. Offline Field Manual Service Worker Registration
 function initServiceWorker() {
   const swPath = document.body?.dataset.swPath;
   if (!swPath || !("serviceWorker" in navigator)) return;
@@ -432,8 +579,10 @@ function initServiceWorker() {
 }
 
 initResponsiveNav();
+initStickyHeaderState();
 initThemeSwitcher();
 initTabs();
 initDialogs();
 initGuideSearch();
+initTocScrollspy();
 initServiceWorker();

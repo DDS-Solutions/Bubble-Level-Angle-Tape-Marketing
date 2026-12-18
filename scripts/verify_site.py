@@ -12,24 +12,16 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
-LANGS = ["es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"]
-HTML_PAGES = [
-    "index.html",
-    "guide/index.html",
-    "privacy/index.html",
-    "support/index.html",
-    "404.html",
-    "privacy-policy.html",
-]
-I18N_PAGES = [
-    ("home", "index.html"),
-    ("guide", "guide/index.html"),
-    ("privacy", "privacy/index.html"),
-    ("support", "support/index.html"),
-    ("404", "404.html"),
-]
-ALLOWED_HTML_TAGS = {"strong", "code", "em", "a"}
-SAFE_HREF_RE = re.compile(r"^(https://|\.\.?/|/|#)")
+from site_config import (
+    ALLOWED_HTML_TAGS,
+    HTML_PAGES,
+    I18N_ATTR_BINDINGS,
+    I18N_PAGES,
+    NON_EN_LANGS as LANGS,
+    PAGES,
+    SAFE_HREF_RE,
+)
+
 BARE_AMP_RE = re.compile(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]{1,31}|#\d{1,7}|#x[0-9a-fA-F]{1,6});)")
 
 errors: list[str] = []
@@ -93,7 +85,9 @@ def check_css_and_tokens() -> None:
     if re.search(r"--shadow:\s*light-dark\(", tokens_css):
         fail("tokens.css uses IACVT light-dark() directly on --shadow")
 
-    tok_map = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", tokens_css))
+    # Exclude @media (prefers-contrast: more) overrides so checks audit default theme tokens
+    default_tokens_css = tokens_css.split("@media (prefers-contrast: more)")[0]
+    tok_map = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", default_tokens_css))
 
     with open("design-tokens.json", "r", encoding="utf-8") as f:
         dt = json.load(f)
@@ -243,11 +237,7 @@ class HtmlAuditor(HTMLParser):
         for da, kind in (
             ("data-i18n", "text"),
             ("data-i18n-html", "html"),
-            ("data-i18n-placeholder", "text"),
-            ("data-i18n-aria", "text"),
-            ("data-i18n-alt", "text"),
-            ("data-i18n-roledesc", "text"),
-            ("data-i18n-template", "text"),
+            *((attr, "text") for attr, _ in I18N_ATTR_BINDINGS),
         ):
             if da in ad and ad[da]:
                 self.i18n_keys[ad[da]] = kind
@@ -388,7 +378,7 @@ def check_i18n(expected_kinds: dict[str, str]) -> None:
 def check_built_site(out_dir: str) -> None:
     expected = []
     for lang in ["en"] + LANGS:
-        for sub in ("index.html", "guide/index.html", "privacy/index.html", "support/index.html"):
+        for _, sub, _ in PAGES:
             p = os.path.join(out_dir, sub) if lang == "en" else os.path.join(out_dir, lang, sub)
             expected.append(p)
     for p in expected:

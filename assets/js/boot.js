@@ -7,6 +7,8 @@
  */
 (() => {
   const root = document.documentElement;
+  // Intentionally mirrors SUPPORTED_LANGS and STORAGE_KEY ("dds-lang") in i18n.js
+  // so this <head> script runs synchronously before paint with zero module delay.
   const supported = ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"];
   const pick = (value) => {
     if (!value) return null;

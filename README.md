@@ -22,14 +22,14 @@ Official GitHub Pages marketing, documentation, privacy policy, and support webs
 
 ## Architecture
 
-- **Static HTML5 + Modern CSS3 + Vanilla ES Modules** — Editable directly with zero npm bundler required; `.github/workflows/pages.yml` runs SHA-pinned verify & deploy jobs via `scripts/build_site.py` and `scripts/verify_site.py`.
+- **Static HTML5 + Modern CSS3 + Vanilla ES Modules** — Editable directly with zero npm bundler required; `.github/workflows/pages.yml` runs SHA-pinned verify & deploy jobs via `scripts/site_config.py`, `scripts/build_site.py`, and `scripts/verify_site.py` (shared locale/route/invariant constants live in `scripts/site_config.py`).
 - **Self-Hosted Zero-CDN Runtime & Strict CSP** — Variable WOFF2 web fonts (`assets/fonts/` via `assets/css/fonts.css`), synchronous pre-paint loader (`assets/js/boot.js`), and the conditional Popover fallback (`assets/js/vendor/popover-polyfill.min.js`) are all self-hosted with strict `<meta>` CSP (`default-src 'self'`).
 - **Offline Field Manual Support** — `sw.js` caches core routes and assets (network-first for navigations, stale-while-revalidate for static assets) alongside a maskable 512×512 icon in `manifest.webmanifest`.
 - **10-Language Internationalization (i18n)** — Mirrors the Android app's 10 voice languages (`en`, `es`, `de`, `fr`, `pt`, `it`, `nl`, `pl`, `ja`, `ko`) with sanitized runtime switching (`assets/js/i18n.js`) plus pre-rendered crawlable localized routes (`/{lang}/`, `/{lang}/guide/`, `/{lang}/privacy/`, `/{lang}/support/`) and `hreflang` sitemap output built into `_site/`.
 - **Canonical Anti-Drift Design System** — Single source of truth in [assets/css/tokens.css](assets/css/tokens.css), mirrored in [design-tokens.json](design-tokens.json) and documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), synchronized 1:1 with Android `BubbleLevelColors.kt` & `Color.kt`.
 - **SEO & Structured Data** — JSON-LD `SoftwareApplication`, `FAQPage`, `HowTo`, and `BreadcrumbList` schemas, multilingual `_site/sitemap.xml`, `robots.txt`, and Open Graph/Twitter metadata.
 
-> **Pre-Launch Placeholders to Replace Before Google Play Release:** Search for `support@dds-solutions.example` (direct email placeholder) and `dialog.playPending` / `com.ddssolutions.ddslevel` across HTML and `assets/i18n/*.json` once the live Google Play Store URL and monitored support mailbox are active.
+> **Pre-Launch Placeholders to Replace Before Google Play Release:** Search for `support@dds-solutions.example` (direct email placeholder) and `dialog.playPending` / `com.ddssolutions.ddslevel` across HTML and `assets/i18n/*.json` once the live Google Play Store URL and monitored support mailbox are active. If migrating to a custom root domain, update the `/Bubble-Level-Angle-Tape-Marketing/` prefix in `404.html` and `SITE_ORIGIN` in `scripts/site_config.py`.
 
 ---
 

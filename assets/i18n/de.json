@@ -631,6 +631,8 @@
     "sc9c": "Verlauf-Taste (Mitte rechts)",
     "sc9t": "<strong>Messverlauf</strong> öffnen (PDF, CSV, Text, Fotos)",
     "searchStatus": "{n} von {total} Handbuch-Abschnitten für „{q}“ angezeigt.",
+    "emptyMsg": "Keine Handbuch-Abschnitte entsprechen Ihrer Suche.",
+    "clearBtn": "Suche löschen",
     "shortcutsCaption": "Bedienelemente & Kurzbefehle auf dem Bildschirm",
     "thControl": "Bedienelement",
     "thLong": "Langes Drücken",
