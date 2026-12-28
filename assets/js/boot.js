@@ -70,7 +70,7 @@
     navLang = null;
   }
 
-  const lang = qpLang || staticLang || savedLang || navLang || "en";
+  const lang = qpLang || (staticLang && staticLang !== "en" ? staticLang : null) || savedLang || navLang || "en";
   root.lang = lang;
   root.dataset.lang = lang;
 

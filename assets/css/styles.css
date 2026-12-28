@@ -105,7 +105,8 @@ code {
   opacity: 1;
 }
 
-dialog.app-dialog :is(button, a):focus:not(:focus-visible) {
+dialog.app-dialog :is(button, a):focus:not(:focus-visible),
+:where(main, section, article)[tabindex="-1"]:focus {
   outline: none;
 }
 

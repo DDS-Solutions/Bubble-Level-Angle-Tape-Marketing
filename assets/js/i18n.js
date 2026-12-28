@@ -85,7 +85,7 @@ function resolveInitialLang() {
   const urlLang = normalizeLang(new URLSearchParams(location.search).get("lang"));
   if (urlLang) return urlLang;
   const staticLang = normalizeLang(document.documentElement.dataset.staticLang);
-  if (staticLang) return staticLang;
+  if (staticLang && staticLang !== "en") return staticLang;
   const stored = getStoredLang();
   if (stored) return stored;
   return detectBrowserLang();
@@ -155,7 +155,8 @@ function withLangParam(rawHref, lang = appliedLang) {
   if (!rawHref || rawHref.startsWith("#") || /^(https?:|mailto:|tel:|javascript:)/i.test(rawHref)) {
     return rawHref;
   }
-  if (normalizeLang(document.documentElement.dataset.staticLang)) {
+  const staticLang = normalizeLang(document.documentElement.dataset.staticLang);
+  if (staticLang && staticLang === lang) {
     return rawHref;
   }
   try {
@@ -181,7 +182,10 @@ function withLangParam(rawHref, lang = appliedLang) {
 }
 
 function syncInternalLangLinks(lang) {
-  if (normalizeLang(document.documentElement.dataset.staticLang)) return;
+  const staticLang = normalizeLang(document.documentElement.dataset.staticLang);
+  if (staticLang && staticLang === lang && !document.querySelector("a[data-base-href]")) {
+    return;
+  }
   document.querySelectorAll("a[href]").forEach((anchor) => {
     const current = anchor.getAttribute("href") || "";
     if (!current || current.startsWith("#") || /^(https?:|mailto:|tel:|javascript:)/i.test(current)) {
@@ -387,13 +391,17 @@ function commitLanguageState(lang, { persist, announce }) {
     } catch {
       // Ignore storage failures in restricted contexts
     }
-    if (!normalizeLang(document.documentElement.dataset.staticLang)) {
-      const url = new URL(location.href);
+    const staticLang = normalizeLang(document.documentElement.dataset.staticLang);
+    const url = new URL(location.href);
+    if (!staticLang) {
       if (lang === "en") {
         url.searchParams.delete("lang");
       } else {
         url.searchParams.set("lang", lang);
       }
+      history.replaceState(null, "", url.toString());
+    } else if (url.searchParams.has("lang") && lang === staticLang) {
+      url.searchParams.delete("lang");
       history.replaceState(null, "", url.toString());
     }
   }
@@ -410,20 +418,48 @@ function commitLanguageState(lang, { persist, announce }) {
   window.dispatchEvent(new CustomEvent("dds:langchange", { detail: { lang } }));
 }
 
-function tryStaticLocaleNavigate(targetLang) {
+function tryStaticLocaleNavigate(targetLang, { persist = false } = {}) {
   const staticLang = normalizeLang(document.documentElement.dataset.staticLang);
   if (!staticLang || targetLang === staticLang) return false;
-  try {
-    localStorage.setItem(STORAGE_KEY, targetLang);
-  } catch {
-    // Ignore storage block
+
+  let dest = null;
+  if (staticLang !== "en") {
+    const marker = `/${staticLang}/`;
+    const idx = location.pathname.indexOf(marker);
+    if (idx === -1) return false;
+    const prefix = location.pathname.slice(0, idx);
+    const rest = location.pathname.slice(idx + marker.length);
+    dest = targetLang === "en" ? `${prefix}/${rest}` : `${prefix}/${targetLang}/${rest}`;
+  } else {
+    const page = document.body?.dataset.page || "home";
+    if (page === "home") {
+      const hasIndex = location.pathname.endsWith("/index.html");
+      const baseDir = hasIndex
+        ? location.pathname.slice(0, -"index.html".length)
+        : location.pathname.endsWith("/")
+          ? location.pathname
+          : `${location.pathname}/`;
+      dest = `${baseDir}${targetLang}/${hasIndex ? "index.html" : ""}`;
+    } else if (page === "guide" || page === "privacy" || page === "support") {
+      const marker = `/${page}/`;
+      const idx = location.pathname.lastIndexOf(marker);
+      if (idx === -1) return false;
+      const prefix = location.pathname.slice(0, idx);
+      const rest = location.pathname.slice(idx + 1);
+      dest = `${prefix}/${targetLang}/${rest}`;
+    } else {
+      return false;
+    }
   }
-  const marker = `/${staticLang}/`;
-  const idx = location.pathname.indexOf(marker);
-  if (idx === -1) return false;
-  const prefix = location.pathname.slice(0, idx);
-  const rest = location.pathname.slice(idx + marker.length);
-  const dest = targetLang === "en" ? `${prefix}/${rest}` : `${prefix}/${targetLang}/${rest}`;
+
+  if (persist) {
+    try {
+      localStorage.setItem(STORAGE_KEY, targetLang);
+    } catch {
+      // Ignore storage block
+    }
+  }
+
   const params = new URLSearchParams(location.search);
   params.delete("lang");
   const query = params.toString();
@@ -433,12 +469,15 @@ function tryStaticLocaleNavigate(targetLang) {
 
 async function setLanguage(lang, { persist = false, announce = false } = {}) {
   const normalized = normalizeLang(lang) || "en";
-  if (persist && tryStaticLocaleNavigate(normalized)) {
+  const baseLang = getStaticLang();
+
+  // Navigate to clean static locale route on explicit picker change, or whenever English
+  // is requested on a non-English static route (no standalone en.json exists).
+  if ((persist || (normalized === "en" && baseLang !== "en")) && tryStaticLocaleNavigate(normalized, { persist })) {
     return;
   }
 
   const requestId = ++activeRequestId;
-  const baseLang = getStaticLang();
 
   if (normalized === baseLang) {
     restoreBaseSnapshot();

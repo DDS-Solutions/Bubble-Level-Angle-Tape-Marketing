@@ -326,9 +326,14 @@ function initDialogs() {
   document.querySelectorAll('dialog.app-dialog a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => {
       const dialog = link.closest("dialog");
+      const targetId = link.getAttribute("href")?.slice(1);
+      const targetEl = targetId ? document.getElementById(targetId) : null;
       if (dialog && dialog.open) {
         invokers.delete(dialog);
         dialog.close();
+      }
+      if (targetEl && typeof targetEl.focus === "function") {
+        requestAnimationFrame(() => targetEl.focus({ preventScroll: true }));
       }
     });
   });
@@ -440,6 +445,19 @@ function initGuideSearch() {
     input.value = "";
     input.dispatchEvent(new Event("input"));
     input.focus();
+  });
+
+  // Reveal filtered-out section automatically if the user clicks its link in the TOC
+  document.querySelectorAll('.doc-toc a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!input.value.trim()) return;
+      const targetId = link.getAttribute("href")?.slice(1);
+      const targetCard = targetId ? document.getElementById(targetId) : null;
+      if (targetCard && targetCard.hidden) {
+        input.value = "";
+        input.dispatchEvent(new Event("input"));
+      }
+    });
   });
 
   input.addEventListener("input", applyFilter);

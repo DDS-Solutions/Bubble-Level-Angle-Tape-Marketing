@@ -9,6 +9,19 @@ SITE_ORIGIN = "https://dds-solutions.github.io/Bubble-Level-Angle-Tape-Marketing
 LANGS = ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"]
 NON_EN_LANGS = [lang for lang in LANGS if lang != "en"]
 
+OG_LOCALES = {
+    "en": "en_US",
+    "es": "es_ES",
+    "de": "de_DE",
+    "fr": "fr_FR",
+    "pt": "pt_BR",
+    "it": "it_IT",
+    "nl": "nl_NL",
+    "pl": "pl_PL",
+    "ja": "ja_JP",
+    "ko": "ko_KR",
+}
+
 # (page_key, source_html_path, url_subpath)
 PAGES = [
     ("home", "index.html", ""),

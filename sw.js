@@ -5,7 +5,7 @@
  */
 const CACHE_PREFIX = "bubble-level-angle-tape-";
 const LEGACY_CACHE_NAME = "dds-level-v2026-12-09-1";
-const CACHE_NAME = `${CACHE_PREFIX}v2026-12-18-5`;
+const CACHE_NAME = `${CACHE_PREFIX}v2026-12-27-2`;
 const PRECACHE_URLS = [
   "./",
   "./guide/",
@@ -15,6 +15,9 @@ const PRECACHE_URLS = [
   "./assets/css/fonts.css",
   "./assets/css/tokens.css",
   "./assets/css/styles.css",
+  "./assets/fonts/inter-latin.woff2",
+  "./assets/fonts/space-grotesk-latin.woff2",
+  "./assets/fonts/jetbrains-mono-latin.woff2",
   "./assets/js/boot.js",
   "./assets/js/i18n.js",
   "./assets/js/site.js",
@@ -73,7 +76,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     let cacheWrite = Promise.resolve();
     const networkResponse = fetch(request).then((response) => {
-      if (response.ok) {
+      if (response.ok && !response.redirected) {
         cacheWrite = caches
           .open(CACHE_NAME)
           .then((cache) => cache.put(request, response.clone()));
@@ -88,7 +91,7 @@ self.addEventListener("fetch", (event) => {
 
   let cacheWrite = Promise.resolve();
   const networkResponse = fetch(request).then((response) => {
-    if (response.ok) {
+    if (response.ok && !response.redirected) {
       cacheWrite = caches
         .open(CACHE_NAME)
         .then((cache) => cache.put(request, response.clone()));

@@ -82,9 +82,10 @@ All Latin and Latin-Extended variable WOFF2 files are self-hosted in `assets/fon
    - Never fabricate Android UI text inside photographs.
    - Scene photos live in `assets/img/use-cases/*.webp` (`960×600` + `640w`/`480w` responsive `srcset` variants).
    - App captures live in `assets/img/screens/01..10.webp` (`540×1200`) inside `.usecase-device-stage` bezels.
-3. **Header Structure & Responsive Nav:**
+3. **Header Structure, Sticky Polish & Responsive Nav:**
    - Header link order mirrors home DOM order: `Features → Optical Lab → Use Cases → Pricing → User Guide → Privacy → Support`.
-   - `assets/js/boot.js` pre-applies theme, language, and desktop initial `.is-wide` hint synchronously before paint.
+   - `assets/js/boot.js` pre-applies theme, language, and desktop initial `html.boot-wide` hint synchronously before paint, which `assets/js/site.js` replaces with measured `.site-header.is-wide` via `ResizeObserver`; scrolling toggles `.site-header.is-stuck`, and interactive theme changes briefly toggle `html.is-theme-switching` across two frames to prevent off-screen `content-visibility` transition lag.
+   - Documentation sidebars (`.doc-toc ol`) use native CSS `scroll-target-group: auto` + `:is(:target-current, .target-current)` with `IntersectionObserver` fallback and `aria-current="location"` sync, plus a localized empty-state & clear action on `/guide/` live search.
 4. **Internationalization (i18n):**
    - Supported locales: `en`, `es`, `de`, `fr`, `pt`, `it`, `nl`, `pl`, `ja`, `ko`.
    - Resolution order: `?lang=` → `localStorage("dds-lang")` → `navigator.languages` → `"en"`.

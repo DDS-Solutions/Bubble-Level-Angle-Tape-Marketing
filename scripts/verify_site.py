@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import html as html_mod
 import json
 import os
 import re
@@ -18,8 +19,10 @@ from site_config import (
     I18N_ATTR_BINDINGS,
     I18N_PAGES,
     NON_EN_LANGS as LANGS,
+    OG_LOCALES,
     PAGES,
     SAFE_HREF_RE,
+    SITE_ORIGIN,
 )
 
 BARE_AMP_RE = re.compile(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]{1,31}|#\d{1,7}|#x[0-9a-fA-F]{1,6});)")
@@ -99,6 +102,41 @@ def check_css_and_tokens() -> None:
     if "controlBorder" not in dt.get("themes", {}).get("daylightLight", {}):
         fail("design-tokens.json missing themes.daylightLight.controlBorder")
 
+    def camel_to_kebab(name: str) -> str:
+        return re.sub(r"([A-Z])", lambda m: "-" + m.group(1).lower(), name)
+
+    def norm_tok(val: str) -> str:
+        return re.sub(r"\s+", "", val.strip().lower())
+
+    token_pairs: list[tuple[str, str]] = []
+    for k, obj in dt.get("brand", {}).items():
+        token_pairs.append((f"--brand-{camel_to_kebab(k)}", str(obj["$value"])))
+    for k, obj in dt.get("themes", {}).get("workshopDark", {}).items():
+        token_pairs.append((f"--{camel_to_kebab(k)}-dark", str(obj["$value"])))
+    for k, obj in dt.get("themes", {}).get("daylightLight", {}).items():
+        token_pairs.append((f"--{camel_to_kebab(k)}-light", str(obj["$value"])))
+    for k, obj in dt.get("themes", {}).get("highContrastAndroid", {}).items():
+        token_pairs.append((f"--android-hc-{camel_to_kebab(k)}", str(obj["$value"])))
+    for k, obj in dt.get("themes", {}).get("colorblindSafeAndroid", {}).items():
+        token_pairs.append((f"--android-cb-{camel_to_kebab(k)}", str(obj["$value"])))
+    for k, css_k in (("fontDisplay", "--font-display"), ("fontSans", "--font-sans"), ("fontMono", "--font-mono")):
+        if k in dt.get("typography", {}):
+            token_pairs.append((css_k, str(dt["typography"][k]["$value"])))
+    for k, obj in dt.get("radii", {}).items():
+        token_pairs.append((f"--radius-{camel_to_kebab(k)}", str(obj["$value"])))
+    for k, obj in dt.get("zIndex", {}).items():
+        token_pairs.append((f"--z-{camel_to_kebab(k)}", str(obj["$value"])))
+    for k, obj in dt.get("motion", {}).items():
+        css_k = "--ease-standard" if k == "easeStandard" else f"--duration-{camel_to_kebab(k)}"
+        token_pairs.append((css_k, str(obj["$value"])))
+
+    for css_var, json_val in token_pairs:
+        css_val = tok_map.get(css_var)
+        if css_val is None:
+            fail(f"tokens.css missing '{css_var}' mirrored in design-tokens.json")
+        elif norm_tok(css_val) != norm_tok(json_val):
+            fail(f"Token drift on '{css_var}': tokens.css='{css_val.strip()}' vs design-tokens.json='{json_val}'")
+
     with open("assets/css/styles.css", "r", encoding="utf-8") as f:
         styles = f.read()
     non_print = styles.split("@media print")[0]
@@ -170,14 +208,20 @@ class HtmlAuditor(HTMLParser):
         self.local_refs: list[str] = []
         self.has_csp = False
         self.has_referrer = False
+        self.og_locale: str | None = None
+        self.static_lang: str | None = None
+        self.jsonld_objects: list[dict] = []
         self.in_jsonld = False
         self.jsonld_buf: list[str] = []
         self.button_depth = 0
         self.i18n_keys: dict[str, str] = {}
+        self.bound_attrs: list[tuple[str, str, str, str | None]] = []
         self.in_select = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = dict(attrs)
+        if tag == "html":
+            self.static_lang = ad.get("data-static-lang")
         if "id" in ad and ad["id"]:
             if ad["id"] in self.ids:
                 fail(f"{self.path}: duplicate id='{ad['id']}'")
@@ -197,6 +241,8 @@ class HtmlAuditor(HTMLParser):
                 self.has_csp = True
             if (ad.get("name") or "").lower() == "referrer":
                 self.has_referrer = True
+            if (ad.get("property") or "").lower() == "og:locale":
+                self.og_locale = ad.get("content")
         if tag == "script":
             stype = (ad.get("type") or "").strip().lower()
             if stype == "application/ld+json":
@@ -241,6 +287,9 @@ class HtmlAuditor(HTMLParser):
         ):
             if da in ad and ad[da]:
                 self.i18n_keys[ad[da]] = kind
+        for da, ta in I18N_ATTR_BINDINGS:
+            if da in ad and ad[da]:
+                self.bound_attrs.append((da, ad[da], ta, ad.get(ta)))
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "select":
@@ -251,7 +300,9 @@ class HtmlAuditor(HTMLParser):
             self.in_jsonld = False
             raw = "".join(self.jsonld_buf).strip()
             try:
-                json.loads(raw)
+                parsed = json.loads(raw)
+                if isinstance(parsed, dict):
+                    self.jsonld_objects.append(parsed)
             except json.JSONDecodeError as exc:
                 fail(f"{self.path}: invalid JSON-LD: {exc}")
 
@@ -376,16 +427,39 @@ def check_i18n(expected_kinds: dict[str, str]) -> None:
 
 
 def check_built_site(out_dir: str) -> None:
-    expected = []
+    locale_dicts: dict[str, dict[str, str]] = {}
+    for lang in LANGS:
+        with open(f"assets/i18n/{lang}.json", "r", encoding="utf-8") as f:
+            locale_dicts[lang] = flatten(json.load(f))
+
     for lang in ["en"] + LANGS:
         for _, sub, _ in PAGES:
             p = os.path.join(out_dir, sub) if lang == "en" else os.path.join(out_dir, lang, sub)
-            expected.append(p)
-    for p in expected:
-        if not os.path.isfile(p):
-            fail(f"Built page missing: {p}")
-        else:
-            audit_html_file(p, root_dir=out_dir)
+            if not os.path.isfile(p):
+                fail(f"Built page missing: {p}")
+                continue
+            aud = audit_html_file(p, root_dir=out_dir)
+            if aud.static_lang != lang:
+                fail(f"{p}: expected data-static-lang='{lang}', got '{aud.static_lang}'")
+            if aud.og_locale != OG_LOCALES.get(lang):
+                fail(f"{p}: expected og:locale='{OG_LOCALES.get(lang)}', got '{aud.og_locale}'")
+            if lang != "en":
+                flat = locale_dicts[lang]
+                for key in aud.i18n_keys:
+                    if key not in flat:
+                        fail(f"{p}: corrupted or unknown data-i18n* key '{key}'")
+                for da, key, ta, actual in aud.bound_attrs:
+                    expected = flat.get(key)
+                    if expected is not None and html_mod.unescape(actual or "") != expected:
+                        fail(f"{p}: {ta} for {da}='{key}' was not localized")
+                expected_root = f"{SITE_ORIGIN}/{lang}/"
+                for obj in aud.jsonld_objects:
+                    if obj.get("@type") == "SoftwareApplication" and obj.get("url") != expected_root:
+                        fail(f"{p}: SoftwareApplication JSON-LD url not localized ({obj.get('url')})")
+                    if obj.get("@type") == "BreadcrumbList":
+                        items = obj.get("itemListElement") or []
+                        if items and items[0].get("item") != expected_root:
+                            fail(f"{p}: BreadcrumbList JSON-LD root url not localized ({items[0].get('item')})")
 
     sm_path = os.path.join(out_dir, "sitemap.xml")
     if not os.path.isfile(sm_path):

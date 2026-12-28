@@ -5,8 +5,8 @@
     "packageId": "com.ddssolutions.ddslevel",
     "sourceOfTruth": "assets/css/tokens.css",
     "androidPaletteSource": "app/src/main/java/com/ddssolutions/ddslevel/ui/theme/BubbleLevelColors.kt",
-    "version": "1.2.0",
-    "updated": "2026-12-09"
+    "version": "1.2.1",
+    "updated": "2026-12-27"
   },
   "brand": {
     "safetyOrange": { "$value": "#ff5722", "$type": "color", "$description": "Roll / primary CTA / brand accent (Color.kt SafetyOrange)" },
@@ -108,8 +108,8 @@
     "skipLink": { "$value": 9999, "$type": "number" }
   },
   "typography": {
-    "fontDisplay": { "$value": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Hiragino Sans\", \"Yu Gothic UI\", \"Meiryo\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif", "$type": "fontFamily" },
-    "fontSans": { "$value": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Hiragino Sans\", \"Yu Gothic UI\", \"Meiryo\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif", "$type": "fontFamily" },
+    "fontDisplay": { "$value": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Hiragino Sans\", \"Yu Gothic UI\", \"Meiryo\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", \"Noto Sans CJK JP\", \"Noto Sans CJK KR\", sans-serif", "$type": "fontFamily" },
+    "fontSans": { "$value": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Hiragino Sans\", \"Yu Gothic UI\", \"Meiryo\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", \"Noto Sans CJK JP\", \"Noto Sans CJK KR\", sans-serif", "$type": "fontFamily" },
     "fontMono": { "$value": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "$type": "fontFamily" }
   },
   "radii": {
