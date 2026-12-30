@@ -74,6 +74,7 @@ def check_js_syntax() -> None:
         "assets/js/academy-sim3d.js",
         "assets/js/academy-sim3d-hud.js",
         "assets/js/academy-sim3d-rigs.js",
+        "assets/js/academy-sim3d-craftsman.js",
         "assets/js/academy-sim3d-scenes.js",
         "assets/js/vendor/three.module.min.js",
         "assets/js/redirect-privacy.js",

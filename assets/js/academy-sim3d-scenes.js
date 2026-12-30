@@ -13,7 +13,7 @@ import {
   fmtNum,
   formatAngleUnit,
   formatSixteenths,
-} from "./academy-sim3d-hud.js?v=20261230d";
+} from "./academy-sim3d-hud.js?v=20261230f";
 
 export function createSceneSystem(THREE, ctx) {
   const {
@@ -34,6 +34,9 @@ export function createSceneSystem(THREE, ctx) {
     faceNpcToward,
     aimNpcHeadAt,
     reachNpcArmTo,
+    gripPhone,
+    kneelNpc,
+    riseFromKneel,
     placePhoneOnSlopedEdge,
     resetNpcPose,
     scratch: { _px, _py, _pz, _mPhone, _qTable, _qSpin, _qBump, _axisY, _axisZ },
@@ -44,6 +47,15 @@ export function createSceneSystem(THREE, ctx) {
 
   const sceneCache = new Map();
   let activeRefs = {};
+  const down = [0, -1, 0];
+  const up = [0, 1, 0];
+  const forward = [0, 0, -1];
+  const across = [1, 0, 0];
+
+  function smoothProgress(value, start, end) {
+    const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
+    return t * t * (3 - 2 * t);
+  }
 
   function getOrBuildSceneEntry(sceneId) {
     if (sceneCache.has(sceneId)) return sceneCache.get(sceneId);
@@ -131,7 +143,11 @@ export function createSceneSystem(THREE, ctx) {
       const g1Arrow = createArrow3D(mats.yellowGlow, 0.52);
       const g2Arrow = createArrow3D(mats.cyanGlow, 0.52);
       const sumArrow = createArrow3D(mats.greenGlow, 0.68);
-      group.add(g1Arrow, g2Arrow, sumArrow);
+      const arrows = new THREE.Group();
+      arrows.add(g1Arrow, g2Arrow, sumArrow);
+      arrows.position.set(0, 0.827, -0.37);
+      group.add(arrows);
+      refs.guides = arrows;
       refs.table = table;
       refs.g1Arrow = g1Arrow;
       refs.g2Arrow = g2Arrow;
@@ -230,11 +246,15 @@ export function createSceneSystem(THREE, ctx) {
       }
       group.add(ladder);
 
-      const wave1 = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.012, 8, 28), mats.ringWave);
+      const wave1 = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.012, 8, 28), mats.ringWave);
       const wave2 = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.01, 8, 28), mats.ringWave);
-      group.add(wave1, wave2);
+      refs.guides = new THREE.Group();
+      refs.guides.add(wave1, wave2);
+      group.add(refs.guides);
       refs.wave1 = wave1;
       refs.wave2 = wave2;
+      refs.fingerDir = [];
+      refs.palmDir = [];
     } else if (sceneId === "uc-9") {
       const ramp = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.09, 0.95), mats.wallMat);
       ramp.position.set(0, 0.26, -0.1);
@@ -303,6 +323,9 @@ export function createSceneSystem(THREE, ctx) {
 
     syncSliderProgressCss();
 
+    // Apply the breath before solving reaches to keep the hands on their targets.
+    npc.torso.position.y = 0.08 + (state.playing ? 0.004 * Math.sin(state.playClock * 1.65) : 0);
+
     if (id === "uc-1") {
       const rawDeg = state.sliderVal / 10;
       const bumpErr = state.mistake ? 1.8 : 0;
@@ -319,16 +342,20 @@ export function createSceneSystem(THREE, ctx) {
       phone.group.position.set(0.22, 0.804, 0.02);
       phone.group.rotation.set((dispP * Math.PI) / 180, 0, (-rawDeg * Math.PI) / 180, "XYZ");
 
-      npc.root.position.set(-0.64, -0.34, 0.32);
-      faceNpcToward(0.04, 0.06);
-      npc.leftLeg.hip.rotation.x = -1.25;
-      npc.leftLeg.knee.rotation.x = 1.45;
-      npc.rightLeg.hip.rotation.x = -0.35;
-      npc.rightLeg.knee.rotation.x = 1.55;
-      npc.torso.rotation.x = 0.28;
+      kneelNpc(-0.855, 0.315);
+      npc.root.rotation.y = 1.94;
+      // Shift weight over the supporting hand and drop the working shoulder.
+      npc.torso.rotation.set(0.86, 0, 0.69, "ZXY");
       aimNpcHeadAt(0.22, 0.79, 0.02);
-      reachNpcArmTo(npc.rightArm, -0.27, 0.09 + rawDeg * 0.008, 0.28);
-      reachNpcArmTo(npc.leftArm, -0.34, 0.76, -0.14);
+      // Follow the adjusting foot while keeping the fingers below the cabinet lip.
+      activeRefs.foot.getWorldPosition(_px);
+      reachNpcArmTo(
+        npc.rightArm, _px.x - 0.038, _px.y + 0.068 - 0.0067 * rawDeg, _px.z + 0.117,
+        [0.28, -1, -0.6], forward
+      );
+      _px.set(-0.54, 0.077 - 0.001 * rawDeg, -0.068);
+      activeRefs.island.localToWorld(_px);
+      reachNpcArmTo(npc.leftArm, _px.x, _px.y, _px.z, [1, 0, -0.45], down);
 
       const pStr = formatAngleUnit(dispP, uKey);
       const rStr = formatAngleUnit(dispR, uKey);
@@ -364,27 +391,29 @@ export function createSceneSystem(THREE, ctx) {
       placePhoneOnSlopedEdge(0, 1.32, -0.28, rawR, -0.06, 0.0325, 0.025, btnErr);
 
       const rRad = (rawR * Math.PI) / 180;
-      npc.root.position.set(-0.56, 0, 0.24);
+      npc.root.position.set(-0.49, 0, 0.17);
       faceNpcToward(-0.08, -0.26);
+      const lock = state.poseBlend ?? Number(state.locked);
+      npc.torso.rotation.set(0.08 + 0.14 * lock, 0, 0.33 * lock, "ZXY");
       reachNpcArmTo(
         npc.leftArm,
         -0.38 * Math.cos(rRad),
-        1.32 + 0.38 * Math.sin(rRad),
-        -0.2
+        1.246 + 0.38 * Math.sin(rRad),
+        -0.19, [0.62, 0.04, -1], up
       );
 
-      if (state.locked) {
-        aimNpcHeadAt(-0.18, 0.85, 0.44);
-        reachNpcArmTo(npc.rightArm, -0.24, 0.72, 0.5);
-      } else {
-        aimNpcHeadAt(phone.group.position.x, phone.group.position.y, phone.group.position.z);
-        reachNpcArmTo(
-          npc.rightArm,
-          phone.group.position.x - 0.14 * Math.cos(rRad),
-          phone.group.position.y + 0.14 * Math.sin(rRad),
-          -0.21
-        );
-      }
+      // Sweep the free hand clear of the shelf while turning to the drill.
+      const { x, y, z } = phone.group.position;
+      const arc = 4 * lock * (1 - lock);
+      aimNpcHeadAt(x - (x + 0.18) * lock, y + (0.85 - y) * lock, z + (0.44 - z) * lock);
+      reachNpcArmTo(
+        npc.rightArm,
+        (x - 0.14 * Math.cos(rRad)) * (1 - lock) - 0.25 * lock + 0.15 * arc,
+        (y + 0.14 * Math.sin(rRad)) * (1 - lock) + 0.704 * lock + 0.1 * arc,
+        -0.178 + 0.693 * lock + 0.08 * arc,
+        [0.6 - 0.3 * lock + 0.32 * arc, 0.7 - 1.2 * lock, 1.2 * lock - 0.2 - 0.54 * arc],
+        [0, -lock, lock - 1]
+      );
 
       readout = `${state.locked ? "HOLD " : ""}P ${fmtNum(0.2, 1)}°  |  R ${fmtNum(shownR, 1)}°`;
       tone = isLvl && !state.mistake ? "safe" : "tilted";
@@ -426,24 +455,25 @@ export function createSceneSystem(THREE, ctx) {
       const cosR = Math.cos(rad);
       placePhoneOnSlopedEdge(0.65, 0.75, -0.15, deg, 0.54, 0.11, 0.012);
 
-      // Step carpenter smoothly closer as rafter pitches steeper (0..60 deg) so both hands hold steady contact
-      npc.root.position.set(-0.22 + 0.22 * sinR, 0, 0.22 - 0.05 * sinR);
-      faceNpcToward(phone.group.position.x, -0.14);
-      npc.torso.rotation.x = 0.08;
+      // Plant the boots. Follow the moving contact by pivoting at the waist.
+      npc.root.position.set(0.051, 0, 0.235);
+      npc.root.rotation.y = 2.67;
+      const turn = Math.atan2(phone.group.position.x - npc.root.position.x, phone.group.position.z - npc.root.position.z) - npc.root.rotation.y;
+      npc.torso.rotation.set(0.47 - 0.18 * sinR, turn, 0.32 * sinR, "YXZ");
       aimNpcHeadAt(phone.group.position.x, phone.group.position.y, phone.group.position.z);
 
       // Left hand grips & pitches the Douglas-fir rafter up-slope; right hand steadies the phone on the rafter
       reachNpcArmTo(
         npc.leftArm,
-        0.65 - 0.74 * cosR + 0.045 * sinR,
-        0.75 + 0.74 * sinR + 0.045 * cosR,
-        -0.085
+        0.65 - 0.78 * cosR + 0.035 * sinR,
+        0.75 + 0.78 * sinR + 0.035 * cosR,
+        -0.039, [0.48, sinR * 1.5 - 0.47, -0.06], forward
       );
       reachNpcArmTo(
         npc.rightArm,
-        phone.group.position.x + 0.12 * cosR + 0.03 * sinR,
-        phone.group.position.y - 0.12 * sinR + 0.03 * cosR,
-        -0.095
+        phone.group.position.x + 0.174 * cosR + 0.006 * sinR,
+        phone.group.position.y - 0.174 * sinR + 0.006 * cosR,
+        -0.113, [0.42 * sinR, 0.42 * cosR, -1], [-cosR, sinR, 0], 0.68
       );
 
       const formatted = formatAngleUnit(dispDeg, uKey);
@@ -462,7 +492,7 @@ export function createSceneSystem(THREE, ctx) {
       });
     } else if (id === "uc-4") {
       const t = state.sliderVal / 100;
-      const yawSpin = Math.min(1, Math.max(0, (t - 0.2) / 0.6)) * Math.PI;
+      const yawSpin = smoothProgress(t, 0.2, 0.8) * Math.PI;
 
       phone.group.scale.set(1.85, 1.85, 1.85);
       phone.bump.scale.set(1.4, 2.2, 1.4);
@@ -473,21 +503,22 @@ export function createSceneSystem(THREE, ctx) {
       _qBump.setFromAxisAngle(_axisZ, (1.6 * Math.PI) / 180);
       phone.group.quaternion.copy(_qTable).multiply(_qSpin).multiply(_qBump);
 
-      npc.root.position.set(-0.76, 0, 0.34);
+      npc.root.position.set(-0.86, 0, 0.31);
       faceNpcToward(0, 0);
-      npc.torso.rotation.x = 0.22;
+      npc.torso.rotation.x = 0.58;
       aimNpcHeadAt(0, 0.89, 0);
-      reachNpcArmTo(npc.leftArm, -0.28, 0.91, -0.16);
-      reachNpcArmTo(npc.rightArm, -0.22, 0.91, 0.2);
+      // Lift the fingers as the long corners of the phone swing through.
+      const handHeight = 0.917 + 0.048 * (smoothProgress(t, 0.2, 0.32) - smoothProgress(t, 0.68, 0.8));
+      reachNpcArmTo(npc.leftArm, -0.3, handHeight, -0.16, across, down);
+      reachNpcArmTo(npc.rightArm, -0.242, handHeight, 0.2, across, down);
 
       if (activeRefs.g1Arrow) {
-        activeRefs.g1Arrow.position.set(-0.18, 0.89, 0);
+        activeRefs.g1Arrow.position.x = -0.18;
         activeRefs.g1Arrow.rotation.z = -0.09;
         activeRefs.g2Arrow.visible = t > 0.72 && !state.mistake;
-        activeRefs.g2Arrow.position.set(0.18, 0.89, 0);
+        activeRefs.g2Arrow.position.x = 0.18;
         activeRefs.g2Arrow.rotation.z = -0.01;
         activeRefs.sumArrow.visible = t >= 0.9 && !state.mistake;
-        activeRefs.sumArrow.position.set(0, 0.89, 0);
         activeRefs.sumArrow.rotation.z = -0.05;
       }
 
@@ -555,9 +586,9 @@ export function createSceneSystem(THREE, ctx) {
 
       npc.root.position.set(0, 0, 0.85);
       faceNpcToward(0, -2.2);
-      aimNpcHeadAt(0, 1.54, -2.2);
-      reachNpcArmTo(npc.leftArm, -0.085, 1.42, 0.4);
-      reachNpcArmTo(npc.rightArm, 0.085, 1.42, 0.4);
+      aimNpcHeadAt(0, 1.48, 0.38);
+      gripPhone(npc.leftArm);
+      gripPhone(npc.rightArm);
 
       if (activeRefs.frustum) {
         activeRefs.frustum.position.set(0, 1.46, -0.88);
@@ -589,30 +620,40 @@ export function createSceneSystem(THREE, ctx) {
         activeRefs.wallBPivot.rotation.y = ((trueCorner - 90) * Math.PI) / 180;
       }
 
-      const npcX = state.mistake ? 0.88 : 0.0;
-      npc.root.position.set(npcX, 0, 0.72);
+      const skew = state.poseBlend ?? Number(state.mistake);
+      const npcX = 0.88 * skew;
+      // Two side steps, planting one boot as the other clears the floor.
+      const stride = (skew * 2) % 1;
+      const weight = Math.sin(Math.PI * stride) ** 2;
+      npc.root.position.set(npcX, -0.034 * weight, 0.72);
+      for (const leg of [npc.leftLeg, npc.rightLeg]) {
+        const start = leg === npc.rightLeg ? 0 : 0.5;
+        const step = smoothProgress(stride, start, start + 0.5);
+        const bend = 0.32 * Math.sin(Math.PI * step);
+        const spread = (stride - step) * 0.59;
+        leg.hip.rotation.set(-bend, 0, spread, "ZXY");
+        leg.knee.rotation.x = 2 * bend;
+        leg.ankle.rotation.set(-bend, 0, -spread, "XYZ");
+      }
       faceNpcToward(0, -0.95);
       const aimYaw = npc.root.rotation.y;
       aimNpcHeadAt(0, 2.08, -0.95);
 
       const fwdX = Math.sin(aimYaw);
       const fwdZ = Math.cos(aimYaw);
-      const rightX = Math.cos(aimYaw);
-      const rightZ = -Math.sin(aimYaw);
       const phX = npcX + fwdX * 0.38;
-      const phY = 1.54;
+      const phY = 1.54 + npc.root.position.y;
       const phZ = 0.72 + fwdZ * 0.38;
       phone.group.position.set(phX, phY, phZ);
       phone.group.rotation.set(Math.PI / 2 - 0.32, aimYaw - Math.PI, 0, "YXZ");
 
-      // Grip outer left & right phone rails cleanly (rightX = cos(aimYaw) points toward NPC's +X left shoulder)
-      reachNpcArmTo(npc.leftArm, phX + rightX * 0.092 - fwdX * 0.014, phY - 0.02, phZ + rightZ * 0.092 - fwdZ * 0.014);
-      reachNpcArmTo(npc.rightArm, phX - rightX * 0.092 - fwdX * 0.014, phY - 0.02, phZ - rightZ * 0.092 - fwdZ * 0.014);
+      gripPhone(npc.leftArm);
+      gripPhone(npc.rightArm);
 
       if (activeRefs.frustum) {
         activeRefs.frustum.material = state.mistake ? mats.frustumWarn : mats.frustumCyan;
         activeRefs.frustum.position.set(npcX * 0.45, 1.84, -0.32);
-        activeRefs.frustum.rotation.set(-Math.PI / 2 + 0.32, 0, state.mistake ? -0.52 : 0);
+        activeRefs.frustum.rotation.set(-Math.PI / 2 + 0.32, 0, -0.52 * skew);
       }
 
       readout = state.halfMiter
@@ -638,7 +679,7 @@ export function createSceneSystem(THREE, ctx) {
         activeRefs.spanBar.scale.x = gapMeters / 0.6;
       }
 
-      const cardZ = state.mistake ? 0.04 : -0.195;
+      const cardZ = -0.195 + 0.235 * (state.poseBlend ?? Number(state.mistake));
       if (activeRefs.card) {
         activeRefs.card.position.z = cardZ;
         activeRefs.refBar.position.z = cardZ + 0.005;
@@ -647,11 +688,12 @@ export function createSceneSystem(THREE, ctx) {
       phone.group.position.set(0.16, 1.35, 0.28);
       phone.group.rotation.set(Math.PI / 2, 0, 0);
 
-      npc.root.position.set(0.1, 0, 0.72);
-      faceNpcToward(-0.06, -0.2);
-      aimNpcHeadAt(0.0, 1.34, -0.19);
-      reachNpcArmTo(npc.rightArm, 0.2, 1.33, 0.3);
-      reachNpcArmTo(npc.leftArm, -0.37, 1.34, Math.max(-0.08, cardZ + 0.05));
+      npc.root.position.set(-0.1, 0, 0.47);
+      npc.root.rotation.y = 3;
+      npc.torso.rotation.x = 0.14;
+      aimNpcHeadAt(0.16, 1.35, 0.28);
+      gripPhone(npc.rightArm);
+      reachNpcArmTo(npc.leftArm, -0.38, 1.34, cardZ + 0.09, [-0.3, 0.72, -1], forward);
 
       const measuredMm = state.mistake ? trueMm * 0.71 : trueMm;
       const impStr = formatSixteenths(measuredMm);
@@ -678,34 +720,42 @@ export function createSceneSystem(THREE, ctx) {
       const pct = state.sliderVal;
       const latchAt = DWELL_LATCH_THRESHOLDS[state.dwellIdx] || 60;
       const latched = pct >= latchAt;
-      const lowered = pct >= Math.min(92, latchAt + 22);
+      const lowerAt = Math.min(92, latchAt + 22);
+      const lowered = pct >= lowerAt;
 
-      // Stand cleanly on ladder rung 2 (y = 0.66) with boots resting flush on step
-      npc.root.position.set(0, 0.68, 0.04);
+      // Stand on the lower tread so the cap clears the joist at full reach.
+      npc.root.position.set(0, 0.3375, 0.253);
       npc.root.rotation.y = Math.PI - 0.16;
 
-      if (lowered) {
-        phone.group.position.set(0.06, 1.82, -0.22);
-        phone.group.rotation.set(0.62, -0.16, 0, "YXZ");
-        aimNpcHeadAt(0.06, 1.82, -0.22);
-        reachNpcArmTo(npc.rightArm, 0.11, 1.8, -0.2);
-      } else {
-        phone.group.position.set(0.06, 2.166, -0.1);
-        phone.group.rotation.set(Math.PI, 0, 0, "XYZ");
-        aimNpcHeadAt(0.06, 2.166, -0.1);
-        reachNpcArmTo(npc.rightArm, 0.08, 2.135, -0.09, 0.35, 0.22);
-      }
-      reachNpcArmTo(npc.leftArm, -0.24, 1.36, -0.02);
+      // Pull straight off the joist before rotating the top edge toward the eyes.
+      const travel = Math.max(0, Math.min(1, (pct - latchAt) / (lowerAt - latchAt)));
+      const drop = travel * travel * (3 - 2 * travel);
+      const turn = Math.max(0, (travel - 0.18) / 0.82);
+      const tilt = turn * turn * (3 - 2 * turn);
+      const { position, rotation, quaternion } = phone.group;
+      position.set(0.06, 2.166 - 0.346 * drop, -0.1 - 0.12 * drop);
+      rotation.set(Math.PI + (1.43 - Math.PI) * tilt, -0.16 * tilt, 0, "YXZ");
+      aimNpcHeadAt(position.x, position.y, position.z);
+
+      // Relax the wrist around the fingertips as the screen turns upright.
+      _px.set(0.075, 0.076 + 0.001 * tilt, 0.025 + 0.02 * tilt).applyQuaternion(quaternion).add(position);
+      _py.set(-0.895, -0.43, 0.105 - 0.24 * tilt).applyQuaternion(quaternion).toArray(activeRefs.fingerDir);
+      _pz.set(0.33 + 0.14 * tilt, -0.8, -0.52).applyQuaternion(quaternion).toArray(activeRefs.palmDir);
+      reachNpcArmTo(npc.rightArm, _px.x, _px.y, _px.z, activeRefs.fingerDir, activeRefs.palmDir, 1.3, -0.25);
+      reachNpcArmTo(npc.leftArm, -0.301, 1.31, 0.066, [0, -1, -0.45], across);
 
       const showWaves = latched || state.mistake;
       if (activeRefs.wave1) {
         activeRefs.wave1.visible = showWaves;
         activeRefs.wave2.visible = showWaves;
-        activeRefs.wave1.position.copy(phone.group.position);
-        activeRefs.wave2.position.copy(phone.group.position);
-        const pulse = 1 + ((pct % 20) / 20) * 0.45;
-        activeRefs.wave1.scale.set(pulse, pulse, pulse);
-        activeRefs.wave2.scale.set(pulse * 1.15, pulse * 1.15, pulse * 1.15);
+        // Let the pulses turn with the screen, staying below the joist.
+        activeRefs.wave1.position.copy(position);
+        activeRefs.wave2.position.copy(position);
+        activeRefs.wave1.rotation.set((1 - tilt) * Math.PI / 2, rotation.y, 0, "YXZ");
+        activeRefs.wave2.rotation.copy(activeRefs.wave1.rotation);
+        const pulse = 0.05 * Math.cos(pct * Math.PI / 10);
+        activeRefs.wave1.scale.setScalar(1 + pulse);
+        activeRefs.wave2.scale.setScalar(1 - pulse);
       }
 
       const dwellLabel = tStr(DWELL_KEYS[state.dwellIdx], "1.2s");
@@ -748,37 +798,41 @@ export function createSceneSystem(THREE, ctx) {
         });
       }
 
-      const rampAngle = steepFail ? 0.12 : 0.083;
-      if (stepIdx < 3) {
-        const cpX = -0.85 + stepIdx * 0.85;
-        const phBaseX = cpX + 0.08;
-        const phBaseY = 0.26 + 0.045 / Math.cos(rampAngle) + phBaseX * Math.tan(rampAngle);
-        phone.group.position.set(
-          phBaseX - 0.024 * Math.sin(rampAngle),
-          phBaseY + 0.024 * Math.cos(rampAngle),
-          -0.06
-        );
-        phone.group.rotation.set(0, 0, rampAngle, "XYZ");
-
-        npc.root.position.set(cpX - 0.24, -0.34, 0.52);
-        faceNpcToward(phBaseX, -0.06);
-        npc.leftLeg.hip.rotation.x = -1.2;
-        npc.leftLeg.knee.rotation.x = 1.42;
-        npc.rightLeg.hip.rotation.x = -0.38;
-        npc.rightLeg.knee.rotation.x = 1.52;
-        npc.torso.rotation.x = 0.34;
-        aimNpcHeadAt(phone.group.position.x, phone.group.position.y, phone.group.position.z);
-        reachNpcArmTo(npc.rightArm, phBaseX - 0.04, phBaseY + 0.04, 0.05);
-        reachNpcArmTo(npc.leftArm, cpX - 0.16, phBaseY + 0.03, 0.26);
-      } else {
-        npc.root.position.set(1.48, 0.46, -0.12);
-        npc.root.rotation.y = -0.42;
-        phone.group.position.set(1.34, 1.56, 0.18);
-        phone.group.rotation.set(0.62, -0.42, 0, "YXZ");
-        aimNpcHeadAt(1.34, 1.56, 0.18);
-        reachNpcArmTo(npc.leftArm, 1.41, 1.53, 0.21);
-        reachNpcArmTo(npc.rightArm, 1.27, 1.53, 0.15);
+      // Hold at each sampling point, then move to the next one. The same
+      // trajectory works for autoplay and scrubbing in either direction.
+      const rampAngle = activeRefs.ramp.rotation.z;
+      const station = smoothProgress(pct, 9, 30) + smoothProgress(pct, 41, 62);
+      const cpX = (station - 1) * 0.85;
+      const phBaseX = cpX + 0.08;
+      const phBaseY = 0.26 + 0.045 / Math.cos(rampAngle) + phBaseX * Math.tan(rampAngle);
+      const lift = smoothProgress(pct, 68, 89);
+      const rise = smoothProgress(pct, 70, 92);
+      const shift = Math.sin(Math.PI * station) ** 2;
+      kneelNpc(cpX - 0.23, 0.618 + 0.39 * rise, true);
+      faceNpcToward(phBaseX, -0.06);
+      // Alternate the supporting knee while shuffling along the ramp.
+      const stride = Math.PI * 4 * station;
+      for (const [leg, side] of [[npc.leftLeg, 1], [npc.rightLeg, -1]]) {
+        const bend = 0.13 * Math.max(0, -side * Math.sin(stride)) ** 2;
+        leg.hip.rotation.z = side * 0.12 * (1 - Math.cos(stride));
+        leg.hip.rotation.x -= bend;
+        leg.knee.rotation.x += bend;
       }
+      if (rise > 0) riseFromKneel(rise);
+      npc.torso.rotation.x = (1.18 - 0.13 * station - 0.08 * shift) * (1 - lift);
+      // Pick up the phone and read the report beside the ramp, keeping both
+      // hands on its rails throughout the lift and the return to the ground.
+      const { position, rotation } = phone.group;
+      position.set(
+        phBaseX - 0.024 * Math.sin(rampAngle) - 0.18 * lift,
+        (phBaseY + 0.024 * Math.cos(rampAngle) + 0.05 * shift) * (1 - lift) + (1.17 + npc.root.position.y) * lift,
+        -0.06 + 0.32 * lift + 0.39 * rise
+      );
+      rotation.set(0.85 * lift, (npc.root.rotation.y - Math.PI) * lift, rampAngle * (1 - lift), "YXZ");
+      aimNpcHeadAt(position.x, position.y, position.z);
+      // Allow space between the sleeves and apron while rising.
+      gripPhone(npc.leftArm, 1 - lift, 1.02);
+      gripPhone(npc.rightArm, 1 - lift, 0.65);
 
       const passWord = tStr("hudPass", "PASS");
       const failWord = tStr("hudFail", "FAIL");
@@ -836,16 +890,13 @@ export function createSceneSystem(THREE, ctx) {
       phone.group.position.set(0.2, 0.602, 0.02);
       phone.group.rotation.set(0, 0, (-tiltDeg * Math.PI) / 180, "XYZ");
 
-      npc.root.position.set(-0.6, -0.26, 0.34);
+      kneelNpc(-1.03, 0.34);
       faceNpcToward(0.2, 0.02);
-      npc.leftLeg.hip.rotation.x = -1.15;
-      npc.leftLeg.knee.rotation.x = 1.38;
-      npc.rightLeg.hip.rotation.x = -0.35;
-      npc.rightLeg.knee.rotation.x = 1.46;
-      npc.torso.rotation.x = 0.28;
+      npc.torso.rotation.x = 0.67;
       aimNpcHeadAt(0.2, 0.59, 0.02);
-      reachNpcArmTo(npc.rightArm, 0.02, 0.6, 0.14);
-      reachNpcArmTo(npc.leftArm, -0.28, 0.59, -0.12);
+      const deckSlope = Math.tan(tiltDeg * Math.PI / 180);
+      reachNpcArmTo(npc.rightArm, -0.24, 0.616 + 0.44 * deckSlope, 0.29, across, down);
+      reachNpcArmTo(npc.leftArm, -0.34, 0.616 + 0.54 * deckSlope, -0.06, across, down);
 
       readout = `${themeName} · ${Math.round(sunPct * 100)}% · R ${fmtNum(tiltDeg, 1)}°`;
       tone = tKey === "cb" ? "target" : tiltDeg === 0 ? "safe" : "warning";
@@ -879,17 +930,22 @@ export function createSceneSystem(THREE, ctx) {
 
     if (sliderVal && slider) {
       if (id === "uc-1" || id === "uc-2") sliderVal.textContent = `${fmtNum(state.sliderVal / 10, 1)}°`;
-      else if (id === "uc-3") sliderVal.textContent = `${state.sliderVal}°`;
+      else if (id === "uc-3") sliderVal.textContent = `${fmtNum(state.sliderVal, Number.isInteger(state.sliderVal) ? 0 : 1)}°`;
       else if (id === "uc-5") sliderVal.textContent = `${fmtNum(state.sliderVal / 2, 1)}°`;
       else if (id === "uc-6") sliderVal.textContent = `${fmtNum(state.sliderVal + 0.4, 1)}°`;
       else if (id === "uc-7") {
         sliderVal.textContent = state.tapeMetric
           ? `${fmtNum(state.sliderVal / 10, 1)} cm`
           : formatSixteenths(state.sliderVal);
-      } else sliderVal.textContent = `${state.sliderVal}%`;
+      } else sliderVal.textContent = `${Math.round(state.sliderVal)}%`;
       slider.setAttribute("aria-valuetext", sliderVal.textContent);
     }
   }
 
-  return { activateSceneGeometry, applySceneFrame };
+  function setScreenView(active) {
+    npc.root.visible = !active;
+    if (activeRefs.guides) activeRefs.guides.visible = !active;
+  }
+
+  return { activateSceneGeometry, applySceneFrame, setScreenView };
 }

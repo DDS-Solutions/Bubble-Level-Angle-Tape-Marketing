@@ -74,7 +74,7 @@ export const SCENE_CONFIGS = {
     min: -35,
     max: 35,
     initial: -24,
-    cam: { yaw: 0.58, pitch: 0.36, dist: 3.35, targetY: 0.78 },
+    cam: { yaw: 0.8, pitch: 0.33, dist: 3.05, targetY: 0.59, edgePitch: 0.48 },
     auxType: "unit",
   },
   "uc-2": {
@@ -90,7 +90,7 @@ export const SCENE_CONFIGS = {
     min: 0,
     max: 60,
     initial: 45,
-    cam: { yaw: 0.45, pitch: 0.24, dist: 3.3, targetY: 1.12 },
+    cam: { yaw: 0.95, pitch: 0.24, dist: 3.5, targetY: 1.02, edgeYaw: 0.85 },
     auxType: "unit",
   },
   "uc-4": {
@@ -98,7 +98,7 @@ export const SCENE_CONFIGS = {
     min: 0,
     max: 100,
     initial: 0,
-    cam: { yaw: 0.52, pitch: 0.42, dist: 2.65, targetY: 0.88 },
+    cam: { yaw: 0.52, pitch: 0.42, dist: 2.95, targetY: 0.9, edgePitch: 0.36 },
     auxType: "calstep",
   },
   "uc-5": {
@@ -106,7 +106,7 @@ export const SCENE_CONFIGS = {
     min: -25,
     max: 25,
     initial: -8,
-    cam: { yaw: -0.52, pitch: 0.24, dist: 4.1, targetY: 1.32 },
+    cam: { yaw: -0.52, pitch: 0.24, dist: 4.1, targetY: 1.32, edgeYaw: -0.84 },
     auxType: "overlay",
   },
   "uc-6": {
@@ -114,7 +114,7 @@ export const SCENE_CONFIGS = {
     min: 84,
     max: 98,
     initial: 91,
-    cam: { yaw: -0.44, pitch: 0.2, dist: 3.45, targetY: 1.42 },
+    cam: { yaw: -0.55, pitch: 0.2, dist: 3.65, targetY: 1.42, edgeYaw: -0.82 },
     auxType: "miter",
   },
   "uc-7": {
@@ -122,7 +122,7 @@ export const SCENE_CONFIGS = {
     min: 95,
     max: 240,
     initial: 132,
-    cam: { yaw: 0.36, pitch: 0.2, dist: 3.15, targetY: 1.24 },
+    cam: { yaw: 0.78, pitch: 0.2, dist: 3.15, targetY: 1.24, edgeYaw: 0.83 },
     auxType: "tapeunit",
   },
   "uc-8": {
@@ -130,7 +130,7 @@ export const SCENE_CONFIGS = {
     min: 0,
     max: 100,
     initial: 25,
-    cam: { yaw: 0.62, pitch: 0.22, dist: 3.85, targetY: 1.48 },
+    cam: { yaw: 0.62, pitch: 0.025, dist: 3.85, targetY: 1.42, edgePitch: -0.16 },
     auxType: "dwell",
   },
   "uc-9": {
@@ -138,7 +138,7 @@ export const SCENE_CONFIGS = {
     min: 0,
     max: 100,
     initial: 35,
-    cam: { yaw: 0.56, pitch: 0.3, dist: 4.25, targetY: 0.95 },
+    cam: { yaw: 0.56, pitch: 0.36, dist: 4.65, targetY: 0.78, edgePitch: 0.68 },
     auxType: "pdf",
   },
   "uc-10": {
@@ -146,7 +146,7 @@ export const SCENE_CONFIGS = {
     min: 0,
     max: 100,
     initial: 80,
-    cam: { yaw: 0.52, pitch: 0.32, dist: 3.45, targetY: 0.92 },
+    cam: { yaw: 0.52, pitch: 0.32, dist: 3.45, targetY: 0.92, edgePitch: 0.44 },
     auxType: "theme",
   },
 };
@@ -251,7 +251,12 @@ export function createPhoneHudRenderer(THREE, renderer) {
   screenTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   screenTexture.minFilter = THREE.LinearMipmapLinearFilter;
   screenTexture.magFilter = THREE.LinearFilter;
-  const screenMat = new THREE.MeshBasicMaterial({ map: screenTexture });
+  // Keep the live display in front of the dark glass on lower-precision
+  // depth buffers, especially when the handset is small or nearly edge-on.
+  const screenMat = new THREE.MeshBasicMaterial({
+    map: screenTexture, toneMapped: false,
+    polygonOffset: true, polygonOffsetUnits: -2,
+  });
 
   function drawPhoneHUD(hud, themeIdx = 0) {
     const tKey = hud.forceCameraDark ? "workshop" : THEME_KEYS[themeIdx] || "workshop";

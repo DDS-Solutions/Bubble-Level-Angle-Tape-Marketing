@@ -3035,11 +3035,56 @@ dialog.app-dialog::backdrop {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 50% var(--photo-focus, 50%);
+}
+
+/* Crop the original photo and the decorative display together. */
+.usecase-scene {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 16 / 10;
+  direction: ltr;
+}
+
+.usecase-media > .usecase-scene {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--photo-focus);
+  translate: 0 calc(-1 * var(--photo-focus));
+}
+
+.usecase-scene > .usecase-scene-screen {
+  position: absolute;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: fill;
+  transform-origin: top left;
+  border-radius: 10% / 5%;
+  opacity: 0.86;
+  filter: brightness(1.24);
+  pointer-events: none;
+}
+
+/* Boost small readouts seen at grazing angles in the wider shots. */
+:is(.uc-photo-1, .uc-photo-9, .uc-photo-10) > .usecase-scene-screen {
+  filter: brightness(2.15) saturate(1.3);
+}
+
+/* Keep thumbs in front of the viewfinder. */
+.uc-photo-5 > .usecase-scene-screen {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 34% 100%, 55% 94%, 60% 86%, 55% 78%, 43% 74%, 0 72%);
+}
+
+.uc-photo-6 > .usecase-scene-screen {
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 72% 100%, 55% 95%, 36% 96%, 18% 100%, 0 100%);
+}
+
+.usecase-media > :is(.usecase-photo, .usecase-scene) {
   transition: transform var(--duration-photo) var(--ease-standard);
 }
 
-.usecase-card:hover .usecase-photo {
+.usecase-card:hover .usecase-media > :is(.usecase-photo, .usecase-scene) {
   transform: scale(1.03);
 }
 
@@ -3752,7 +3797,7 @@ dialog.app-dialog.usecase-dialog[data-zoomed="true"] .uc-dialog-zoom-pill {
   background: var(--bg-dark);
 }
 
-.uc-dialog-scene-wrap img {
+.uc-dialog-scene-wrap #uc-dialog-photo {
   display: block;
   inline-size: 100%;
   block-size: auto;
@@ -3931,16 +3976,13 @@ dialog.app-dialog.usecase-dialog[data-zoomed="true"] .uc-dialog-zoom-pill {
 .uc-card-9 { view-transition-name: uc-9; }
 .uc-card-10 { view-transition-name: uc-10; }
 
-.uc-photo-1 { object-position: 50% 45%; }
-.uc-photo-2 { object-position: 50% 45%; }
-.uc-photo-3 { object-position: 50% 35%; }
-.uc-photo-4 { object-position: 50% 55%; }
-.uc-photo-5 { object-position: 50% 35%; }
-.uc-photo-6 { object-position: 50% 35%; }
-.uc-photo-7 { object-position: 50% 52%; }
-.uc-photo-8 { object-position: 50% 28%; }
-.uc-photo-9 { object-position: 50% 48%; }
-.uc-photo-10 { object-position: 50% 38%; }
+.uc-photo-1, .uc-photo-2 { --photo-focus: 45%; }
+.uc-photo-3, .uc-photo-5, .uc-photo-6 { --photo-focus: 35%; }
+.uc-photo-4 { --photo-focus: 55%; }
+.uc-photo-7 { --photo-focus: 52%; }
+.uc-photo-8 { --photo-focus: 28%; }
+.uc-photo-9 { --photo-focus: 48%; }
+.uc-photo-10 { --photo-focus: 38%; }
 
 /* Play Data Safety Summary Grid & Support Closed Testing Card */
 .data-safety-grid {
@@ -4385,7 +4427,7 @@ a.academy-track-chip:hover {
   .filter-chip,
   .tier-chip,
   .usecase-card,
-  .usecase-photo,
+  .usecase-media > :is(.usecase-photo, .usecase-scene),
   .usecase-phone-trigger,
   .usecase-phone-bezel,
   .usecase-zoom-icon,
@@ -4398,7 +4440,7 @@ a.academy-track-chip:hover {
     animation: none;
   }
 
-  .usecase-card:hover .usecase-photo,
+  .usecase-card:hover .usecase-media > :is(.usecase-photo, .usecase-scene),
   .usecase-phone-trigger:hover {
     transform: none;
   }

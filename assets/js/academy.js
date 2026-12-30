@@ -277,7 +277,7 @@ async function initBubbleAcademy() {
     if (sim) return Promise.resolve(sim);
     if (!simPromise) {
       const bootScene = pendingSceneReq && hasScene(pendingSceneReq.simId) ? pendingSceneReq.simId : "uc-1";
-      simPromise = import("./academy-sim3d.js?v=20261230e")
+      simPromise = import("./academy-sim3d.js?v=20261230f")
         .then(({ createAcademySimulator }) =>
           createAcademySimulator({
             canvas,

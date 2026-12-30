@@ -5,11 +5,65 @@
  * digit scraping), and focus-safe live-localized Screen Inspector <dialog>.
  */
 
+// Corners of each visible display in its 960 × 600 job-site photo, clockwise
+// from the top left of the app. Leave backs, edge views and empty scenes alone.
+const phoneFaces = {
+  "uc-1": [[666, 244], [710, 230], [839, 261], [799, 278]],
+  "uc-2": [[326, 298], [316, 221], [444, 218], [455, 291]],
+  "uc-4": [[650, 169], [907, 204], [612, 445], [305, 385]],
+  "uc-5": [[661, 253], [655, 199], [750, 166], [756, 229]],
+  "uc-6": [[600, 171], [633, 158], [659, 244], [629, 261]],
+  "uc-9": [[513, 433], [540, 438], [496, 469], [470, 462]],
+  "uc-10": [[600, 439], [625, 434], [706, 449], [676, 455]],
+};
+
+function showPhotoScreen(photo, card) {
+  const corners = phoneFaces[card.dataset.ucId];
+  let frame = photo.closest(".usecase-scene");
+  if (frame?.classList.contains(card.dataset.photoClass)) return;
+  frame?.querySelector(".usecase-scene-screen")?.remove();
+  if (frame) frame.className = "usecase-scene";
+  if (!corners || !card.dataset.screen || !CSS.supports("width", "1cqi")) return;
+  if (!frame) {
+    frame = document.createElement("span");
+    photo.before(frame);
+    frame.append(photo);
+  }
+  frame.className = "usecase-scene " + card.dataset.photoClass;
+  const screen = document.createElement("img");
+  screen.className = "usecase-scene-screen";
+  screen.alt = "";
+  screen.loading = "lazy";
+  screen.src = card.dataset.screen;
+
+  // Project the existing app capture onto the four corners. Normalizing the
+  // perspective distance to the frame width keeps the fit across srcset sizes.
+  const [[x, y], [rx, ry], [bx, by], [lx, ly]] = corners;
+  const dx = x - rx + bx - lx;
+  const dy = y - ry + by - ly;
+  const det = (rx - bx) * (ly - by) - (ry - by) * (lx - bx);
+  const u = (dx * (ly - by) - dy * (lx - bx)) / det;
+  const v = (dy * (rx - bx) - dx * (ry - by)) / det;
+  const a = (1 + u) / 960;
+  const b = (1 + v) / 600;
+  screen.style.left = `${100 * x / 960}%`;
+  screen.style.top = `${100 * y / 600}%`;
+  screen.style.transform = `perspective(100cqi) matrix3d(
+    ${(rx - x) * a}, ${(ry - y) * a}, ${-u}, 0,
+    ${(lx - x) * b}, ${(ly - y) * b}, ${-v * 960 / 600}, 0,
+    0, 0, 1, 0, 0, 0, 0, 1)`;
+  frame.append(screen);
+}
+
 function initUseCaseGallery() {
   const grid = document.getElementById("usecase-grid");
   if (!grid) return;
 
   const cards = Array.from(grid.querySelectorAll(".usecase-card"));
+  for (const card of cards) {
+    const photo = card.querySelector(".usecase-photo");
+    if (photo) showPhotoScreen(photo, card);
+  }
   const featureBtns = Array.from(document.querySelectorAll("[data-filter-feature]"));
   const tierBtns = Array.from(document.querySelectorAll("[data-filter-tier]"));
   const countEl = document.getElementById("gallery-count");
@@ -219,6 +273,7 @@ function initUseCaseGallery() {
       dlgPhoto.alt = photoImg.getAttribute("alt") || "";
       const posClass = card.dataset.photoClass || "";
       dlgPhoto.className = posClass;
+      showPhotoScreen(dlgPhoto, card);
     }
     if (dlgScreen && screenImg) {
       const nextScreen = card.dataset.screen || screenImg.getAttribute("src") || "";

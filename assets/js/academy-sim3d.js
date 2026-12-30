@@ -15,9 +15,9 @@ import {
   getActiveLang,
   readSimStrings,
   createPhoneHudRenderer,
-} from "./academy-sim3d-hud.js?v=20261230d";
-import { createRigSystem } from "./academy-sim3d-rigs.js?v=20261230d";
-import { createSceneSystem } from "./academy-sim3d-scenes.js?v=20261230d";
+} from "./academy-sim3d-hud.js?v=20261230f";
+import { createRigSystem } from "./academy-sim3d-rigs.js?v=20261230f";
+import { createSceneSystem } from "./academy-sim3d-scenes.js?v=20261230f";
 
 export { SCENE_CONFIGS, readSimStrings };
 
@@ -78,14 +78,15 @@ export async function createAcademySimulator(dom) {
 
     const camera = new THREE.PerspectiveCamera(40, 16 / 10, 0.1, 30);
 
-    const hemiLight = new THREE.HemisphereLight(0xa8c2e8, 0x1a1e26, 1.05);
+    // Warm reflected light keeps skin and fabric readable under the cap and cuffs.
+    const hemiLight = new THREE.HemisphereLight(0xc6dcff, 0xb49380, 1.52);
     scene.add(hemiLight);
 
     const dirLight = new THREE.DirectionalLight(0xfff5e8, 1.55);
     dirLight.position.set(3.2, 5.4, 3.6);
     scene.add(dirLight);
 
-    const rimCyan = new THREE.DirectionalLight(0x00e5ff, 0.42);
+    const rimCyan = new THREE.DirectionalLight(0x70dbff, 0.85);
     rimCyan.position.set(-3.5, 2.4, -2.8);
     scene.add(rimCyan);
 
@@ -119,6 +120,8 @@ export async function createAcademySimulator(dom) {
       themeIdx: 0,
       playing: false,
       playClock: 0,
+      playFrom: 0,
+      poseBlend: null,
       yaw: 0.58,
       pitch: 0.36,
       dist: 3.35,
@@ -133,6 +136,7 @@ export async function createAcademySimulator(dom) {
 
     let rafId = null;
     let lastFrameMs = 0;
+    let poseChange = null;
 
     const prefersReducedMotion = () =>
       Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -150,7 +154,7 @@ export async function createAcademySimulator(dom) {
       slider.style.setProperty("--slider-progress", `${pct.toFixed(1)}%`);
     };
 
-    const { activateSceneGeometry, applySceneFrame } = createSceneSystem(THREE, {
+    const { activateSceneGeometry, applySceneFrame, setScreenView } = createSceneSystem(THREE, {
       mats,
       npc,
       phone,
@@ -227,13 +231,8 @@ export async function createAcademySimulator(dom) {
         state.camTargetX = 0;
         state.camTargetZ = -0.15;
       } else if (preset === "edge") {
-        phone.group.updateWorldMatrix(true, false);
-        phone.group.getWorldPosition(tmpPhonePos);
-        state.camTargetX = tmpPhonePos.x;
-        state.targetY = tmpPhonePos.y;
-        state.camTargetZ = tmpPhonePos.z;
-        state.yaw = meta.cam.yaw + 0.38;
-        state.pitch = 0.2;
+        state.yaw = meta.cam.edgeYaw ?? meta.cam.yaw + 0.38;
+        state.pitch = meta.cam.edgePitch ?? 0.2;
         state.dist = Math.max(1.05, Math.min(1.65, meta.cam.dist * 0.44));
       }
       syncCamPresetButtons();
@@ -245,7 +244,16 @@ export async function createAcademySimulator(dom) {
     }
 
     function updateCameraTransform() {
-      npc.root.visible = state.camPreset !== "screen";
+      setScreenView(state.camPreset === "screen");
+      // Compensate for the dark pixels averaged into the small workshop view.
+      screenMat.color.setScalar(state.camPreset === "screen" || state.themeIdx === 1 ? 1 : 1.6);
+      if (state.camPreset === "edge") {
+        // Keep the hand and tool in frame when the lesson moves the phone.
+        phone.group.getWorldPosition(tmpPhonePos);
+        state.camTargetX = tmpPhonePos.x;
+        state.targetY = tmpPhonePos.y;
+        state.camTargetZ = tmpPhonePos.z;
+      }
       if (state.camPreset === "screen") {
         phone.group.updateWorldMatrix(true, false);
         phone.group.getWorldPosition(tmpPhonePos);
@@ -253,9 +261,15 @@ export async function createAcademySimulator(dom) {
         // Phone lies flat in local XZ with OLED screen facing +Y and top edge toward -Z
         tmpPhoneNormal.set(0, 1, 0).applyQuaternion(tmpPhoneQuat).normalize();
         tmpPhoneUp.set(0, 0, -1).applyQuaternion(tmpPhoneQuat).normalize();
-        const camDist = 0.44;
+        // Frame the entire handset, including the enlarged calibration prop,
+        // below the camera controls. Allow for roll in edge-on lessons.
+        const margin = Math.min(0.2, 54 / renderer.domElement.clientHeight);
+        const halfHeight = state.sceneId === "uc-2" ? 0.09 : 0.173;
+        const halfWidth = state.sceneId === "uc-2" || state.sceneId === "uc-3" ? 0.173 : 0.112;
+        const fit = Math.max(halfHeight / (1 - 2 * margin), halfWidth / (camera.aspect * 0.9));
+        const camDist = phone.group.scale.x * (0.01 + fit / Math.tan(camera.fov * Math.PI / 360));
         camera.position.copy(tmpPhonePos).addScaledVector(tmpPhoneNormal, camDist);
-        if (Math.abs(tmpPhoneNormal.y) > 0.92) {
+        if (state.sceneId === "uc-8" || state.sceneId === "uc-9" || Math.abs(tmpPhoneNormal.y) > 0.92) {
           camera.up.copy(tmpPhoneUp);
         } else {
           camera.up.set(0, 1, 0);
@@ -279,7 +293,7 @@ export async function createAcademySimulator(dom) {
         phone.group.getWorldPosition(tmpPhonePos);
         const offset = camera.position.clone().sub(tmpPhonePos);
         state.dist = Math.max(0.55, Math.min(6.2, offset.length()));
-        state.pitch = Math.max(0.06, Math.min(1.15, Math.asin(Math.max(-0.99, Math.min(0.99, offset.y / state.dist)))));
+        state.pitch = Math.max(-1.45, Math.min(1.45, Math.asin(Math.max(-1, Math.min(1, offset.y / state.dist)))));
         state.yaw = Math.atan2(offset.x, offset.z);
         state.camTargetX = tmpPhonePos.x;
         state.targetY = tmpPhonePos.y;
@@ -293,24 +307,30 @@ export async function createAcademySimulator(dom) {
 
     function resizeRendererIfNeeded() {
       if (!state.needsResize) return;
-      const rect = canvas.parentElement?.getBoundingClientRect();
+      const rect = canvas.getBoundingClientRect();
       if (!rect || rect.width < 10) return;
       state.needsResize = false;
       const w = Math.round(rect.width);
-      const h = Math.max(300, Math.round(rect.height));
+      const h = Math.max(1, Math.round(rect.height));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
+      camera.zoom = Math.min(1, camera.aspect / 1.2);
       camera.updateProjectionMatrix();
     }
 
     function renderOnce() {
       if (!state.isVisible || state.contextLost) return;
+      // Only blink during guided playback. Pausing mid-blink reopens the eyes.
+      const blink = state.playing ? Math.max(0, 1 - Math.abs(state.playClock % 3.85 - 1.7) / 0.11) : 0;
+      for (const { lids } of npc.eyes) lids.scale.y = 1 - 0.94 * blink;
       resizeRendererIfNeeded();
       updateCameraTransform();
       renderer.render(scene, camera);
     }
 
     function stopPlaying() {
+      poseChange = null;
+      state.poseBlend = null;
       state.playing = false;
       playBtn?.setAttribute("aria-pressed", "false");
       if (rafId !== null) {
@@ -319,30 +339,59 @@ export async function createAcademySimulator(dom) {
       }
     }
 
+    function animatePose(enabled, duration) {
+      if (prefersReducedMotion() || !state.isVisible) return;
+      const from = state.poseBlend ?? Number(!enabled);
+      state.poseBlend = from;
+      poseChange = { from, to: Number(enabled), start: performance.now(), duration };
+      if (rafId === null) rafId = requestAnimationFrame(tickLoop);
+    }
+
+    function advanceDemo(dt) {
+      state.playClock += dt;
+      const cfg = SCENE_CONFIGS[state.sceneId];
+      const span = cfg.max - cfg.min;
+      if (state.sceneId === "uc-1" || state.sceneId === "uc-2" || state.sceneId === "uc-5") {
+        // Ease in from the current setting and return to level before each repeat.
+        const cycle = state.playClock % 5.6;
+        const fade = Math.min(1, cycle / 0.8);
+        const start = state.playClock < 0.8 ? state.playFrom * (1 - fade * fade * (3 - 2 * fade)) : 0;
+        const damped = Math.sin(cycle * 2.4) * Math.max(0, 1 - cycle / 4.4) ** 2;
+        state.sliderVal = start + cfg.max * 0.85 * damped * fade;
+      } else {
+        const phase = Math.acos(1 - 2 * (state.playFrom - cfg.min) / span);
+        const rate = state.sceneId === "uc-9" ? 0.4 : state.sceneId === "uc-8" ? 0.58 : 0.95;
+        const wave = (1 - Math.cos(phase + state.playClock * rate)) / 2;
+        state.sliderVal = cfg.min + wave * span;
+      }
+      if (slider) slider.value = String(state.sliderVal);
+    }
+
     function tickLoop(nowMs) {
       rafId = null;
-      if (!state.playing || !state.isVisible || state.contextLost || document.hidden || prefersReducedMotion()) {
+      if (!state.isVisible || state.contextLost || document.hidden || prefersReducedMotion()) {
         stopPlaying();
+        applySceneFrame();
         renderOnce();
         return;
       }
-      const dt = lastFrameMs ? Math.min(0.05, (nowMs - lastFrameMs) / 1000) : 0.016;
-      lastFrameMs = nowMs;
-      state.playClock += dt;
-
-      const cfg = SCENE_CONFIGS[state.sceneId];
-      const span = cfg.max - cfg.min;
-      const wave = (Math.sin(state.playClock * 1.35) + 1) / 2;
-      if (state.sceneId === "uc-1" || state.sceneId === "uc-2" || state.sceneId === "uc-5") {
-        const damped = Math.cos(state.playClock * 1.4) * Math.max(0, 1 - (state.playClock % 4.5) / 3.2);
-        state.sliderVal = Math.round(damped * cfg.max * 0.75);
-      } else {
-        state.sliderVal = Math.round(cfg.min + wave * span);
+      if (state.playing) {
+        const dt = lastFrameMs ? Math.min(0.05, (nowMs - lastFrameMs) / 1000) : 0.016;
+        lastFrameMs = nowMs;
+        advanceDemo(dt);
       }
-      if (slider) slider.value = String(state.sliderVal);
+      if (poseChange) {
+        const { start, duration, from, to } = poseChange;
+        const t = Math.max(0, Math.min(1, (nowMs - start) / duration));
+        state.poseBlend = from + (to - from) * t * t * (3 - 2 * t);
+        if (t === 1) {
+          state.poseBlend = null;
+          poseChange = null;
+        }
+      }
       applySceneFrame();
       renderOnce();
-      rafId = requestAnimationFrame(tickLoop);
+      if (state.playing || poseChange) rafId = requestAnimationFrame(tickLoop);
     }
 
     function setScene(sceneId, { announce = false } = {}) {
@@ -392,8 +441,9 @@ export async function createAcademySimulator(dom) {
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && state.playing) {
+      if (document.hidden && (state.playing || poseChange)) {
         stopPlaying();
+        applySceneFrame();
       } else if (!document.hidden) {
         renderOnce();
       }
@@ -439,6 +489,7 @@ export async function createAcademySimulator(dom) {
         return;
       }
       state.playing = !state.playing;
+      state.playFrom = state.sliderVal;
       state.playClock = 0;
       lastFrameMs = 0;
       playBtn.setAttribute("aria-pressed", String(state.playing));
@@ -449,6 +500,8 @@ export async function createAcademySimulator(dom) {
 
     mistakeBtn?.addEventListener("click", () => {
       state.mistake = !state.mistake;
+      if (state.sceneId === "uc-6") animatePose(state.mistake, 1050);
+      if (state.sceneId === "uc-7") animatePose(state.mistake, 430);
       mistakeBtn.setAttribute("aria-pressed", String(state.mistake));
       applySceneFrame();
       renderOnce();
@@ -460,6 +513,7 @@ export async function createAcademySimulator(dom) {
       if (auxType === "unit") state.unitIdx = (state.unitIdx + 1) % UNITS.length;
       else if (auxType === "lock") {
         state.locked = !state.locked;
+        animatePose(state.locked, 850);
         if (state.locked) {
           state.lockedRoll = state.sliderVal / 10 + (state.mistake ? 1.4 : 0);
         }
@@ -503,10 +557,10 @@ export async function createAcademySimulator(dom) {
         state.yaw -= 0.1;
       } else if (e.key === "ArrowUp") {
         releaseScreenLockForManualOrbit();
-        state.pitch = Math.min(1.15, state.pitch + 0.08);
+        state.pitch = Math.min(1.45, state.pitch + 0.08);
       } else if (e.key === "ArrowDown") {
         releaseScreenLockForManualOrbit();
-        state.pitch = Math.max(0.06, state.pitch - 0.08);
+        state.pitch = Math.max(-1.45, state.pitch - 0.08);
       } else if (e.key === "+" || e.key === "=") {
         releaseScreenLockForManualOrbit();
         state.dist = Math.max(0.65, state.dist - 0.25);
@@ -611,7 +665,7 @@ export async function createAcademySimulator(dom) {
         const dx = e.clientX - prevX;
         const dy = e.clientY - prevY;
         state.yaw -= dx * 0.0075;
-        state.pitch = Math.max(0.06, Math.min(1.15, state.pitch + dy * 0.006));
+        state.pitch = Math.max(-1.45, Math.min(1.45, state.pitch + dy * 0.006));
         renderOnce();
       }
     });
@@ -647,7 +701,7 @@ export async function createAcademySimulator(dom) {
         state.needsResize = true;
         renderOnce();
       });
-      ro.observe(canvas.parentElement);
+      ro.observe(canvas);
     } else {
       window.addEventListener(
         "resize",

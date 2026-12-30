@@ -246,6 +246,9 @@
 
 .sim3d-viewport-wrap {
   position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
   min-block-size: 23rem;
   background: var(--bg-dark);
   border-inline-end: 1px solid var(--border-dark);
@@ -254,7 +257,6 @@
 
 @media (max-width: 900px) {
   .sim3d-viewport-wrap {
-    block-size: 21rem;
     min-block-size: 21rem;
     border-inline-end: 0;
     border-block-end: 1px solid var(--border-dark);
@@ -361,6 +363,27 @@
   background: var(--surface-elevated-dark);
   border-color: var(--brand-target-cyan);
   color: var(--brand-target-cyan);
+}
+
+/* Give wrapped camera controls their own space above narrow workshop views. */
+@container (max-width: 31rem) {
+  .sim3d-viewport-top {
+    position: static;
+    order: -1;
+    padding: 0.65rem 0.65rem 0;
+  }
+
+  .sim3d-cam-bar {
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+  }
+
+  .sim3d-canvas {
+    position: relative;
+    flex: 1;
+    block-size: 0;
+    min-block-size: 19rem;
+  }
 }
 
 .sim3d-fallback {
