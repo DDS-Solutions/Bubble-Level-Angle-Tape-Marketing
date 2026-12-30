@@ -6,7 +6,7 @@
  */
 const CACHE_PREFIX = "bubble-level-angle-tape-";
 const LEGACY_CACHE_NAME = "dds-level-v2026-12-09-1";
-const CACHE_NAME = `${CACHE_PREFIX}v2026-12-30-5`;
+const CACHE_NAME = `${CACHE_PREFIX}v2026-12-30-7`;
 const PRECACHE_URLS = [
   "./",
   "./guide/",

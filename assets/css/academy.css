@@ -249,24 +249,24 @@
   min-block-size: 23rem;
   background: var(--bg-dark);
   border-inline-end: 1px solid var(--border-dark);
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
+  overflow: hidden;
 }
 
 @media (max-width: 900px) {
   .sim3d-viewport-wrap {
-    min-block-size: 19.5rem;
+    block-size: 21rem;
+    min-block-size: 21rem;
     border-inline-end: 0;
     border-block-end: 1px solid var(--border-dark);
   }
 }
 
 .sim3d-canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  min-block-size: 19.5rem;
   cursor: grab;
   touch-action: pan-y;
 }
@@ -280,11 +280,22 @@
   outline-offset: -3px;
 }
 
-.sim3d-hud-chip {
+.sim3d-viewport-top {
   position: absolute;
-  inset-block-start: 0.75rem;
-  inset-inline-start: 0.75rem;
-  max-inline-size: calc(100% - 1.5rem);
+  inset-block-start: 0.65rem;
+  inset-inline: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.sim3d-hud-chip {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -302,7 +313,7 @@
   position: absolute;
   inset-block-end: 0.65rem;
   inset-inline-start: 0.75rem;
-  max-inline-size: calc(100% - 17.5rem);
+  max-inline-size: calc(100% - 1.5rem);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -314,16 +325,9 @@
   pointer-events: none;
 }
 
-@media (max-width: 640px) {
-  .sim3d-orbit-hint {
-    display: none;
-  }
-}
-
 .sim3d-cam-bar {
-  position: absolute;
-  inset-block-end: 0.6rem;
-  inset-inline-end: 0.65rem;
+  margin-inline-start: auto;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -331,6 +335,7 @@
   border-radius: var(--radius-sm);
   background: var(--overlay-badge-bg);
   border: 1px solid var(--border-strong-dark);
+  pointer-events: auto;
 }
 
 .sim3d-cam-btn {

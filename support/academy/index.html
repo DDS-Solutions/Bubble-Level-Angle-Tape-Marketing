@@ -271,13 +271,15 @@
             <div class="sim3d-body">
               <div class="sim3d-viewport-wrap">
                 <canvas id="sim3d-canvas" class="sim3d-canvas" width="760" height="440" tabindex="0" aria-label="Interactive 3D simulation of craftsman using DDS Level on a real project" data-i18n-aria="academy.simCanvasAria"></canvas>
-                <div id="sim3d-hud-chip" class="sim3d-hud-chip" aria-hidden="true">2D &middot; P -1.6&deg; | R -2.4&deg;</div>
-                <span class="sim3d-orbit-hint" data-i18n="academy.simOrbitHint">Drag to rotate 3D view &middot; Scroll/pinch to zoom</span>
-                <div class="sim3d-cam-bar" role="group" aria-label="3D camera presets" data-i18n-aria="academy.simCamAria">
-                  <button type="button" class="sim3d-cam-btn" data-cam-preset="overview" aria-pressed="true" data-i18n="academy.simCamOverview">Workshop</button>
-                  <button type="button" class="sim3d-cam-btn" data-cam-preset="screen" aria-pressed="false" data-i18n="academy.simCamScreen">Phone Screen</button>
-                  <button type="button" class="sim3d-cam-btn" data-cam-preset="edge" aria-pressed="false" data-i18n="academy.simCamEdge">Tool Edge</button>
+                <div class="sim3d-viewport-top">
+                  <div id="sim3d-hud-chip" class="sim3d-hud-chip" aria-hidden="true">2D &middot; P -1.6&deg; | R -2.4&deg;</div>
+                  <div class="sim3d-cam-bar" role="group" aria-label="3D camera presets" data-i18n-aria="academy.simCamAria">
+                    <button type="button" class="sim3d-cam-btn" data-cam-preset="overview" aria-pressed="true" data-i18n="academy.simCamOverview">Workshop</button>
+                    <button type="button" class="sim3d-cam-btn" data-cam-preset="screen" aria-pressed="false" data-i18n="academy.simCamScreen">Phone Screen</button>
+                    <button type="button" class="sim3d-cam-btn" data-cam-preset="edge" aria-pressed="false" data-i18n="academy.simCamEdge">Tool Edge</button>
+                  </div>
                 </div>
+                <span class="sim3d-orbit-hint" data-i18n="academy.simOrbitHint">Drag to rotate 3D view &middot; Scroll/pinch to zoom</span>
                 <p id="sim3d-fallback" class="sim3d-fallback" hidden data-i18n="academy.simFallback">3D WebGL preview is unavailable in this browser mode. Use the interactive annotated screenshots in each lesson below.</p>
               </div>
 
