@@ -1,0 +1,1091 @@
+/* ==========================================================================
+   Bubble Academy — Page-Specific Stylesheet (loaded only on /support/academy/)
+   Uses shared canonical design tokens from tokens.css (zero raw hex/rgba).
+   ========================================================================== */
+
+/* ==========================================================================
+   Bubble Academy — Progress Bar, Project Router & Module 0 Anatomy Map
+   ========================================================================== */
+
+.academy-progress-card {
+  margin-block-start: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.academy-progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.academy-progress-label {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.academy-progress-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.academy-progress-track {
+  inline-size: 100%;
+  block-size: 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.academy-progress-fill {
+  block-size: 100%;
+  inline-size: var(--academy-progress, 0%);
+  border-radius: var(--radius-pill);
+  background: var(--safe);
+}
+
+.academy-complete-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--safe-soft);
+  border: 1px solid var(--safe-border);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.academy-complete-banner[hidden] {
+  display: none;
+}
+
+.academy-router {
+  margin-block-end: 2rem;
+  padding: 1.35rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 1rem;
+}
+
+.academy-router-head {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.academy-router-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.academy-router-head p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.academy-router-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.65rem;
+}
+
+.academy-router-btn {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--control-border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: var(--font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+
+.academy-router-btn:hover,
+.academy-router-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.academy-router-task {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.academy-router-tool {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--target);
+}
+
+/* Track filter bar inside Academy */
+.academy-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-end: 1.5rem;
+}
+
+.doc-toc li.is-done > a::before {
+  content: "\2713 ";
+  color: var(--safe);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Interactive 3D Blueprint Craftsman NPC Simulation Theater
+   ========================================================================== */
+
+.sim3d-theater {
+  margin-block-end: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--target-border);
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.academy-module .sim3d-theater {
+  margin-block: 1rem 1.25rem;
+}
+
+.sim3d-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--surface-dark);
+  border-block-end: 1px solid var(--border-dark);
+}
+
+.sim3d-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sim3d-live-dot {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-spring-green);
+}
+
+.sim3d-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand-target-cyan);
+}
+
+.sim3d-scene-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.sim3d-scene-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sim3d-scene-select {
+  min-block-size: 34px;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--control-border-dark);
+  background: var(--surface-elevated-dark);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sim3d-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 0;
+}
+
+@media (max-width: 900px) {
+  .sim3d-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sim3d-viewport-wrap {
+  position: relative;
+  min-block-size: 23rem;
+  background: var(--bg-dark);
+  border-inline-end: 1px solid var(--border-dark);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+@media (max-width: 900px) {
+  .sim3d-viewport-wrap {
+    min-block-size: 19.5rem;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--border-dark);
+  }
+}
+
+.sim3d-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 19.5rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.sim3d-canvas:active {
+  cursor: grabbing;
+}
+
+.sim3d-canvas:focus-visible {
+  outline: 2px solid var(--brand-target-cyan);
+  outline-offset: -3px;
+}
+
+.sim3d-hud-chip {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  max-inline-size: calc(100% - 1.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-badge-bg);
+  border: 1px solid var(--border-strong-dark);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dark);
+  pointer-events: none;
+}
+
+.sim3d-orbit-hint {
+  position: absolute;
+  inset-block-end: 0.65rem;
+  inset-inline-start: 0.75rem;
+  max-inline-size: calc(100% - 17.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-xs);
+  background: var(--overlay-badge-bg);
+  font-size: 0.72rem;
+  color: var(--text-muted-dark);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .sim3d-orbit-hint {
+    display: none;
+  }
+}
+
+.sim3d-cam-bar {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-end: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--overlay-badge-bg);
+  border: 1px solid var(--border-strong-dark);
+}
+
+.sim3d-cam-btn {
+  min-block-size: 28px;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary-dark);
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sim3d-cam-btn:hover {
+  color: var(--text-dark);
+  border-color: var(--control-border-dark);
+}
+
+.sim3d-cam-btn[aria-pressed="true"] {
+  background: var(--surface-elevated-dark);
+  border-color: var(--brand-target-cyan);
+  color: var(--brand-target-cyan);
+}
+
+.sim3d-fallback {
+  padding: 1.5rem;
+  margin: auto;
+  text-align: center;
+  color: var(--text-secondary-dark);
+  font-size: 0.9rem;
+}
+
+.sim3d-controls {
+  padding: 1.1rem 1.2rem;
+  background: var(--surface-dark);
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+}
+
+.sim3d-telemetry-box {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-dark);
+  border: 1px solid var(--border-strong-dark);
+  display: grid;
+  gap: 0.3rem;
+}
+
+.sim3d-telemetry-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted-dark);
+}
+
+.sim3d-telemetry-value {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brand-spring-green);
+}
+
+.sim3d-telemetry-value[data-tone="tilted"] {
+  color: var(--brand-safety-orange);
+}
+
+.sim3d-telemetry-value[data-tone="warning"] {
+  color: var(--brand-vivid-yellow);
+}
+
+.sim3d-telemetry-value[data-tone="target"] {
+  color: var(--brand-target-cyan);
+}
+
+.sim3d-telemetry-coach {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary-dark);
+  line-height: 1.45;
+}
+
+.sim3d-slider-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sim3d-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.sim3d-slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--brand-target-cyan);
+}
+
+/* Native <input type="range"> per Modern Web Guidance slider guide */
+input[type="range"].sim3d-range {
+  --slider-track-size: 0.5rem;
+  --slider-thumb-size: 1.2rem;
+  --slider-track-radius: var(--radius-pill);
+  --slider-thumb-radius: 50%;
+  --slider-track-color: var(--surface-elevated-dark);
+  --slider-fill-color: var(--brand-safety-orange);
+  --slider-thumb-color: var(--brand-target-cyan);
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].sim3d-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 1px solid var(--control-border-dark);
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-color) var(--slider-progress, 50%),
+    var(--slider-track-color) var(--slider-progress, 50%)
+  );
+}
+
+input[type="range"].sim3d-range:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to left,
+    var(--slider-fill-color) var(--slider-progress, 50%),
+    var(--slider-track-color) var(--slider-progress, 50%)
+  );
+}
+
+input[type="range"].sim3d-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2 - 1px);
+  border: 2px solid var(--on-accent-light);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+input[type="range"].sim3d-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 1px solid var(--control-border-dark);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+input[type="range"].sim3d-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+input[type="range"].sim3d-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid var(--on-accent-light);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+input[type="range"].sim3d-range:focus-visible {
+  outline: 2px solid var(--brand-target-cyan);
+  outline-offset: 3px;
+}
+
+.sim3d-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sim3d-btn {
+  min-block-size: 34px;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--control-border-dark);
+  background: var(--surface-elevated-dark);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sim3d-btn:hover {
+  border-color: var(--brand-target-cyan);
+}
+
+.sim3d-btn[aria-pressed="true"] {
+  background: var(--pill-accent-bg-dark);
+  border-color: var(--brand-safety-orange);
+  color: var(--brand-vivid-yellow);
+}
+
+.sim3d-btn-primary {
+  background: var(--brand-safety-orange);
+  border-color: transparent;
+  color: var(--on-accent-dark);
+  font-weight: 700;
+}
+
+.sim3d-btn-primary:hover {
+  background: var(--accent-hover-dark);
+}
+
+/* ==========================================================================
+   Bubble Academy — Lesson Modules, Annotated Screenshots & Quick Checks
+   ========================================================================== */
+
+.academy-module {
+  scroll-margin-block-start: 5.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.academy-module.is-completed {
+  border-color: var(--safe-border);
+}
+
+.module-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.module-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.module-scenario {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--target);
+}
+
+.module-visual-grid {
+  display: grid;
+  grid-template-columns: minmax(13.5rem, 16.5rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .module-visual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.annotated-phone-stage {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-dark);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+}
+
+@media (min-width: 781px) {
+  .annotated-phone-stage {
+    position: sticky;
+    inset-block-start: 5.5rem;
+  }
+}
+
+.annotated-phone-wrap {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 14rem;
+}
+
+.annotated-phone-wrap .usecase-phone-bezel {
+  inline-size: 100%;
+}
+
+.annotated-phone-caption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted-dark);
+  text-align: center;
+}
+
+/* Clickable Numbered Callout Pins over Real App Screenshots */
+.screen-pin {
+  position: absolute;
+  z-index: 3;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg-dark);
+  background: var(--brand-safety-orange);
+  color: var(--on-accent-dark);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  translate: -50% -50%;
+  box-shadow: 0 2px 8px var(--bezel-shadow-deep);
+}
+
+.screen-pin.pin-yellow {
+  background: var(--brand-vivid-yellow);
+  color: var(--on-accent-dark);
+}
+
+.screen-pin.pin-green {
+  background: var(--brand-spring-green);
+  color: var(--on-accent-dark);
+}
+
+.screen-pin.pin-cyan {
+  background: var(--brand-target-cyan);
+  color: var(--on-accent-dark);
+}
+
+.screen-pin[aria-pressed="true"],
+.screen-pin:hover,
+.screen-pin:focus-visible {
+  outline: 3px solid var(--on-accent-light);
+  outline-offset: 1px;
+  z-index: 5;
+}
+
+/* CSP-safe bezel-compensated CSS percentage pin placements (never obscures digits or labels) */
+/* Module 0: 01-spirit-level-2d.webp full HUD anatomy (all 13 controls) */
+.pin-m0-1 { inset-block-start: 9.3%; inset-inline-start: 20.5%; }
+.pin-m0-2 { inset-block-start: 13.4%; inset-inline-start: 50%; }
+.pin-m0-3 { inset-block-start: 16.3%; inset-inline-start: 20.5%; }
+.pin-m0-4 { inset-block-start: 22.6%; inset-inline-start: 20.5%; }
+.pin-m0-5 { inset-block-start: 28.8%; inset-inline-start: 20.5%; }
+.pin-m0-6 { inset-block-start: 16.7%; inset-inline-start: 76.8%; }
+.pin-m0-7 { inset-block-start: 82.4%; inset-inline-start: 64.5%; }
+.pin-m0-8 { inset-block-start: 96.8%; inset-inline-start: 42.4%; }
+.pin-m0-9 { inset-block-start: 24.2%; inset-inline-start: 76.8%; }
+.pin-m0-10 { inset-block-start: 31.7%; inset-inline-start: 76.8%; }
+.pin-m0-11 { inset-block-start: 96.8%; inset-inline-start: 82.8%; }
+.pin-m0-12 { inset-block-start: 96.8%; inset-inline-start: 17.6%; }
+.pin-m0-13 { inset-block-start: 96.8%; inset-inline-start: 67%; }
+
+/* Module 1: 01-spirit-level-2d.webp */
+.pin-uc1-1 { inset-block-start: 50%; inset-inline-start: 61%; }
+.pin-uc1-2 { inset-block-start: 82.5%; inset-inline-start: 26.8%; }
+.pin-uc1-3 { inset-block-start: 82.5%; inset-inline-start: 71.4%; }
+.pin-uc1-4 { inset-block-start: 97.2%; inset-inline-start: 42.6%; }
+
+/* Module 2: 02-dual-tubular-vials.webp */
+.pin-uc2-1 { inset-block-start: 22.7%; inset-inline-start: 20%; }
+.pin-uc2-2 { inset-block-start: 50.5%; inset-inline-start: 70%; }
+.pin-uc2-3 { inset-block-start: 82.5%; inset-inline-start: 26.8%; }
+.pin-uc2-4 { inset-block-start: 97%; inset-inline-start: 17.5%; }
+
+/* Module 3: 03-protractor-360-target.webp */
+.pin-uc3-1 { inset-block-start: 17.6%; inset-inline-start: 64%; }
+.pin-uc3-2 { inset-block-start: 71.5%; inset-inline-start: 50%; }
+.pin-uc3-3 { inset-block-start: 46%; inset-inline-start: 80%; }
+.pin-uc3-4 { inset-block-start: 16.4%; inset-inline-start: 20%; }
+
+/* Module 4: 07-calibration-wizard.webp */
+.pin-uc4-1 { inset-block-start: 31%; inset-inline-start: 78%; }
+.pin-uc4-2 { inset-block-start: 55.5%; inset-inline-start: 82%; }
+.pin-uc4-3 { inset-block-start: 72%; inset-inline-start: 65.3%; }
+
+/* Module 5: 04b-ar-camera-inclinometer.webp (Live AR Viewfinder) */
+.pin-uc5-1 { inset-block-start: 14.5%; inset-inline-start: 33%; }
+.pin-uc5-2 { inset-block-start: 11.2%; inset-inline-start: 73.5%; }
+.pin-uc5-3 { inset-block-start: 77%; inset-inline-start: 65%; }
+
+/* Module 6: 05-optical-protractor.webp */
+.pin-uc6-1 { inset-block-start: 9.6%; inset-inline-start: 79%; }
+.pin-uc6-2 { inset-block-start: 36.5%; inset-inline-start: 63.5%; }
+.pin-uc6-3 { inset-block-start: 73%; inset-inline-start: 30%; }
+.pin-uc6-4 { inset-block-start: 86.7%; inset-inline-start: 62%; }
+
+/* Module 7: 06-optical-tape-measure.webp */
+.pin-uc7-1 { inset-block-start: 36.5%; inset-inline-start: 30%; }
+.pin-uc7-2 { inset-block-start: 51.5%; inset-inline-start: 50%; }
+.pin-uc7-3 { inset-block-start: 73%; inset-inline-start: 50%; }
+.pin-uc7-4 { inset-block-start: 36.5%; inset-inline-start: 74.1%; }
+
+/* Module 8: 10-navigation-drawer.webp (Hands-Free Auto-Hold & Voice) */
+.pin-uc8-1 { inset-block-start: 47%; inset-inline-start: 73%; }
+.pin-uc8-2 { inset-block-start: 53.3%; inset-inline-start: 73%; }
+.pin-uc8-3 { inset-block-start: 17%; inset-inline-start: 76%; }
+
+/* Module 9: 08-history-pdf-reports.webp */
+.pin-uc9-1 { inset-block-start: 61%; inset-inline-start: 64.4%; }
+.pin-uc9-2 { inset-block-start: 61%; inset-inline-start: 75.3%; }
+.pin-uc9-3 { inset-block-start: 74.5%; inset-inline-start: 73%; }
+
+/* Module 10: 09-settings-themes.webp */
+.pin-uc10-1 { inset-block-start: 29.8%; inset-inline-start: 77%; }
+.pin-uc10-2 { inset-block-start: 68.5%; inset-inline-start: 72%; }
+.pin-uc10-3 { inset-block-start: 89.5%; inset-inline-start: 84%; }
+
+.module-guidance-col {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Telemetry Measurement Decoder Box */
+.measurement-decoder {
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.decoder-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.decoder-reading {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.decoder-meaning {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Step-by-step interactive pin-linked list */
+.academy-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.academy-step {
+  padding: 0;
+  margin: 0;
+}
+
+.academy-step-btn {
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.academy-step-btn:hover,
+.academy-step-btn[aria-pressed="true"] {
+  border-color: var(--target);
+  background: var(--surface-elevated);
+}
+
+.academy-step-num {
+  inline-size: 1.55rem;
+  block-size: 1.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--pill-target-bg);
+  color: var(--target);
+  border: 1px solid var(--target-border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.academy-step-btn[aria-pressed="true"] .academy-step-num {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+
+.cheatsheet-card {
+  border: 1.5px solid var(--target-border);
+}
+
+.cheatsheet-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 0.85rem 1.15rem;
+}
+
+@media (max-width: 680px) {
+  .cheatsheet-rules {
+    grid-template-columns: 1fr;
+  }
+}
+
+.academy-step-text {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.academy-step-text strong {
+  color: var(--text);
+}
+
+/* Physical Tool / Trade Benchmark Strip */
+.trade-benchmark {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border-inline-start: 3px solid var(--warning);
+  background: var(--pill-warning-bg);
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Do vs Avoid Beginner Pitfalls */
+.pitfall-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .pitfall-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pitfall-card {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.48;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pitfall-do {
+  background: var(--pill-safe-bg);
+  border: 1px solid var(--safe-border);
+  color: var(--text);
+}
+
+.pitfall-do strong {
+  color: var(--safe);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.pitfall-avoid {
+  background: var(--pill-accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--text);
+}
+
+.pitfall-avoid strong {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+/* 1-Question Quick Check & Module Completion Footer */
+.quick-check {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.quick-check-q {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.quick-check-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quick-check-opt {
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--control-border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick-check-opt:hover {
+  border-color: var(--target);
+}
+
+.quick-check-opt[data-result="correct"] {
+  background: var(--pill-safe-bg);
+  border-color: var(--safe);
+  color: var(--safe);
+}
+
+.quick-check-opt[data-result="wrong"] {
+  background: var(--pill-accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.quick-check-feedback {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.module-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.module-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+}
+
+.module-next-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--safe-soft);
+  border: 1px solid var(--safe-border);
+  color: var(--safe);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.module-next-link:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.btn-complete[aria-pressed="true"] {
+  background: var(--pill-safe-bg);
+  border-color: var(--safe);
+  color: var(--safe);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .academy-progress-fill {
+    transition: inline-size var(--duration-base) var(--ease-standard);
+  }
+
+  .screen-pin {
+    transition: scale var(--duration-fast) ease;
+  }
+
+  .screen-pin[aria-pressed="true"],
+  .screen-pin:hover {
+    scale: 1.16;
+  }
+}
+
+@media (forced-colors: active) {
+  .screen-pin,
+  .academy-router-btn,
+  .quick-check-opt,
+  .sim3d-cam-btn {
+    border: 2px solid ButtonText;
+  }
+
+  .sim3d-theater,
+  .academy-module,
+  .pitfall-card,
+  .quick-check {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .sim3d-theater,
+  .academy-router,
+  .academy-filter-bar,
+  .academy-progress-actions,
+  .academy-complete-banner,
+  .quick-check,
+  .module-footer-bar,
+  body[data-page="academy"] .page-hero .academy-progress-card,
+  body[data-page="academy"] .academy-module {
+    display: none !important;
+  }
+
+  body[data-page="academy"] .cheatsheet-card {
+    display: block !important;
+    border-color: #64748b;
+    page-break-inside: avoid;
+  }
+}

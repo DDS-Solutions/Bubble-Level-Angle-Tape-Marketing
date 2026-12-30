@@ -75,7 +75,7 @@
   root.dataset.lang = lang;
 
   // 3. Pre-paint wide navbar hint (replaced once site.js ResizeObserver measures exact fit)
-  if (window.innerWidth >= 1080) {
+  if (window.innerWidth >= 1180) {
     root.classList.add("boot-wide");
   }
 })();

@@ -70,6 +70,12 @@ def check_js_syntax() -> None:
         "assets/js/site.js",
         "assets/js/carousel.js",
         "assets/js/gallery.js",
+        "assets/js/academy.js",
+        "assets/js/academy-sim3d.js",
+        "assets/js/academy-sim3d-hud.js",
+        "assets/js/academy-sim3d-rigs.js",
+        "assets/js/academy-sim3d-scenes.js",
+        "assets/js/vendor/three.module.min.js",
         "assets/js/redirect-privacy.js",
         "sw.js",
     ]
@@ -137,18 +143,19 @@ def check_css_and_tokens() -> None:
         elif norm_tok(css_val) != norm_tok(json_val):
             fail(f"Token drift on '{css_var}': tokens.css='{css_val.strip()}' vs design-tokens.json='{json_val}'")
 
-    with open("assets/css/styles.css", "r", encoding="utf-8") as f:
-        styles = f.read()
-    non_print = styles.split("@media print")[0]
-    if "color-mix(" in non_print:
-        fail("styles.css contains unfallback'd color-mix() in non-print rules")
-    if "rgba(" in non_print:
-        fail("styles.css contains raw rgba() outside tokens.css")
-    hexes = re.findall(r"#[0-9a-fA-F]{3,8}\b", non_print)
-    if hexes:
-        fail(f"styles.css contains raw hex colors outside @media print: {hexes}")
-    if "@supports (animation-timeline: scroll(self inline))" not in styles:
-        fail("styles.css missing @supports guard around scroll(self inline)")
+    for css_path in ("assets/css/styles.css", "assets/css/academy.css"):
+        with open(css_path, "r", encoding="utf-8") as f:
+            css_text = f.read()
+        non_print = css_text.split("@media print")[0]
+        if "color-mix(" in non_print:
+            fail(f"{css_path} contains unfallback'd color-mix() in non-print rules")
+        if "rgba(" in non_print:
+            fail(f"{css_path} contains raw rgba() outside tokens.css")
+        hexes = re.findall(r"#[0-9a-fA-F]{3,8}\b", non_print)
+        if hexes:
+            fail(f"{css_path} contains raw hex colors outside @media print: {hexes}")
+        if css_path == "assets/css/styles.css" and "@supports (animation-timeline: scroll(self inline))" not in css_text:
+            fail("styles.css missing @supports guard around scroll(self inline)")
 
     # WCAG 2.2 AA contrast verification directly against live tokens.css values
     def rgb_of(name: str, bg: tuple[int, int, int] | None = None) -> tuple[int, int, int]:
@@ -206,6 +213,7 @@ class HtmlAuditor(HTMLParser):
         self.ids: set[str] = set()
         self.local_anchors: list[str] = []
         self.local_refs: list[str] = []
+        self.cross_fragments: list[tuple[str, str]] = []
         self.has_csp = False
         self.has_referrer = False
         self.og_locale: str | None = None
@@ -243,6 +251,12 @@ class HtmlAuditor(HTMLParser):
                 self.has_referrer = True
             if (ad.get("property") or "").lower() == "og:locale":
                 self.og_locale = ad.get("content")
+            if (ad.get("property") or "").lower() == "og:image" or (ad.get("name") or "").lower() == "twitter:image":
+                img_url = (ad.get("content") or "").strip()
+                prefix = f"{SITE_ORIGIN}/"
+                if img_url.startswith(prefix):
+                    rel_img = img_url.removeprefix(prefix).split("#")[0].split("?")[0]
+                    self.local_refs.append(os.path.normpath(os.path.join(self.root_dir, rel_img)))
         if tag == "script":
             stype = (ad.get("type") or "").strip().lower()
             if stype == "application/ld+json":
@@ -265,13 +279,22 @@ class HtmlAuditor(HTMLParser):
                 self.local_anchors.append(val[1:])
                 continue
             if val.startswith("/Bubble-Level-Angle-Tape-Marketing/"):
-                rel = val.removeprefix("/Bubble-Level-Angle-Tape-Marketing/").split("#")[0].split("?")[0]
-                self.local_refs.append(os.path.join(self.root_dir, rel or "index.html"))
+                trimmed = val.removeprefix("/Bubble-Level-Angle-Tape-Marketing/")
+                frag = trimmed.split("#", 1)[1] if "#" in trimmed else ""
+                rel = trimmed.split("#")[0].split("?")[0]
+                target = os.path.normpath(os.path.join(self.root_dir, rel or "index.html"))
+                self.local_refs.append(target)
+                if frag:
+                    self.cross_fragments.append((target, frag))
                 continue
+            frag = val.split("#", 1)[1] if "#" in val else ""
             clean = val.split("#")[0].split("?")[0]
             if clean:
                 base_dir = os.path.dirname(self.path)
-                self.local_refs.append(os.path.normpath(os.path.join(base_dir, clean)))
+                target = os.path.normpath(os.path.join(base_dir, clean))
+                self.local_refs.append(target)
+                if frag:
+                    self.cross_fragments.append((target, frag))
 
         if "srcset" in ad and ad["srcset"]:
             base_dir = os.path.dirname(self.path)
@@ -383,6 +406,13 @@ def check_i18n(expected_kinds: dict[str, str]) -> None:
     required_placeholders = {
         "guide.searchStatus": {"{n}", "{total}", "{q}"},
         "home.gallery.countTemplate": {"{n}", "{total}"},
+        "academy.progressTpl": {"{n}", "{total}"},
+        "academy.filterStatusTpl": {"{n}", "{total}"},
+        "academy.sim.auxUnitTpl": {"{u}"},
+        "academy.sim.auxGuideTpl": {"{g}"},
+        "academy.sim.auxDwellTpl": {"{d}"},
+        "academy.sim.auxThemeTpl": {"{t}"},
+        "academy.sim.c8HoldTpl": {"{d}"},
         "a11y.zoomScreenTpl": {"{feature}"},
     }
 
@@ -426,12 +456,22 @@ def check_i18n(expected_kinds: dict[str, str]) -> None:
             fail(f"{path} [home.gallery.u3Pro]: claims unlimited history instead of 100 entries")
 
 
+def verify_cross_fragments(auditors: dict[str, HtmlAuditor]) -> None:
+    for src_path, aud in auditors.items():
+        for ref, frag in aud.cross_fragments:
+            target = os.path.normpath(os.path.join(ref, "index.html")) if os.path.isdir(ref) else os.path.normpath(ref)
+            target_aud = auditors.get(target)
+            if target_aud is not None and frag not in target_aud.ids:
+                fail(f"{src_path}: broken cross-file anchor '{ref}#{frag}' (id '{frag}' not found in {target})")
+
+
 def check_built_site(out_dir: str) -> None:
     locale_dicts: dict[str, dict[str, str]] = {}
     for lang in LANGS:
         with open(f"assets/i18n/{lang}.json", "r", encoding="utf-8") as f:
             locale_dicts[lang] = flatten(json.load(f))
 
+    built_auditors: dict[str, HtmlAuditor] = {}
     for lang in ["en"] + LANGS:
         for _, sub, _ in PAGES:
             p = os.path.join(out_dir, sub) if lang == "en" else os.path.join(out_dir, lang, sub)
@@ -439,6 +479,7 @@ def check_built_site(out_dir: str) -> None:
                 fail(f"Built page missing: {p}")
                 continue
             aud = audit_html_file(p, root_dir=out_dir)
+            built_auditors[os.path.normpath(p)] = aud
             if aud.static_lang != lang:
                 fail(f"{p}: expected data-static-lang='{lang}', got '{aud.static_lang}'")
             if aud.og_locale != OG_LOCALES.get(lang):
@@ -460,6 +501,39 @@ def check_built_site(out_dir: str) -> None:
                         items = obj.get("itemListElement") or []
                         if items and items[0].get("item") != expected_root:
                             fail(f"{p}: BreadcrumbList JSON-LD root url not localized ({items[0].get('item')})")
+                    if obj.get("@type") == "Course":
+                        if obj.get("inLanguage") != lang:
+                            fail(f"{p}: Course JSON-LD inLanguage expected '{lang}', got '{obj.get('inLanguage')}'")
+                        if obj.get("url") != f"{expected_root}support/academy/":
+                            fail(f"{p}: Course JSON-LD url not localized ({obj.get('url')})")
+                    if obj.get("@type") == "HowTo":
+                        if obj.get("name") == "How to Calibrate Out a Phone Camera Bump Using 2-Step 180-Degree Reversal":
+                            fail(f"{p}: HowTo JSON-LD name was not localized")
+
+    verify_cross_fragments(built_auditors)
+
+    # Sanity-check minified staged CSS (non-empty & balanced braces) and compacted i18n JSONs
+    built_css_dir = os.path.join(out_dir, "assets", "css")
+    for fname in ("fonts.css", "tokens.css", "styles.css", "academy.css"):
+        cp = os.path.join(built_css_dir, fname)
+        if not os.path.isfile(cp):
+            fail(f"Missing staged CSS: {cp}")
+            continue
+        txt = open(cp, "r", encoding="utf-8").read()
+        if not txt.strip():
+            fail(f"Staged CSS is empty: {cp}")
+        if txt.count("{") != txt.count("}"):
+            fail(f"Staged CSS has unbalanced braces: {cp} ({txt.count('{')} vs {txt.count('}')})")
+
+    for lang in LANGS:
+        if lang == "en":
+            continue
+        jp = os.path.join(out_dir, "assets", "i18n", f"{lang}.json")
+        try:
+            with open(jp, "r", encoding="utf-8") as f:
+                json.load(f)
+        except Exception as exc:
+            fail(f"Staged compacted i18n JSON invalid ({jp}): {exc}")
 
     sm_path = os.path.join(out_dir, "sitemap.xml")
     if not os.path.isfile(sm_path):
@@ -467,8 +541,42 @@ def check_built_site(out_dir: str) -> None:
     else:
         tree = ET.parse(sm_path)
         urls = tree.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url")
-        if len(urls) != 40:
-            fail(f"{sm_path}: expected 40 <url> entries, found {len(urls)}")
+        if len(urls) != 50:
+            fail(f"{sm_path}: expected 50 <url> entries, found {len(urls)}")
+
+
+def check_sw_and_routing() -> None:
+    with open("sw.js", "r", encoding="utf-8") as f:
+        sw_src = f.read()
+    m = re.search(r"const\s+PRECACHE_URLS\s*=\s*\[(.*?)\];", sw_src, re.S)
+    if not m:
+        fail("sw.js missing PRECACHE_URLS array")
+    else:
+        precached_set: set[str] = set()
+        for url in re.findall(r'"([^"]+)"', m.group(1)):
+            rel = url.removeprefix("./")
+            target = os.path.join(rel, "index.html") if (not rel or rel.endswith("/")) else rel
+            if not os.path.isfile(target):
+                fail(f"sw.js PRECACHE_URLS references missing file: {url} -> {target}")
+            else:
+                precached_set.add(os.path.normpath(target))
+        # Ensure local stylesheets referenced by precached HTML routes are also precached for offline parity
+        for p_target in sorted(precached_set):
+            if not p_target.endswith(".html"):
+                continue
+            html_src = open(p_target, "r", encoding="utf-8").read()
+            base_dir = os.path.dirname(p_target)
+            for href in re.findall(r'<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"', html_src):
+                clean = href.split("?")[0].split("#")[0]
+                css_norm = os.path.normpath(os.path.join(base_dir, clean))
+                if css_norm not in precached_set:
+                    fail(f"sw.js PRECACHE_URLS caches '{p_target}' but omits its stylesheet '{css_norm}'")
+
+    with open("assets/js/i18n.js", "r", encoding="utf-8") as f:
+        i18n_src = f.read()
+    for page_key, _, _ in PAGES:
+        if page_key != "home" and f'"{page_key}"' not in i18n_src:
+            fail(f"assets/js/i18n.js missing static locale routing handling for page='{page_key}'")
 
 
 def main() -> int:
@@ -478,11 +586,15 @@ def main() -> int:
 
     check_js_syntax()
     check_css_and_tokens()
+    check_sw_and_routing()
 
     expected_kinds: dict[str, str] = {}
+    source_auditors: dict[str, HtmlAuditor] = {}
     for path in HTML_PAGES:
         aud = audit_html_file(path, root_dir=".")
+        source_auditors[os.path.normpath(path)] = aud
         expected_kinds.update(aud.i18n_keys)
+    verify_cross_fragments(source_auditors)
 
     check_i18n(expected_kinds)
 

@@ -120,6 +120,23 @@ def localize_jsonld(doc: str, page: str, lang: str, subpath: str, dictionary: di
                     offers[0]["name"] = strip_html_to_text(free_name)
                 if isinstance(pro_name, str):
                     offers[1]["name"] = strip_html_to_text(pro_name)
+            feat_keys = (
+                "home.features.c1Title",
+                "home.features.c2Title",
+                "home.features.c3Title",
+                "home.features.c4Title",
+                "home.lab.t1",
+                "home.lab.t2",
+                "home.lab.t3",
+                "home.lab.t4",
+            )
+            localized_feats = [
+                strip_html_to_text(v)
+                for fk in feat_keys
+                if isinstance((v := get_by_path(dictionary, fk)), str)
+            ]
+            if len(localized_feats) == len(feat_keys):
+                data["featureList"] = localized_feats
 
         elif schema_type == "FAQPage":
             entities = data.get("mainEntity")
@@ -139,16 +156,38 @@ def localize_jsonld(doc: str, page: str, lang: str, subpath: str, dictionary: di
                 if isinstance(home_lbl, str):
                     items[0]["name"] = strip_html_to_text(home_lbl)
                 items[0]["item"] = lang_root
-                page_key_map = {
-                    "guide": "nav.guide",
-                    "privacy": "footer.linkPrivacy",
-                    "support": "support.eyebrow",
-                }
-                lbl_key = page_key_map.get(page)
-                page_lbl = get_by_path(dictionary, lbl_key) if lbl_key else None
-                if isinstance(page_lbl, str):
-                    items[1]["name"] = strip_html_to_text(page_lbl)
-                items[1]["item"] = page_url
+                if len(items) >= 3 and page == "academy":
+                    sup_lbl = get_by_path(dictionary, "support.eyebrow")
+                    if isinstance(sup_lbl, str):
+                        items[1]["name"] = strip_html_to_text(sup_lbl)
+                    items[1]["item"] = f"{lang_root}support/"
+                    acad_lbl = get_by_path(dictionary, "nav.academy")
+                    if isinstance(acad_lbl, str):
+                        items[2]["name"] = strip_html_to_text(acad_lbl)
+                    items[2]["item"] = page_url
+                else:
+                    page_key_map = {
+                        "guide": "nav.guide",
+                        "privacy": "footer.linkPrivacy",
+                        "support": "support.eyebrow",
+                    }
+                    lbl_key = page_key_map.get(page)
+                    page_lbl = get_by_path(dictionary, lbl_key) if lbl_key else None
+                    if isinstance(page_lbl, str):
+                        items[1]["name"] = strip_html_to_text(page_lbl)
+                    items[1]["item"] = page_url
+
+        elif schema_type == "Course":
+            c_name = get_by_path(dictionary, "meta.academy.title")
+            c_desc = get_by_path(dictionary, "meta.academy.description")
+            if isinstance(c_name, str):
+                data["name"] = strip_html_to_text(c_name)
+            if isinstance(c_desc, str):
+                data["description"] = strip_html_to_text(c_desc)
+            data["url"] = page_url
+            data["inLanguage"] = lang
+            if isinstance(data.get("provider"), dict):
+                data["provider"]["url"] = lang_root
 
         elif schema_type == "HowTo":
             h_name = get_by_path(dictionary, "guide.s4h2")
@@ -189,9 +228,7 @@ def prefix_relative_assets(doc: str) -> str:
     """Shift asset-only relative paths up one directory for _site/{lang}/... routes."""
 
     def shift_url(url: str) -> str:
-        if url.startswith(("assets/", "manifest.webmanifest", "sw.js")):
-            return "../" + url
-        if url.startswith(("../assets/", "../manifest.webmanifest", "../sw.js")):
+        if re.match(r"^(?:\.\./)*(?:assets/|manifest\.webmanifest$|sw\.js$)", url):
             return "../" + url
         return url
 
@@ -299,7 +336,7 @@ def localize_html(doc: str, page: str, lang: str, subpath: str, dictionary: dict
         doc = re.sub(r'<meta property="og:description" content="[^"]*">', lambda _: f'<meta property="og:description" content="{d_attr}">', doc, count=1)
         doc = re.sub(r'<meta name="twitter:description" content="[^"]*">', lambda _: f'<meta name="twitter:description" content="{d_attr}">', doc, count=1)
 
-    og_alt = get_by_path(dictionary, "meta.home.description")
+    og_alt = get_by_path(dictionary, "meta.academy.description" if page == "academy" else "meta.home.description")
     if isinstance(og_alt, str):
         alt_attr = esc_attr(og_alt)
         doc = re.sub(r'<meta property="og:image:alt" content="[^"]*">', lambda _: f'<meta property="og:image:alt" content="{alt_attr}">', doc, count=1)
@@ -378,7 +415,7 @@ def localize_html(doc: str, page: str, lang: str, subpath: str, dictionary: dict
 
 def write_sitemap(out_path: str) -> None:
     lastmod = date.today().isoformat()
-    priorities = {"": "1.0", "guide/": "0.9", "privacy/": "0.8", "support/": "0.8"}
+    priorities = {"": "1.0", "guide/": "0.9", "privacy/": "0.8", "support/": "0.8", "support/academy/": "0.9"}
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -404,6 +441,89 @@ def write_sitemap(out_path: str) -> None:
         f.write("\n".join(lines) + "\n")
 
 
+def minify_css_safe(css: str) -> str:
+    """Zero-dependency safe CSS minifier: strips comments & redundant whitespace while preserving strings & calc()."""
+    out: list[str] = []
+    i = 0
+    n = len(css)
+    while i < n:
+        ch = css[i]
+        # Preserve quoted string literals verbatim
+        if ch in ('"', "'"):
+            quote = ch
+            start = i
+            i += 1
+            while i < n:
+                if css[i] == "\\" and i + 1 < n:
+                    i += 2
+                    continue
+                if css[i] == quote:
+                    i += 1
+                    break
+                i += 1
+            out.append(css[start:i])
+            continue
+        # Strip /* ... */ comments
+        if ch == "/" and i + 1 < n and css[i + 1] == "*":
+            end = css.find("*/", i + 2)
+            i = n if end == -1 else end + 2
+            continue
+        # Collapse whitespace runs to a single space
+        if ch in " \t\r\n\f":
+            while i < n and css[i] in " \t\r\n\f":
+                i += 1
+            out.append(" ")
+            continue
+        out.append(ch)
+        i += 1
+
+    # Re-join and remove spaces around structural punctuation outside quoted strings
+    tokens = []
+    for part in out:
+        if part and part[0] in ('"', "'"):
+            tokens.append(part)
+        else:
+            if tokens and not (tokens[-1] and tokens[-1][0] in ('"', "'")):
+                tokens[-1] += part
+            else:
+                tokens.append(part)
+
+    for idx, seg in enumerate(tokens):
+        if seg and seg[0] in ('"', "'"):
+            continue
+        seg = re.sub(r"\s*([{};,])\s*", r"\1", seg)
+        seg = seg.replace(";}", "}")
+        tokens[idx] = seg
+
+    return "".join(tokens).strip()
+
+
+def optimize_staged_assets(out_dir: str) -> None:
+    """Minify staged CSS and compact locale JSONs inside _site/ while keeping source files readable."""
+    css_dir = os.path.join(out_dir, "assets", "css")
+    if os.path.isdir(css_dir):
+        for fname in os.listdir(css_dir):
+            if not fname.endswith(".css"):
+                continue
+            p = os.path.join(css_dir, fname)
+            with open(p, "r", encoding="utf-8") as f:
+                raw = f.read()
+            minified = minify_css_safe(raw)
+            with open(p, "w", encoding="utf-8", newline="\n") as f:
+                f.write(minified + "\n")
+
+    i18n_dir = os.path.join(out_dir, "assets", "i18n")
+    if os.path.isdir(i18n_dir):
+        for fname in os.listdir(i18n_dir):
+            if not fname.endswith(".json"):
+                continue
+            p = os.path.join(i18n_dir, fname)
+            with open(p, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            with open(p, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def main() -> None:
     if os.path.exists(OUT_DIR):
         shutil.rmtree(OUT_DIR)
@@ -412,6 +532,7 @@ def main() -> None:
     for fname in ROOT_FILES:
         shutil.copy2(fname, os.path.join(OUT_DIR, fname))
     shutil.copytree("assets", os.path.join(OUT_DIR, "assets"))
+    optimize_staged_assets(OUT_DIR)
 
     dicts = {}
     for lang in LANGS:

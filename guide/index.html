@@ -51,7 +51,7 @@
       "totalTime": "PT15S",
       "step": [
         { "@type": "HowToStep", "position": 1, "name": "Open the wizard", "text": "Open the navigation drawer and choose 2-Step Calibration Wizard." },
-        { "@type": "HowToStep", "position": 2, "name": "Record Step 1", "text": "Place your phone flat on any sturdy flat table or floor, hold steady for 1.0 second, and tap Record Step 1." },
+        { "@type": "HowToStep", "position": 2, "name": "Record Step 1", "text": "Place your phone flat on any sturdy flat table or floor, hold steady for 0.3 seconds, and tap Record Step 1." },
         { "@type": "HowToStep", "position": 3, "name": "Rotate 180 degrees and calibrate", "text": "Rotate the phone 180 degrees flat on the exact same spot, hold steady, and tap Record Step 2 & Calibrate. DDS Level sums both gravity vectors (g1 + g2) to cancel surface slope and store true zero." }
       ]
     }
@@ -76,7 +76,30 @@
           <li><a href="../#pricing" data-i18n="nav.pricing">Pricing</a></li>
           <li><a href="./" aria-current="page" data-i18n="nav.guide">User Guide</a></li>
           <li><a href="../privacy/" data-i18n="nav.privacy">Privacy</a></li>
-          <li><a href="../support/" data-i18n="nav.support">Support</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="support-submenu" popovertarget="support-submenu">
+              <span data-i18n="nav.support">Support</span>
+              <svg class="dropdown-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="support-submenu" class="dropdown-list">
+              <li>
+                <a href="../support/">
+                  <span class="dropdown-link-row">
+                    <span class="dropdown-link-head" data-i18n="nav.supportHub">Support &amp; Early Access</span>
+                    <span class="dropdown-link-sub" data-i18n="nav.supportHubSub">Closed testing, Pro restore &amp; device help</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../support/academy/">
+                  <span class="dropdown-link-row">
+                    <span class="dropdown-link-head"><span data-i18n="nav.academy">Bubble Academy</span> <span class="dropdown-badge" data-i18n="nav.academyBadge">3D Course</span></span>
+                    <span class="dropdown-link-sub" data-i18n="nav.academySub">Beginner lessons, live numbers &amp; 3D NPC</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </li>
           <li class="menu-mobile-cta"><button type="button" class="nav-cta" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button></li>
         </ul>
       </nav>
@@ -121,6 +144,9 @@
         <h1 data-i18n="guide.title">DDS Level: Angle &amp; Tape &mdash; User Guide</h1>
         <p data-i18n="guide.desc">
           Complete instructions, tap &amp; long-press shortcuts, camera-bump calibration workflows, optical protractor &amp; tape guides, 10-language hands-free voice operation, and PDF report exports.
+        </p>
+        <p>
+          <a class="btn btn-secondary btn-xs" href="../support/academy/" data-i18n="guide.academyBanner">Prefer visual step-by-step lessons with 3D NPC simulations? Open Bubble Academy &rarr;</a>
         </p>
 
         <search>
@@ -233,6 +259,7 @@
               </tbody>
             </table>
           </div>
+          <p class="doc-academy-strip"><a href="../support/academy/#module-0" data-i18n="guide.a1">Need a visual button-by-button map? Explore all 13 interactive controls in Bubble Academy &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="core-modes" tabindex="-1">
@@ -249,6 +276,7 @@
             <li data-i18n-html="guide.s2b5"><strong>Center Hub Button:</strong> Tap once to lock/unlock the displayed reading; long-press (haptic confirmed) to toggle the center hub between <strong>Angle (Orange)</strong> and <strong>Tilt (Yellow)</strong> in both Portrait and Landscape.</li>
             <li data-i18n-html="guide.s2b6"><strong>Target Angle Snapping:</strong> Tap the target crosshairs shortcut (below Tare) to pick a preset or enter any custom angle from <code>0&deg;</code> to <code>360&deg;</code>. Aligning within <code>&plusmn;0.5&deg;</code> turns the marker green with haptic/audio confirmation.</li>
           </ul>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-1#module-1" data-i18n="guide.a2">Want hands-on beginner steps? Practice 2D Bull&rsquo;s-Eye &amp; Dual Vials in 3D (Bubble Academy) &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="units-tare" tabindex="-1">
@@ -269,6 +297,7 @@
           <div class="callout" data-i18n="guide.s3Note">
             Switching modes, toggling orientation, calibrating, or entering Camera mode automatically clears Tare and displays a brief confirmation notice.
           </div>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-3#module-3" data-i18n="guide.a3">See live 360&deg; roof pitch, Relative Tare (REL) &amp; 4-unit conversions in Bubble Academy &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="calibration" tabindex="-1">
@@ -287,6 +316,7 @@
             <li data-i18n-html="guide.s4w3"><strong>Step 2:</strong> Rotate the phone <strong>180&deg;</strong> flat on the exact same spot, hold steady, and tap <strong>Record Step 2 &amp; Calibrate</strong>.</li>
             <li data-i18n-html="guide.s4w4">DDS Level sums the two 3D unit gravity vectors (<code>g1 + g2</code>) to mathematically cancel out table slope and isolate true sensor/camera-bump zero.</li>
           </ol>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-4#module-4" data-i18n="guide.a4">Watch the 180&deg; camera-bump vector cancellation in 3D (Bubble Academy) &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="ar-camera" tabindex="-1">
@@ -297,13 +327,14 @@
             <li data-i18n-html="guide.s5b3">Tap <strong>SIGHT</strong> to freeze the optical reading (<code>FROZEN</code>) while inspecting or snapping a shot.</li>
             <li data-i18n="guide.s5b4">Toggle the flashlight icon for dim attics or basements, then tap the orange shutter button to burn pitch, roll, active unit, notes, and timestamp directly onto a saved JPEG in History.</li>
           </ol>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-5#module-5" data-i18n="guide.a5">Practice AR roof-gable sighting &amp; stamped proofs in 3D (Bubble Academy) &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="optical" tabindex="-1">
           <h2 data-i18n="guide.s6">6. 2-Line Optical Protractor &amp; Optical Tape Measure</h2>
           <h3 data-i18n="guide.s6h1">2-Line Optical / Photo Protractor</h3>
           <ol>
-            <li data-i18n-html="guide.s6p1">Launch from the left rail, navigation drawer, or tap <strong>Measure Angle on Photo</strong> on any saved History image.</li>
+            <li data-i18n-html="guide.s6p1">Launch from the left rail, navigation drawer, or tap <strong>Measure Angle on Photo</strong> or <strong>Measure Distance on Photo</strong> on any saved History image.</li>
             <li data-i18n-html="guide.s6p2">Use <strong>Live Camera</strong>, tap <strong>Freeze</strong> for a crisp still frame, or tap <strong>Import Photo</strong> (uses Android Photo Picker&mdash;works even without camera permission).</li>
             <li data-i18n-html="guide.s6p3">Drag the <strong>Orange Vertex (<code>V</code>)</strong> onto the corner and align the <strong>Cyan (<code>A</code>)</strong> and <strong>Yellow (<code>B</code>)</strong> ray handles. Pinch to zoom (<code>1&times;&ndash;6&times;</code>) and use the offset <strong>2.5&times; Magnifier Loupe</strong> so your thumb never blocks the corner.</li>
             <li data-i18n-html="guide.s6p4">Toggle <strong>Interior &le;180&deg; / Reflex &ge;180&deg;</strong> and <strong>&frac12; Miter</strong> to read the exact miter saw cut angle (<code>&theta; / 2</code>) and supplementary angle. Standard angles (<code>30&deg;&ndash;180&deg;</code>) turn Green within <code>&plusmn;0.5&deg;</code>.</li>
@@ -316,6 +347,7 @@
             <li data-i18n-html="guide.s6t3">Tap <strong>Ref Scale</strong>, align the <strong>Yellow dashed reference bar</strong> to the object, and tap <strong>Lock Ref</strong>.</li>
             <li data-i18n-html="guide.s6t4">Drag the <strong>Green solid measurement bar</strong> across the span and tap the <strong>Cyan unit pill</strong> to toggle <strong>Fractional Inches (<code>1/16&Prime;</code>) &harr; Metric</strong> with one tap.</li>
           </ol>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-6#module-6" data-i18n="guide.a6">Practice 2-Line Miter &amp; coplanar Optical Tape parallax rules in 3D (Bubble Academy) &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="auto-hold" tabindex="-1">
@@ -327,6 +359,7 @@
             <li data-i18n-html="guide.s7b3"><strong>Auto-Release on Move:</strong> Holds for a <code>2.5s</code> read grace period, then releases automatically once tilted <code>&ge;15&deg;</code>.</li>
             <li data-i18n-html="guide.s7b4"><strong>Confirmation:</strong> Distinct double-pulse vibration + optional acknowledgment chime + immediate spoken readout if Voice is active.</li>
           </ul>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-8#module-8" data-i18n="guide.a7">See how 5-state Auto-Hold latches overhead in 3D (Bubble Academy) &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="voice-audio" tabindex="-1">
@@ -338,6 +371,7 @@
             <li data-i18n-html="guide.s8b4"><strong>Hardware Volume Keys (When Voice Is ON):</strong> <strong>Short-press Volume Up or Volume Down</strong> on the measuring screen to speak the current reading immediately without changing volume; <strong>hold</strong> either volume key to adjust TTS volume normally.</li>
             <li data-i18n-html="guide.s8b5"><strong>Regional Accents &amp; 10-Language Voice:</strong> Automatically matches your device&rsquo;s regional English accent (US, UK, AU, CA, IN) and ships native spoken templates in <strong>10 languages</strong> (English, Spanish, German, French, Portuguese, Italian, Dutch, Polish, Japanese, and Korean), keeping decimal pronunciation synced to the active TTS voice.</li>
           </ul>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-8#module-8" data-i18n="guide.a8">Walk through ladder Voice &amp; Volume-key triggers in Bubble Academy &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="reports" tabindex="-1">
@@ -352,6 +386,7 @@
           <div class="callout" data-i18n-html="guide.s9BackupNote">
             <strong>Backup reminder:</strong> Because cloud auto-backup is disabled (<code>allowBackup="false"</code>) to keep job-site records strictly private, uninstalling DDS Level permanently deletes unexported measurements and photos. Export important PDFs or CSVs first.
           </div>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-9#module-9" data-i18n="guide.a9">Follow the step-by-step ADA ramp &amp; A4 PDF report demo in Bubble Academy &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="settings" tabindex="-1">
@@ -362,6 +397,7 @@
             <li data-i18n-html="guide.s10b3"><strong>Direct Sunlight Light (Pro):</strong> Crisp matte light surface with WCAG AA deep orange, deep amber, emerald, and deep cyan accents; camera overlays stay dark-backed for video legibility.</li>
             <li data-i18n-html="guide.s10b4"><strong>High-Contrast Outdoor (Pro):</strong> Pitch-black OLED background with bold white borders, Safety Yellow, Cyan, and Neon Green accents.</li>
           </ul>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-10#module-10" data-i18n="guide.a10">Compare all 4 display themes under simulated midday sunlight in Bubble Academy &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="troubleshooting" tabindex="-1">
@@ -372,6 +408,7 @@
             <li data-i18n-html="guide.s11b3"><strong>TTS voice unavailable:</strong> Enable <em>Speech Recognition &amp; Synthesis from Google</em> (or another TTS engine) in Android <strong>System Settings &rarr; Accessibility &rarr; Text-to-speech output</strong>, then tap <strong>Test Voice Readout</strong>.</li>
             <li data-i18n-html="guide.s11b4"><strong>Camera permission denied:</strong> Core leveling and the 2-Line Optical / Tape tools still work without camera permission by tapping <strong>Import Photo</strong> from your gallery.</li>
           </ul>
+          <p class="doc-academy-strip"><a href="../support/academy/#workshop-cheatsheet" data-i18n="guide.a11">Want a 1-page printable field reference? Open the Bubble Academy Workshop Cheat Sheet &rarr;</a></p>
         </section>
 
         <div id="guide-empty" class="gallery-empty" hidden>
@@ -385,7 +422,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom footer-bottom-flush">
-        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a> &middot; <a href="../#use-cases" data-i18n="nav.useCases">Use Cases</a> &middot; <a href="../privacy/" data-i18n="footer.linkPrivacy">Privacy Policy</a> &middot; <a href="../support/" data-i18n="nav.support">Support</a></p>
+        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a> &middot; <a href="../#use-cases" data-i18n="nav.useCases">Use Cases</a> &middot; <a href="../privacy/" data-i18n="footer.linkPrivacy">Privacy Policy</a> &middot; <a href="../support/" data-i18n="nav.support">Support</a> &middot; <a href="../support/academy/" data-i18n="nav.academy">Bubble Academy</a></p>
         <div class="theme-switcher" role="group" aria-label="Site color theme" data-i18n-aria="a11y.themeSwitcher">
           <button type="button" data-scheme="system" aria-pressed="true" data-i18n="theme.system">System</button>
           <button type="button" data-scheme="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>

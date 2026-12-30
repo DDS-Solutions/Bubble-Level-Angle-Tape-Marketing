@@ -36,6 +36,7 @@ function initUseCaseGallery() {
   const dlgTip = document.getElementById("uc-dialog-tip");
   const dlgFree = document.getElementById("uc-dialog-free");
   const dlgPro = document.getElementById("uc-dialog-pro");
+  const dlgAcademy = document.getElementById("uc-dialog-academy");
   const dlgGuide = document.getElementById("uc-dialog-guide");
   const dlgPrev = document.getElementById("uc-dialog-prev");
   const dlgNext = document.getElementById("uc-dialog-next");
@@ -246,6 +247,11 @@ function initUseCaseGallery() {
     if (dlgTip && tipEl) dlgTip.textContent = tipEl.textContent;
     if (dlgFree && tierSpans[0]) dlgFree.textContent = tierSpans[0].textContent;
     if (dlgPro && tierSpans[1]) dlgPro.textContent = tierSpans[1].textContent;
+    if (dlgAcademy && card.dataset.academyHref) {
+      const rawAcademyHref = card.dataset.academyHref;
+      dlgAcademy.dataset.baseHref = rawAcademyHref;
+      dlgAcademy.setAttribute("href", window.__ddsWithLang ? window.__ddsWithLang(rawAcademyHref) : rawAcademyHref);
+    }
     if (dlgGuide && card.dataset.guideHref) {
       const rawHref = card.dataset.guideHref;
       dlgGuide.dataset.baseHref = rawHref;

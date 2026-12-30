@@ -62,7 +62,30 @@
           <li><a href="../#pricing" data-i18n="nav.pricing">Pricing</a></li>
           <li><a href="../guide/" data-i18n="nav.guide">User Guide</a></li>
           <li><a href="./" aria-current="page" data-i18n="nav.privacy">Privacy</a></li>
-          <li><a href="../support/" data-i18n="nav.support">Support</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="support-submenu" popovertarget="support-submenu">
+              <span data-i18n="nav.support">Support</span>
+              <svg class="dropdown-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="support-submenu" class="dropdown-list">
+              <li>
+                <a href="../support/">
+                  <span class="dropdown-link-row">
+                    <span class="dropdown-link-head" data-i18n="nav.supportHub">Support &amp; Early Access</span>
+                    <span class="dropdown-link-sub" data-i18n="nav.supportHubSub">Closed testing, Pro restore &amp; device help</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="../support/academy/">
+                  <span class="dropdown-link-row">
+                    <span class="dropdown-link-head"><span data-i18n="nav.academy">Bubble Academy</span> <span class="dropdown-badge" data-i18n="nav.academyBadge">3D Course</span></span>
+                    <span class="dropdown-link-sub" data-i18n="nav.academySub">Beginner lessons, live numbers &amp; 3D NPC</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </li>
           <li class="menu-mobile-cta"><button type="button" class="nav-cta" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button></li>
         </ul>
       </nav>
@@ -166,8 +189,8 @@
               When importing an existing image into the Optical Protractor or Optical Tape Measure, the app uses Android&rsquo;s system Photo Picker so it receives temporary read access only to the single image you explicitly choose.
             </li>
             <li data-i18n-html="privacy.perm4">
-              <strong>Google Play Billing (<code>com.android.vending.BILLING</code> &mdash; Merged Library Permission):</strong>
-              Automatically merged by the official Google Play Billing Library solely to process and locally verify the optional one-time Pro Job-Site Toolkit unlock. The app contains no advertising SDKs and does not request or use an Advertising ID (<code>AD_ID</code>).
+              <strong>Google Play Billing (<code>com.android.vending.BILLING</code>, <code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code> &mdash; Merged Library Permissions):</strong>
+              Automatically merged by the official Google Play Billing Library solely to process and locally verify the optional one-time Pro Job-Site Toolkit unlock and purchase restoration. App code itself makes zero network calls, contains no advertising SDKs, and does not request or use an Advertising ID (<code>AD_ID</code>).
             </li>
           </ol>
         </section>
@@ -227,6 +250,7 @@
           <p data-i18n-html="privacy.accBody">
             Accuracy depends on your device&rsquo;s sensor hardware, proper calibration, phone case or camera-bump geometry, and (for optical angle and tape tools) camera parallax and reference placement. <strong>DDS Level: Angle &amp; Tape</strong> is provided as a field-reference and convenience instrument only and is not a certified surveying, engineering, safety, or legal-for-trade tool. Always verify critical structural, architectural, or safety-sensitive measurements with calibrated physical instruments. DDS Solutions assumes no liability for damages or losses resulting from reliance on app readings or exported reports.
           </p>
+          <p class="doc-academy-strip"><a href="../support/academy/?sim=uc-4#module-4" data-i18n="privacy.accAcademy">Need step-by-step camera-bump calibration &amp; parallax guidance? Visit Bubble Academy &rarr;</a></p>
         </section>
 
         <section class="doc-card" id="contact" tabindex="-1">
@@ -245,7 +269,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom footer-bottom-flush">
-        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a> &middot; <a href="../#use-cases" data-i18n="nav.useCases">Use Cases</a> &middot; <a href="../guide/" data-i18n="nav.guide">User Guide</a> &middot; <a href="../support/" data-i18n="nav.support">Support</a></p>
+        <p><span data-i18n="footer.copyright">&copy; 2026 DDS Solutions. All rights reserved.</span> &middot; <a href="../" data-i18n="nav.home">Home</a> &middot; <a href="../#optical-lab" data-i18n="nav.optical">Optical Lab</a> &middot; <a href="../#use-cases" data-i18n="nav.useCases">Use Cases</a> &middot; <a href="../guide/" data-i18n="nav.guide">User Guide</a> &middot; <a href="../support/" data-i18n="nav.support">Support</a> &middot; <a href="../support/academy/" data-i18n="nav.academy">Bubble Academy</a></p>
         <div class="theme-switcher" role="group" aria-label="Site color theme" data-i18n-aria="a11y.themeSwitcher">
           <button type="button" data-scheme="system" aria-pressed="true" data-i18n="theme.system">System</button>
           <button type="button" data-scheme="dark" aria-pressed="false" data-i18n="theme.dark">Dark</button>

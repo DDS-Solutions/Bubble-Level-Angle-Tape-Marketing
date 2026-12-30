@@ -59,7 +59,7 @@
       "operatingSystem": "Android 12+",
       "applicationCategory": "UtilitiesApplication",
       "inLanguage": ["en", "es", "de", "fr", "pt", "it", "nl", "pl", "ja", "ko"],
-      "permissions": "android.permission.VIBRATE, android.permission.CAMERA (optional), com.android.vending.BILLING (merged for optional Pro unlock)",
+      "permissions": "android.permission.VIBRATE, android.permission.CAMERA (optional); Play Billing merges com.android.vending.BILLING, android.permission.INTERNET, and android.permission.ACCESS_NETWORK_STATE solely for optional Pro purchases",
       "featureList": [
         "2D bull's-eye bubble level and dual orthogonal tubular vials",
         "360-degree protractor dial with custom target angle snapping",
@@ -129,7 +129,7 @@
           "name": "Can I measure angles or distances on photos I already took?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! Open the 2-Line Optical Protractor or Optical Tape Measure and tap Import Photo. The app uses Android's native system Photo Picker (requiring zero broad storage permissions) so you can zoom up to 6×, align handles with the 2.5× Magnifier Loupe, and save a stamped proof JPEG. You can also tap Measure Angle on Photo on any saved photo in History."
+            "text": "Yes! Open the 2-Line Optical Protractor or Optical Tape Measure and tap Import Photo. The app uses Android's native system Photo Picker (requiring zero broad storage permissions) so you can zoom up to 6×, align handles with the 2.5× Magnifier Loupe, and save a stamped proof JPEG. You can also tap Measure Angle on Photo or Measure Distance on Photo on any saved photo in History."
           }
         },
         {
@@ -179,7 +179,30 @@
           <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
           <li><a href="guide/" data-i18n="nav.guide">User Guide</a></li>
           <li><a href="privacy/" data-i18n="nav.privacy">Privacy</a></li>
-          <li><a href="support/" data-i18n="nav.support">Support</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="support-submenu" popovertarget="support-submenu">
+              <span data-i18n="nav.support">Support</span>
+              <svg class="dropdown-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul id="support-submenu" class="dropdown-list">
+              <li>
+                <a href="support/">
+                  <span class="dropdown-link-row">
+                    <span class="dropdown-link-head" data-i18n="nav.supportHub">Support &amp; Early Access</span>
+                    <span class="dropdown-link-sub" data-i18n="nav.supportHubSub">Closed testing, Pro restore &amp; device help</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="support/academy/">
+                  <span class="dropdown-link-row">
+                    <span class="dropdown-link-head"><span data-i18n="nav.academy">Bubble Academy</span> <span class="dropdown-badge" data-i18n="nav.academyBadge">3D Course</span></span>
+                    <span class="dropdown-link-sub" data-i18n="nav.academySub">Beginner lessons, live numbers &amp; 3D NPC</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </li>
           <li class="menu-mobile-cta"><button type="button" class="nav-cta" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button></li>
         </ul>
       </nav>
@@ -265,7 +288,7 @@
             </li>
             <li>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-i18n="home.hero.proof2">No internet, mic, or location permission</span>
+              <span data-i18n="home.hero.proof2">Zero app network calls; no mic or location</span>
             </li>
             <li>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -404,7 +427,7 @@
       <div class="container metrics-grid">
         <div class="metric-item">
           <span class="metric-value" data-i18n="home.metrics.m1v">0 Ads &amp; Trackers</span>
-          <span class="metric-label" data-i18n="home.metrics.m1l">Zero ad SDKs, zero analytics, zero internet permission</span>
+          <span class="metric-label" data-i18n="home.metrics.m1l">Zero ad SDKs, zero analytics, zero app network calls</span>
         </div>
         <div class="metric-item">
           <span class="metric-value" data-i18n="home.metrics.m2v">4 Trade Units</span>
@@ -428,7 +451,7 @@
           <span class="pill pill-accent" data-i18n="home.features.eyebrow">Core Precision Instruments</span>
           <h2 class="section-title" data-i18n="home.features.title">Engineered like a physical tool, not adware.</h2>
           <p class="section-desc" data-i18n="home.features.desc">
-            Every sensor mode opens instantaneously with zero splash bloat, hardware-calibrated accuracy, and color-matched telemetry designed for workshops, ladders, and rooftops.
+            Every sensor mode opens fast with zero ad or account bloat, hardware-calibrated accuracy, and color-matched telemetry designed for workshops, ladders, and rooftops.
           </p>
         </div>
 
@@ -448,6 +471,7 @@
               <li data-i18n-html="home.features.c1b2">Relative Zero (Tare) with <code>REL</code> badge to compare any two sloped surfaces</li>
               <li data-i18n="home.features.c1b3">3 low-pass sensor damping presets: Responsive, Balanced, and Construction</li>
             </ul>
+            <p class="academy-inline-link"><a href="support/academy/#module-0" data-i18n="home.features.c1Academy">Want a beginner button-by-button screen map? Explore Bubble Academy &rarr;</a></p>
           </article>
 
           <article class="card bento-span-5 reveal">
@@ -480,7 +504,7 @@
             <div class="calibration-diagram" role="group" aria-label="2-step reversal calibration process" data-i18n-aria="a11y.calDiagram">
               <div class="cal-step">
                 <strong data-i18n="home.features.cal1Title">STEP 1</strong>
-                <span data-i18n="home.features.cal1Desc">Lay phone flat &amp; sample 1.0s</span>
+                <span data-i18n="home.features.cal1Desc">Lay phone flat &amp; sample 0.3s</span>
               </div>
               <div class="cal-step">
                 <strong data-i18n="home.features.cal2Title">STEP 2</strong>
@@ -491,6 +515,7 @@
                 <span data-i18n="home.features.cal3Desc">Camera bump offset cancelled</span>
               </div>
             </div>
+            <p class="academy-inline-link"><a href="support/academy/?sim=uc-4#module-4" data-i18n="home.features.c3Academy">Watch 180&deg; camera-bump cancellation in 3D (Bubble Academy) &rarr;</a></p>
           </article>
 
           <article class="card bento-span-6 reveal">
@@ -548,6 +573,7 @@
                     <li data-i18n-html="home.lab.p1b3">Standard angles (<code>30&deg;, 45&deg;, 60&deg;, 90&deg;, 120&deg;, 135&deg;, 150&deg;, 180&deg;</code>) highlight Green within &plusmn;0.5&deg;</li>
                     <li data-i18n="home.lab.p1b4">Burns rays, shaded arc, miter badge, and timestamp straight onto saved JPEGs</li>
                   </ul>
+                  <p class="academy-inline-link"><a href="support/academy/?sim=uc-6#module-6" data-i18n="home.lab.p1Academy">Need deeper visual steps? Practice 2-Line Miter &amp; parallax in Bubble Academy &rarr;</a></p>
                 </div>
                 <div class="tab-visual">
                   <div class="tab-visual-header">
@@ -590,6 +616,7 @@
                     <li data-i18n="home.lab.p2b3">High-contrast Cyan unit pill flips Imperial/Metric; final span is burned cleanly onto stamped proof JPEGs</li>
                     <li data-i18n="home.lab.p2b4">Zero cloud upload&mdash;all image scaling runs locally on-device</li>
                   </ul>
+                  <p class="academy-inline-link"><a href="support/academy/?sim=uc-7#module-7" data-i18n="home.lab.p2Academy">Practice coplanar reference-card scaling in 3D (Bubble Academy) &rarr;</a></p>
                 </div>
                 <div class="tab-visual">
                   <div class="tab-visual-header">
@@ -632,6 +659,7 @@
                     <li data-i18n-html="home.lab.p3b3"><strong>Auto-Hold Motion Freeze:</strong> Long-press Lock to arm; latches after <code>0.8s / 1.2s / 1.8s</code> steady dwell with double-pulse vibration &amp; <code>&ge;3&deg;</code> re-arm hysteresis</li>
                     <li data-i18n-html="home.lab.p3b4"><strong>1-Tap Audio Cycle &amp; 4 Sonar Profiles:</strong> Tap the Audio button to cycle Muted &rarr; Sound &rarr; Voice &rarr; Muted (long-press for Sound + Voice with automatic tone ducking)</li>
                   </ul>
+                  <p class="academy-inline-link"><a href="support/academy/?sim=uc-8#module-8" data-i18n="home.lab.p3Academy">Try overhead Voice &amp; Auto-Hold in 3D (Bubble Academy) &rarr;</a></p>
                 </div>
                 <div class="tab-visual">
                   <div class="tab-visual-header">
@@ -671,6 +699,7 @@
                     <li data-i18n-html="home.lab.p4b3">Also exports formula-safe <strong>CSV</strong> spreadsheets and clean plain-text logs via Android&rsquo;s private share sheet</li>
                     <li data-i18n="home.lab.p4b4">Undo accidental deletions in History while automatically clearing leftover photos</li>
                   </ul>
+                  <p class="academy-inline-link"><a href="support/academy/?sim=uc-9#module-9" data-i18n="home.lab.p4Academy">See ADA ramp logging &amp; A4 PDF report walkthrough in Bubble Academy &rarr;</a></p>
                 </div>
                 <div class="tab-visual">
                   <div class="tab-visual-header">
@@ -731,6 +760,9 @@
           <p class="section-desc" data-i18n="home.gallery.desc">
             Explore how tradespeople and DIYers use DDS Level: Angle &amp; Tape across 10 real job-site scenarios. Every card pairs real-world scene context with the actual 1:1 Android app screen, quick how-to steps, and an exact Regular (Free) vs. Pro breakdown.
           </p>
+          <p class="section-desc">
+            <a class="btn btn-secondary btn-xs" href="support/academy/" data-i18n="home.gallery.academyCta">New to digital levels? Open Bubble Academy 3D Beginner Course &rarr;</a>
+          </p>
         </header>
 
         <div class="gallery-toolbar">
@@ -766,7 +798,7 @@
 
         <div id="usecase-grid" class="usecase-grid">
           <!-- 01: 2D Bull's-Eye Spirit Level -->
-          <article class="usecase-card uc-card-1" data-uc-id="uc-1" data-features="leveling" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/01-bulls-eye-workbench.webp" data-photo-class="uc-photo-1" data-screen="assets/img/screens/01-spirit-level-2d.webp">
+          <article class="usecase-card uc-card-1" data-uc-id="uc-1" data-features="leveling" data-tier="free" data-guide-href="guide/#core-modes" data-academy-href="support/academy/?sim=uc-1#module-1" data-photo="assets/img/use-cases/01-bulls-eye-workbench.webp" data-photo-class="uc-photo-1" data-screen="assets/img/screens/01-spirit-level-2d.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-1" src="assets/img/use-cases/01-bulls-eye-workbench.webp" srcset="assets/img/use-cases/01-bulls-eye-workbench-480w.webp 480w, assets/img/use-cases/01-bulls-eye-workbench-640w.webp 640w, assets/img/use-cases/01-bulls-eye-workbench.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto1" alt="Cabinetmaker leveling a butcher-block kitchen island countertop with an Android phone in a sunlit kitchen remodel" width="960" height="600" loading="lazy" decoding="async">
@@ -812,13 +844,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-1" aria-labelledby="uc-1-inspect-lbl uc-1-title"><span id="uc-1-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-1-guide-lbl uc-1-title"><span id="uc-1-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-1#module-1" aria-labelledby="uc-1-academy-lbl uc-1-title"><span id="uc-1-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-1-guide-lbl uc-1-title"><span id="uc-1-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 02: Dual Tubular Vials -->
-          <article class="usecase-card uc-card-2" data-uc-id="uc-2" data-features="leveling" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/02-tubular-shelf-mount.webp" data-photo-class="uc-photo-2" data-screen="assets/img/screens/02-dual-tubular-vials.webp">
+          <article class="usecase-card uc-card-2" data-uc-id="uc-2" data-features="leveling" data-tier="free" data-guide-href="guide/#core-modes" data-academy-href="support/academy/?sim=uc-2#module-2" data-photo="assets/img/use-cases/02-tubular-shelf-mount.webp" data-photo-class="uc-photo-2" data-screen="assets/img/screens/02-dual-tubular-vials.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-2" src="assets/img/use-cases/02-tubular-shelf-mount.webp" srcset="assets/img/use-cases/02-tubular-shelf-mount-480w.webp 480w, assets/img/use-cases/02-tubular-shelf-mount-640w.webp 640w, assets/img/use-cases/02-tubular-shelf-mount.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto2" alt="DIYer aligning a walnut floating shelf bracket on a matte plaster wall with an Android phone and carpenter's pencil" width="960" height="600" loading="lazy" decoding="async">
@@ -864,13 +899,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-2" aria-labelledby="uc-2-inspect-lbl uc-2-title"><span id="uc-2-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-2-guide-lbl uc-2-title"><span id="uc-2-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-2#module-2" aria-labelledby="uc-2-academy-lbl uc-2-title"><span id="uc-2-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-2-guide-lbl uc-2-title"><span id="uc-2-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 03: 360° Protractor & Custom Target -->
-          <article class="usecase-card uc-card-3" data-uc-id="uc-3" data-features="angles" data-tier="free" data-guide-href="guide/#core-modes" data-photo="assets/img/use-cases/03-protractor-roof-rafter.webp" data-photo-class="uc-photo-3" data-screen="assets/img/screens/03-protractor-360-target.webp">
+          <article class="usecase-card uc-card-3" data-uc-id="uc-3" data-features="angles" data-tier="free" data-guide-href="guide/#core-modes" data-academy-href="support/academy/?sim=uc-3#module-3" data-photo="assets/img/use-cases/03-protractor-roof-rafter.webp" data-photo-class="uc-photo-3" data-screen="assets/img/screens/03-protractor-360-target.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-3" src="assets/img/use-cases/03-protractor-roof-rafter.webp" srcset="assets/img/use-cases/03-protractor-roof-rafter-480w.webp 480w, assets/img/use-cases/03-protractor-roof-rafter-640w.webp 640w, assets/img/use-cases/03-protractor-roof-rafter.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto3" alt="Framing carpenter resting an Android phone along an angled Douglas fir roof rafter in golden-hour sunlight" width="960" height="600" loading="lazy" decoding="async">
@@ -916,13 +954,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-3" aria-labelledby="uc-3-inspect-lbl uc-3-title"><span id="uc-3-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-3-guide-lbl uc-3-title"><span id="uc-3-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-3#module-3" aria-labelledby="uc-3-academy-lbl uc-3-title"><span id="uc-3-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#core-modes" aria-labelledby="uc-3-guide-lbl uc-3-title"><span id="uc-3-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 04: 2-Step Camera-Bump Calibration -->
-          <article class="usecase-card uc-card-4" data-uc-id="uc-4" data-features="calibration" data-tier="free" data-guide-href="guide/#calibration" data-photo="assets/img/use-cases/04-calibration-lumber-bump.webp" data-photo-class="uc-photo-4" data-screen="assets/img/screens/07-calibration-wizard.webp">
+          <article class="usecase-card uc-card-4" data-uc-id="uc-4" data-features="calibration" data-tier="free" data-guide-href="guide/#calibration" data-academy-href="support/academy/?sim=uc-4#module-4" data-photo="assets/img/use-cases/04-calibration-lumber-bump.webp" data-photo-class="uc-photo-4" data-screen="assets/img/screens/07-calibration-wizard.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-4" src="assets/img/use-cases/04-calibration-lumber-bump.webp" srcset="assets/img/use-cases/04-calibration-lumber-bump-480w.webp 480w, assets/img/use-cases/04-calibration-lumber-bump-640w.webp 640w, assets/img/use-cases/04-calibration-lumber-bump.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto4" alt="Macro photo of an Android smartphone with a protruding rear camera bar resting on raw oak lumber" width="960" height="600" loading="lazy" decoding="async">
@@ -956,7 +997,7 @@
                 <p class="usecase-howto-label" data-i18n="home.gallery.howUsed">How it&rsquo;s used</p>
                 <ol class="usecase-steps">
                   <li data-i18n="home.gallery.u4s1">Open &#9776; &rarr; 2-Step Calibration Wizard and place the phone flat on any sturdy table or board.</li>
-                  <li data-i18n="home.gallery.u4s2">Tap Record Step 1 (1.0s), then rotate the phone 180&deg; on the same spot.</li>
+                  <li data-i18n="home.gallery.u4s2">Tap Record Step 1 (0.3s), then rotate the phone 180&deg; on the same spot.</li>
                   <li data-i18n="home.gallery.u4s3">Tap Record Step 2 &amp; Calibrate to average both readings and lock true mechanical zero.</li>
                 </ol>
               </div>
@@ -968,13 +1009,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-4" aria-labelledby="uc-4-inspect-lbl uc-4-title"><span id="uc-4-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#calibration" aria-labelledby="uc-4-guide-lbl uc-4-title"><span id="uc-4-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-4#module-4" aria-labelledby="uc-4-academy-lbl uc-4-title"><span id="uc-4-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#calibration" aria-labelledby="uc-4-guide-lbl uc-4-title"><span id="uc-4-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 05: AR Camera Inclinometer -->
-          <article class="usecase-card uc-card-5" data-uc-id="uc-5" data-features="optical angles" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#ar-camera" data-photo="assets/img/use-cases/05-ar-camera-roof-sight.webp" data-photo-class="uc-photo-5" data-screen="assets/img/screens/04-camera-optical-tools.webp">
+          <article class="usecase-card uc-card-5" data-uc-id="uc-5" data-features="optical angles" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#ar-camera" data-academy-href="support/academy/?sim=uc-5#module-5" data-photo="assets/img/use-cases/05-ar-camera-roof-sight.webp" data-photo-class="uc-photo-5" data-screen="assets/img/screens/04b-ar-camera-inclinometer.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-5" src="assets/img/use-cases/05-ar-camera-roof-sight.webp" srcset="assets/img/use-cases/05-ar-camera-roof-sight-480w.webp 480w, assets/img/use-cases/05-ar-camera-roof-sight-640w.webp 640w, assets/img/use-cases/05-ar-camera-roof-sight.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto5" alt="Contractor sighting up toward a pitched house roof gable from a cedar deck using an Android smartphone" width="960" height="600" loading="lazy" decoding="async">
@@ -995,7 +1039,7 @@
                 <span class="usecase-phone-bezel">
                   <span class="usecase-phone-speaker" aria-hidden="true"></span>
                   <span class="usecase-phone-viewport">
-                    <img class="usecase-app-screen" src="assets/img/screens/04-camera-optical-tools.webp" data-i18n-alt="alts.ucScreen5" alt="Actual DDS Level Android screen showing Camera and Optical Tools launcher with AR Camera, Optical Protractor, and Optical Tape" width="540" height="1200" loading="lazy" decoding="async">
+                    <img class="usecase-app-screen" src="assets/img/screens/04b-ar-camera-inclinometer.webp" data-i18n-alt="alts.ucScreen5" alt="Simulated 1:1 DDS Level Android AR Camera Inclinometer screen with live roof gable viewfinder, cyan Theodolite Reticle, P +1.4 degree and R -0.8 degree telemetry, SIGHT freeze pill, and orange shutter button" width="540" height="1200" loading="lazy" decoding="async">
                   </span>
                 </span>
               </button>
@@ -1020,13 +1064,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-5" aria-labelledby="uc-5-inspect-lbl uc-5-title"><span id="uc-5-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#ar-camera" aria-labelledby="uc-5-guide-lbl uc-5-title"><span id="uc-5-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-5#module-5" aria-labelledby="uc-5-academy-lbl uc-5-title"><span id="uc-5-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#ar-camera" aria-labelledby="uc-5-guide-lbl uc-5-title"><span id="uc-5-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 06: 2-Line Photo Protractor + 1/2 Miter -->
-          <article class="usecase-card uc-card-6" data-uc-id="uc-6" data-features="optical angles" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#optical" data-photo="assets/img/use-cases/06-photo-protractor-crown.webp" data-photo-class="uc-photo-6" data-screen="assets/img/screens/05-optical-protractor.webp">
+          <article class="usecase-card uc-card-6" data-uc-id="uc-6" data-features="optical angles" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#optical" data-academy-href="support/academy/?sim=uc-6#module-6" data-photo="assets/img/use-cases/06-photo-protractor-crown.webp" data-photo-class="uc-photo-6" data-screen="assets/img/screens/05-optical-protractor.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-6" src="assets/img/use-cases/06-photo-protractor-crown.webp" srcset="assets/img/use-cases/06-photo-protractor-crown-480w.webp 480w, assets/img/use-cases/06-photo-protractor-crown-640w.webp 640w, assets/img/use-cases/06-photo-protractor-crown.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto6" alt="Finish carpenter photographing a white ceiling crown molding corner with an Android phone" width="960" height="600" loading="lazy" decoding="async">
@@ -1072,13 +1119,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-6" aria-labelledby="uc-6-inspect-lbl uc-6-title"><span id="uc-6-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#optical" aria-labelledby="uc-6-guide-lbl uc-6-title"><span id="uc-6-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-6#module-6" aria-labelledby="uc-6-academy-lbl uc-6-title"><span id="uc-6-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#optical" aria-labelledby="uc-6-guide-lbl uc-6-title"><span id="uc-6-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 07: Reference-Scale Optical Tape Measure -->
-          <article class="usecase-card uc-card-7" data-uc-id="uc-7" data-features="optical" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#optical" data-photo="assets/img/use-cases/07-optical-tape-cabinet.webp" data-photo-class="uc-photo-7" data-screen="assets/img/screens/06-optical-tape-measure.webp">
+          <article class="usecase-card uc-card-7" data-uc-id="uc-7" data-features="optical" data-tier="free" data-tier-badge="freemium" data-guide-href="guide/#optical" data-academy-href="support/academy/?sim=uc-7#module-7" data-photo="assets/img/use-cases/07-optical-tape-cabinet.webp" data-photo-class="uc-photo-7" data-screen="assets/img/screens/06-optical-tape-measure.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-7" src="assets/img/use-cases/07-optical-tape-cabinet.webp" srcset="assets/img/use-cases/07-optical-tape-cabinet-480w.webp 480w, assets/img/use-cases/07-optical-tape-cabinet-640w.webp 640w, assets/img/use-cases/07-optical-tape-cabinet.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto7" alt="Bright kitchen renovation with oak upper cabinets, subway tile backsplash, and a blank slate-blue reference card taped on the wall" width="960" height="600" loading="lazy" decoding="async">
@@ -1124,13 +1174,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-7" aria-labelledby="uc-7-inspect-lbl uc-7-title"><span id="uc-7-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#optical" aria-labelledby="uc-7-guide-lbl uc-7-title"><span id="uc-7-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-7#module-7" aria-labelledby="uc-7-academy-lbl uc-7-title"><span id="uc-7-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#optical" aria-labelledby="uc-7-guide-lbl uc-7-title"><span id="uc-7-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 08: 10-Language Hands-Free Voice & Auto-Hold -->
-          <article class="usecase-card uc-card-8" data-uc-id="uc-8" data-features="handsfree leveling" data-tier="pro" data-guide-href="guide/#voice-audio" data-photo="assets/img/use-cases/08-handsfree-ladder-voice.webp" data-photo-class="uc-photo-8" data-screen="assets/img/screens/10-navigation-drawer.webp">
+          <article class="usecase-card uc-card-8" data-uc-id="uc-8" data-features="handsfree leveling" data-tier="pro" data-guide-href="guide/#voice-audio" data-academy-href="support/academy/?sim=uc-8#module-8" data-photo="assets/img/use-cases/08-handsfree-ladder-voice.webp" data-photo-class="uc-photo-8" data-screen="assets/img/screens/10-navigation-drawer.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-8" src="assets/img/use-cases/08-handsfree-ladder-voice.webp" srcset="assets/img/use-cases/08-handsfree-ladder-voice-480w.webp 480w, assets/img/use-cases/08-handsfree-ladder-voice-640w.webp 640w, assets/img/use-cases/08-handsfree-ladder-voice.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto8" alt="Electrician standing on a stepladder aligning overhead steel EMT conduit with both hands while an Android phone rests on the ceiling bracket" width="960" height="600" loading="lazy" decoding="async">
@@ -1176,13 +1229,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-8" aria-labelledby="uc-8-inspect-lbl uc-8-title"><span id="uc-8-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#voice-audio" aria-labelledby="uc-8-guide-lbl uc-8-title"><span id="uc-8-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-8#module-8" aria-labelledby="uc-8-academy-lbl uc-8-title"><span id="uc-8-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#voice-audio" aria-labelledby="uc-8-guide-lbl uc-8-title"><span id="uc-8-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 09: Measurement History & Multi-Page A4 PDF Reports -->
-          <article class="usecase-card uc-card-9" data-uc-id="uc-9" data-features="reports" data-tier="pro" data-guide-href="guide/#reports" data-photo="assets/img/use-cases/09-pdf-inspection-ramp.webp" data-photo-class="uc-photo-9" data-screen="assets/img/screens/08-history-pdf-reports.webp">
+          <article class="usecase-card uc-card-9" data-uc-id="uc-9" data-features="reports" data-tier="pro" data-guide-href="guide/#reports" data-academy-href="support/academy/?sim=uc-9#module-9" data-photo="assets/img/use-cases/09-pdf-inspection-ramp.webp" data-photo-class="uc-photo-9" data-screen="assets/img/screens/08-history-pdf-reports.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-9" src="assets/img/use-cases/09-pdf-inspection-ramp.webp" srcset="assets/img/use-cases/09-pdf-inspection-ramp-480w.webp 480w, assets/img/use-cases/09-pdf-inspection-ramp-640w.webp 640w, assets/img/use-cases/09-pdf-inspection-ramp.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto9" alt="Building inspector checking a freshly poured concrete ADA ramp with stainless handrails using an Android phone" width="960" height="600" loading="lazy" decoding="async">
@@ -1228,13 +1284,16 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-9" aria-labelledby="uc-9-inspect-lbl uc-9-title"><span id="uc-9-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#reports" aria-labelledby="uc-9-guide-lbl uc-9-title"><span id="uc-9-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-9#module-9" aria-labelledby="uc-9-academy-lbl uc-9-title"><span id="uc-9-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#reports" aria-labelledby="uc-9-guide-lbl uc-9-title"><span id="uc-9-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
 
           <!-- 10: 4 Built-in Outdoor & Colorblind-Safe Themes -->
-          <article class="usecase-card uc-card-10" data-uc-id="uc-10" data-features="calibration" data-tier="free" data-guide-href="guide/#settings" data-photo="assets/img/use-cases/10-outdoor-sunlight-deck.webp" data-photo-class="uc-photo-10" data-screen="assets/img/screens/09-settings-themes.webp">
+          <article class="usecase-card uc-card-10" data-uc-id="uc-10" data-features="calibration" data-tier="free" data-guide-href="guide/#settings" data-academy-href="support/academy/?sim=uc-10#module-10" data-photo="assets/img/use-cases/10-outdoor-sunlight-deck.webp" data-photo-class="uc-photo-10" data-screen="assets/img/screens/09-settings-themes.webp">
             <div class="usecase-card-inner">
             <div class="usecase-media">
               <img class="usecase-photo uc-photo-10" src="assets/img/use-cases/10-outdoor-sunlight-deck.webp" srcset="assets/img/use-cases/10-outdoor-sunlight-deck-480w.webp 480w, assets/img/use-cases/10-outdoor-sunlight-deck-640w.webp 640w, assets/img/use-cases/10-outdoor-sunlight-deck.webp 960w" sizes="(max-width: 640px) 92vw, (max-width: 1120px) 46vw, 310px" data-i18n-alt="alts.ucPhoto10" alt="Deck builder checking a cedar pergola and railing with an Android phone in bright midday outdoor sunlight" width="960" height="600" loading="lazy" decoding="async">
@@ -1280,7 +1339,10 @@
             </div>
             <footer class="usecase-footer">
               <button type="button" class="btn btn-secondary usecase-inspect-btn" data-inspect-uc="uc-10" aria-labelledby="uc-10-inspect-lbl uc-10-title"><span id="uc-10-inspect-lbl" data-i18n="home.gallery.inspectBtn">Inspect App &amp; Guide</span></button>
-              <a class="usecase-guide-link" href="guide/#settings" aria-labelledby="uc-10-guide-lbl uc-10-title"><span id="uc-10-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              <div class="usecase-footer-links">
+                <a class="usecase-academy-link" href="support/academy/?sim=uc-10#module-10" aria-labelledby="uc-10-academy-lbl uc-10-title"><span id="uc-10-academy-lbl" data-i18n="home.gallery.academyShort">3D Lesson</span></a>
+                <a class="usecase-guide-link" href="guide/#settings" aria-labelledby="uc-10-guide-lbl uc-10-title"><span id="uc-10-guide-lbl" data-i18n="home.gallery.manualLink">Manual &rarr;</span></a>
+              </div>
             </footer>
             </div>
           </article>
@@ -1302,6 +1364,7 @@
           <p class="section-desc" data-i18n="home.themes.desc">
             Whether you are in a dim basement, on a sun-drenched metal roof, or prefer a universal Okabe-Ito colorblind-safe palette, every instrument stays razor-legible.
           </p>
+          <p class="academy-inline-link"><a href="support/academy/?sim=uc-10#module-10" data-i18n="home.themes.academyLink">Compare all 4 themes under simulated midday glare in Bubble Academy &rarr;</a></p>
         </div>
 
         <div class="themes-grid">
@@ -1600,7 +1663,7 @@
       <div class="container privacy-grid">
         <div class="hero-copy">
           <span class="pill pill-safe" data-i18n="home.privacy.eyebrow">Verifiable Privacy-First Architecture</span>
-          <h2 class="section-title" data-i18n="home.privacy.title">No internet permission. No ad tracking. No creepy gallery scans.</h2>
+          <h2 class="section-title" data-i18n="home.privacy.title">No app network calls. No ad tracking. No creepy gallery scans.</h2>
           <p class="section-desc" data-i18n-html="home.privacy.desc">
             Most free bubble levels demand GPS location, full storage access, and advertising IDs just to show you a vial. Inspect our actual Android manifest: only <code>VIBRATE</code> and optional <code>CAMERA</code> are declared, and gallery imports use Android&rsquo;s zero-permission Photo Picker.
           </p>
@@ -1629,7 +1692,7 @@
             <span>AndroidManifest.xml</span>
             <span class="tv-tone-safe">com.ddssolutions.ddslevel</span>
           </div>
-          <pre role="region" aria-label="AndroidManifest.xml minimal permissions excerpt" data-i18n-aria="a11y.manifestCode" tabindex="0"><code><span class="tok-cmt" data-i18n="home.privacy.xmlCmt1">&lt;!-- 2 hardware permissions; zero INTERNET or LOCATION. --&gt;</span>
+          <pre role="region" aria-label="AndroidManifest.xml minimal permissions excerpt" data-i18n-aria="a11y.manifestCode" tabindex="0"><code><span class="tok-cmt" data-i18n="home.privacy.xmlCmt1">&lt;!-- 2 app-declared permissions; zero LOCATION or MIC. --&gt;</span>
 <span class="tok-tag">&lt;uses-permission</span> <span class="tok-attr">android:name</span>=<span class="tok-val">"android.permission.VIBRATE"</span> <span class="tok-tag">/&gt;</span>
 <span class="tok-tag">&lt;uses-permission</span> <span class="tok-attr">android:name</span>=<span class="tok-val">"android.permission.CAMERA"</span> <span class="tok-tag">/&gt;</span>
 
@@ -1640,7 +1703,7 @@
 
 <span class="tok-cmt" data-i18n="home.privacy.xmlCmt3">&lt;!-- Private local storage only; cloud backup disabled --&gt;</span>
 <span class="tok-tag">&lt;application</span> <span class="tok-attr">android:allowBackup</span>=<span class="tok-val">"false"</span> ... <span class="tok-tag">&gt;</span></code></pre>
-          <p class="manifest-footnote" data-i18n-html="home.privacy.billingNote">Build note: the official Google Play Billing library merges <code>com.android.vending.BILLING</code> solely for the optional Pro unlock. No ad SDKs or <code>AD_ID</code> tracking are included.</p>
+          <p class="manifest-footnote" data-i18n-html="home.privacy.billingNote">Build note: the official Google Play Billing library merges <code>com.android.vending.BILLING</code>, <code>android.permission.INTERNET</code>, and <code>android.permission.ACCESS_NETWORK_STATE</code> solely for the optional Pro unlock &amp; restore. App code makes zero network calls, and no ad SDKs or <code>AD_ID</code> tracking are included.</p>
         </div>
       </div>
     </section>
@@ -1660,6 +1723,7 @@
               <p data-i18n-html="home.faq.a1">
                 When a phone sits flat on a table, its rear camera bump introduces a constant physical tilt offset. By sampling gravity once, rotating the phone 180&deg; on the exact same spot, and sampling again, DDS Level averages the two 3D unit gravity vectors (<code>g1 + g2</code>). The surface&rsquo;s own slope cancels out completely, isolating your phone&rsquo;s exact camera-bump offset even if the table isn&rsquo;t level.
               </p>
+              <p class="academy-inline-link"><a href="support/academy/?sim=uc-4#module-4" data-i18n="home.faq.a1Academy">Want a step-by-step 3D demonstration? Open Bubble Academy Lesson 4 &rarr;</a></p>
             </div>
           </details>
 
@@ -1676,8 +1740,9 @@
             <summary data-i18n="home.faq.q3">Can I measure angles or distances on photos I already took?</summary>
             <div class="accordion-body">
               <p data-i18n-html="home.faq.a3">
-                Yes! Open the <strong>2-Line Optical Protractor</strong> or <strong>Optical Tape Measure</strong> and tap <strong>Import Photo</strong>. The app uses Android&rsquo;s native system Photo Picker (requiring zero broad storage permissions) so you can zoom up to 6&times;, align handles with the 2.5&times; Magnifier Loupe, and save a stamped proof JPEG. You can also tap <em>Measure Angle on Photo</em> on any saved photo in History.
+                Yes! Open the <strong>2-Line Optical Protractor</strong> or <strong>Optical Tape Measure</strong> and tap <strong>Import Photo</strong>. The app uses Android&rsquo;s native system Photo Picker (requiring zero broad storage permissions) so you can zoom up to 6&times;, align handles with the 2.5&times; Magnifier Loupe, and save a stamped proof JPEG. You can also tap <em>Measure Angle on Photo</em> or <em>Measure Distance on Photo</em> on any saved photo in History.
               </p>
+              <p class="academy-inline-link"><a href="support/academy/?sim=uc-6#module-6" data-i18n="home.faq.a3Academy">See parallax tips and live loupe placement in Bubble Academy Lessons 6&ndash;7 &rarr;</a></p>
             </div>
           </details>
 
@@ -1772,6 +1837,7 @@
           <ul class="footer-links">
             <li><a href="privacy/" data-i18n="footer.linkPrivacy">Privacy Policy</a></li>
             <li><a href="support/" data-i18n="footer.linkSupport">Support &amp; Early Access</a></li>
+            <li><a href="support/academy/" data-i18n="nav.academy">Bubble Academy</a></li>
             <li><a href="https://github.com/DDS-Solutions/Bubble-Level-Angle-Tape-Marketing" rel="noopener noreferrer" data-i18n="footer.repo">GitHub Pages Repo</a></li>
           </ul>
         </div>
@@ -1882,6 +1948,7 @@
               <button type="button" id="uc-dialog-next" class="btn btn-ghost" data-i18n="home.gallery.nextCase">Next &rarr;</button>
             </div>
             <div class="uc-dialog-cta">
+              <a id="uc-dialog-academy" class="btn btn-secondary" href="support/academy/" data-i18n="home.gallery.practice3d">3D Lesson (Academy)</a>
               <a id="uc-dialog-guide" class="btn btn-secondary" href="guide/" data-i18n="home.gallery.openManual">Open Field Manual</a>
               <button type="button" class="btn btn-primary" data-open-dialog="play-dialog" data-i18n="nav.cta">Early Access</button>
             </div>

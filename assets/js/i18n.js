@@ -41,7 +41,8 @@ const ATTR_BINDINGS = [
 const TABLE_LABEL_MAPPINGS = [
   ["tier-comparison-table", ["home.table.col1", "home.table.col2", "home.table.col3"]],
   ["shortcuts-table", ["guide.thControl", "guide.thTap", "guide.thLong"]],
-  ["competitor-table", ["home.compare.col1", "home.compare.col2", "home.compare.col3", "home.compare.col4"]]
+  ["competitor-table", ["home.compare.col1", "home.compare.col2", "home.compare.col3", "home.compare.col4"]],
+  ["cheatsheet-slope-table", ["academy.csCol1", "academy.csCol2", "academy.csCol3", "academy.csCol4"]]
 ];
 
 const dictCache = new Map();
@@ -440,8 +441,9 @@ function tryStaticLocaleNavigate(targetLang, { persist = false } = {}) {
           ? location.pathname
           : `${location.pathname}/`;
       dest = `${baseDir}${targetLang}/${hasIndex ? "index.html" : ""}`;
-    } else if (page === "guide" || page === "privacy" || page === "support") {
-      const marker = `/${page}/`;
+    } else if (page === "guide" || page === "privacy" || page === "support" || page === "academy") {
+      const subpath = page === "academy" ? "support/academy" : page;
+      const marker = `/${subpath}/`;
       const idx = location.pathname.lastIndexOf(marker);
       if (idx === -1) return false;
       const prefix = location.pathname.slice(0, idx);
@@ -549,6 +551,8 @@ function initI18n() {
       }
     }
   });
+  window.__ddsGetActiveDict = () => dictCache.get(appliedLang) || null;
+  window.__ddsGetByPath = getByPath;
 }
 
 initI18n();

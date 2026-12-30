@@ -8,7 +8,7 @@
 // 1. Conditional self-hosted Popover Polyfill (zero third-party CDN / SRI gap)
 const supportsNativePopover = Object.hasOwn(HTMLElement.prototype, "popover");
 if (!supportsNativePopover) {
-  import("./vendor/popover-polyfill.min.js").catch(() => {
+  import("./vendor/popover-polyfill.min.js?v=0.7.3").catch(() => {
     // Graceful degradation if module load fails offline
   });
 }
@@ -29,9 +29,53 @@ function initResponsiveNav() {
   const menu = header?.querySelector("#site-menu");
   if (!header || !inner || !menu) return;
 
+  const dropdowns = Array.from(menu.querySelectorAll(".nav-dropdown"))
+    .map((item) => {
+      const trigger = item.querySelector(".dropdown-trigger");
+      const submenu = item.querySelector(".dropdown-list");
+      return {
+        item,
+        trigger,
+        submenu,
+        popoverTargetId: trigger?.getAttribute("popovertarget") || submenu?.id || "",
+        hoverPreviewed: false,
+      };
+    })
+    .filter((d) => d.trigger && d.submenu);
+
+  let lastLayoutMode = null;
   let requiredWideWidth = 0;
   let measureRaf = null;
   let clearMeasuringRaf = null;
+
+  const syncSubmenusForLayout = (isWide) => {
+    const modeChanged = lastLayoutMode !== isWide;
+    lastLayoutMode = isWide;
+    for (const d of dropdowns) {
+      d.hoverPreviewed = false;
+      if (isWide) {
+        if (d.popoverTargetId) d.trigger.setAttribute("popovertarget", d.popoverTargetId);
+        d.submenu.setAttribute("popover", "auto");
+        d.submenu.hidden = false;
+        d.trigger.setAttribute("aria-expanded", String(isPopoverOpen(d.submenu)));
+      } else {
+        if (isPopoverOpen(d.submenu) && typeof d.submenu.hidePopover === "function") {
+          try {
+            d.submenu.hidePopover();
+          } catch {
+            // Ignore
+          }
+        }
+        d.trigger.removeAttribute("popovertarget");
+        d.submenu.removeAttribute("popover");
+        if (modeChanged) {
+          const hasCurrent = Boolean(d.submenu.querySelector('[aria-current="page"]'));
+          d.submenu.hidden = !hasCurrent;
+        }
+        d.trigger.setAttribute("aria-expanded", String(!d.submenu.hidden));
+      }
+    }
+  };
 
   const measure = () => {
     measureRaf = null;
@@ -42,6 +86,7 @@ function initResponsiveNav() {
     // pixel until the header has grown enough to potentially fit inline links.
     if (!wasWide && requiredWideWidth > 0 && currentWidth < requiredWideWidth) {
       document.documentElement.classList.remove("boot-wide");
+      syncSubmenusForLayout(false);
       return;
     }
 
@@ -57,10 +102,12 @@ function initResponsiveNav() {
       header.classList.add("is-wide");
       menu.removeAttribute("popover");
       requiredWideWidth = 0;
+      syncSubmenusForLayout(true);
     } else {
       header.classList.remove("is-wide");
       menu.setAttribute("popover", "auto");
       requiredWideWidth = Math.ceil(currentWidth + overflow);
+      syncSubmenusForLayout(false);
       if (wasOpen && typeof menu.showPopover === "function") {
         try {
           menu.showPopover();
@@ -82,6 +129,91 @@ function initResponsiveNav() {
     if (measureRaf !== null) cancelAnimationFrame(measureRaf);
     measureRaf = requestAnimationFrame(measure);
   };
+
+  // Nested dropdown submenus (Popover in wide inline mode; inline disclosure in collapsed drawer)
+  const supportsAnchorArea =
+    typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("position-area", "block-end");
+
+  for (const d of dropdowns) {
+    d.submenu.addEventListener("toggle", (event) => {
+      if (!header.classList.contains("is-wide")) return;
+      const isOpen = event.newState === "open";
+      d.trigger.setAttribute("aria-expanded", String(isOpen));
+      if (!isOpen) {
+        d.hoverPreviewed = false;
+      } else if (!supportsAnchorArea) {
+        const tr = d.trigger.getBoundingClientRect();
+        const sr = d.submenu.getBoundingClientRect();
+        let top = tr.bottom + 7;
+        if (top + sr.height > window.innerHeight - 8) {
+          top = Math.max(8, tr.top - sr.height - 7);
+        }
+        const left = Math.min(Math.max(8, tr.left), Math.max(8, window.innerWidth - sr.width - 8));
+        d.submenu.style.top = `${Math.round(top)}px`;
+        d.submenu.style.left = `${Math.round(left)}px`;
+      }
+    });
+
+    d.trigger.addEventListener("click", (event) => {
+      if (!header.classList.contains("is-wide")) {
+        event.preventDefault();
+        d.submenu.hidden = !d.submenu.hidden;
+        d.trigger.setAttribute("aria-expanded", String(!d.submenu.hidden));
+        return;
+      }
+      if (d.hoverPreviewed && isPopoverOpen(d.submenu)) {
+        d.hoverPreviewed = false;
+        event.preventDefault();
+      }
+    });
+
+    d.item.addEventListener("pointerenter", (event) => {
+      if (
+        !header.classList.contains("is-wide") ||
+        event.pointerType === "touch" ||
+        !window.matchMedia?.("(hover: hover)").matches ||
+        isPopoverOpen(d.submenu) ||
+        typeof d.submenu.showPopover !== "function"
+      ) {
+        return;
+      }
+      try {
+        d.hoverPreviewed = true;
+        d.submenu.showPopover({ source: d.trigger });
+      } catch {
+        try {
+          d.submenu.showPopover();
+        } catch {
+          d.hoverPreviewed = false;
+        }
+      }
+    });
+
+    d.item.addEventListener("pointerleave", (event) => {
+      if (!header.classList.contains("is-wide") || event.pointerType === "touch" || !d.hoverPreviewed) return;
+      d.hoverPreviewed = false;
+      if (isPopoverOpen(d.submenu) && typeof d.submenu.hidePopover === "function") {
+        try {
+          d.submenu.hidePopover();
+        } catch {
+          // Ignore
+        }
+      }
+    });
+
+    d.item.addEventListener("focusout", (event) => {
+      if (!header.classList.contains("is-wide")) return;
+      const next = event.relatedTarget;
+      if (next && !d.item.contains(next) && isPopoverOpen(d.submenu) && typeof d.submenu.hidePopover === "function") {
+        d.hoverPreviewed = false;
+        try {
+          d.submenu.hidePopover();
+        } catch {
+          // Ignore
+        }
+      }
+    });
+  }
 
   // Close mobile popover when clicking an in-page anchor link or modal dialog trigger
   menu.addEventListener("click", (event) => {
@@ -590,9 +722,12 @@ function initServiceWorker() {
     location.hostname === "127.0.0.1";
   if (!isSecure) return;
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register(swPath).catch(() => {
-      // Non-fatal if SW registration is unavailable
-    });
+    navigator.serviceWorker
+      .register(swPath, { updateViaCache: "none" })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {
+        // Non-fatal if SW registration is unavailable
+      });
   });
 }
 

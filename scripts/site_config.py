@@ -28,6 +28,7 @@ PAGES = [
     ("guide", "guide/index.html", "guide/"),
     ("privacy", "privacy/index.html", "privacy/"),
     ("support", "support/index.html", "support/"),
+    ("academy", "support/academy/index.html", "support/academy/"),
 ]
 
 I18N_PAGES = [(key, src) for key, src, _ in PAGES] + [("404", "404.html")]
